@@ -30,8 +30,14 @@ function get(endpoint,port){
   assert(game.body.includes('data-fxj-module="game-vfx-runtime.js"'),'Game preview did not receive VFX host');
   const perf=await get('/perf',port);
   assert.equal(perf.status,200,'Performance route');
+  const a0=await get('/a0',port);
+  assert.equal(a0.status,200,'A0 periodic experiment route');
+  assert(a0.body.includes('FXJ 灵气循环 A0'),'A0 HTML missing scope label');
+  const a0Source=await get('/a0/core.js',port);
+  assert.equal(a0Source.status,200,'A0 algorithm module route');
+  assert(a0Source.body.includes('seamReport'),'A0 algorithm module missing');
   const exporter=await get('/vfx/vfx-bake-export.js',port);
   assert.equal(exporter.status,200,'Exporter JS route');
-  console.log('PASS standalone HTTP: /editor, /game fixture, /perf and editor-only exporter');
+  console.log('PASS standalone HTTP: /editor, /game fixture, /perf, /a0 and editor-only exporter');
  }finally{await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -16,6 +16,7 @@ npm start
 - [编辑器](http://127.0.0.1:8787/editor)：Ribbon 编辑与 PNG / Atlas 导出
 - [独立调试页](http://127.0.0.1:8787/game)：**NOT FXJ GAME**，只用于测试视觉桥接
 - [性能页面](http://127.0.0.1:8787/perf)：原本的性能比较工具
+- [A0 周期化单流束实验](http://127.0.0.1:8787/a0)：只读本地路径，在 Canvas2D 原理样机中生成 4s×15fps 的闭环接缝诊断；**不是原版 Shader 画质**
 
 也可双击 `workshop/START_VFX_WORKSHOP.cmd`。默认运行时不需要完整 FXJ 游戏。
 

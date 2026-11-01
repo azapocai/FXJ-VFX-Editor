@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FXJ-VFX A0｜周期化单流束实验</title>
+<style>
+:root{color-scheme:dark}body{margin:0;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#0b1420;color:#dcecf8}
+header,main{max-width:1120px;margin:0 auto;padding:18px}h1{margin:4px 0 8px;font-size:22px}h2{font-size:17px}
+.warning{padding:10px;background:#30241c;border-left:4px solid #dfa866;color:#ffdfb9}
+.grid{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:20px}.panel{border:1px solid #365163;border-radius:12px;padding:16px;background:#122335}
+label{display:block;margin:10px 0}select,button{font:inherit;padding:8px;background:#1b465d;color:#e2f4ff;border:1px solid #59849b;border-radius:7px}
+button{cursor:pointer;margin:5px 4px 5px 0}canvas#preview{display:block;width:100%;max-width:375px;aspect-ratio:375/667;background:radial-gradient(ellipse at 55% 55%,#192e42,#09131c 78%);border-radius:10px}
+#seamStrip{width:100%;max-width:568px;background:linear-gradient(40deg,#051119,#223c51);border:1px solid #466070}
+pre{padding:10px;white-space:pre-wrap;word-break:break-all;background:#0a1927;border-radius:6px;overflow:auto;font:12px/1.5 monospace}
+small{color:#99b4c9}a{color:#8dddff}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>FXJ 灵气循环 A0｜单条流束</h1>
+<div class="warning">技术实验，非原版 WebGL2 Shader 画质。使用源流束控制点构建周期化 Canvas2D 示意图；本页只读本地配置，不修改草稿或游戏。任何接缝指标合格也不意味着最终序列帧已经可用于小游戏。</div></header>
+<main class="grid">
+<section class="panel"><h2>实验条件</h2>
+<label>路径母版（从本地草稿 / 发布参数读取；缺失时使用原 renderer 几何）<select id="route"></select></label>
+<label>循环时长 <select id="duration"><option value="2">2 秒</option><option value="4" selected>4 秒</option><option value="6">6 秒</option><option value="8">8 秒</option></select></label>
+<label>采样帧率 <select id="fps"><option>12</option><option selected>15</option><option>20</option><option>24</option><option>30</option></select></label>
+<label>光头周期数 <select id="headCycles"><option>1</option><option>2</option><option>3</option></select></label>
+<div id="source">读取本地路径中…</div>
+<div><button id="check">采样所有帧并计算接缝</button><button id="save" disabled>保存接缝三帧 PNG</button><button id="report" disabled>保存 JSON 指标</button></div>
+<pre id="metrics">尚未执行测量。</pre>
+<small>采样：N=T×FPS，输出 0…N−1 帧；额外采样虚拟 F(T) 只供核查，不作为导出帧。浏览器浮点与光栅化可能有容差差异。</small>
+</section>
+<section class="panel"><h2>周期化画面（实时回环预览）</h2><canvas id="preview" width="375" height="667"></canvas>
+<h2>循环接缝：末帧 → 首帧 → 第二帧</h2><canvas id="seamStrip" width="564" height="334"></canvas>
+<small>本实验并不复现原版 Shader 的流动噪声、Bloom、粒子系统或动态人物受光。下一阶段要将时间域方法用于实际 WebGL2 渲染分层，并与原版并排评审。</small></section>
+</main><script src="/a0/core.js"></script>
+<script>
+(function(){
+'use strict';
+const A=window.FXJA0Periodic,$=id=>document.getElementById(id);
+const FALLBACK={name:'rear-breath',seed:1.6,kind:'orbit',hue:[.28,.71,1],width:46,
+ knots:[[146,776],[164,730],[196,673],[238,630],[293,610],[352,619],[419,647],[482,669],[534,659],[578,633],[619,663],[644,716]]};
+let routes=[FALLBACK],result=null,strips=null;
+function updateOptions(){
+ const selected=$('route');selected.replaceChildren();
+ routes.forEach((r,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+r.name+(r.enabled?'':' [未启用]');selected.append(o);});
+}
+function current(){
+ const chosen=routes[Number($('route').value)||0];
+ return {route:chosen,options:A.profile({durationSec:Number($('duration').value),fps:Number($('fps').value),headCycles:Number($('headCycles').value)})};
+}
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function createStrip(route,options,keepFrame){
+ const c=$('seamStrip'),ctx=c.getContext('2d'),mini=document.createElement('canvas');mini.width=188;mini.height=334;
+ const m=mini.getContext('2d',{willReadFrequently:true});
+ const t=[options.durationSec-1/options.fps,0,1/options.fps];
+ ctx.clearRect(0,0,c.width,c.height);
+ t.forEach((sec,i)=>{A.drawPeriodic(m,route,sec,options);ctx.drawImage(mini,i*188,0);});
+ if(keepFrame)strips=c.toDataURL('image/png');
+}
+function frameBytes(ctx){return new Uint8ClampedArray(ctx.getImageData(0,0,ctx.canvas.width,ctx.canvas.height).data);}
+function check(){
+ try{
+  const {route,options}=current();const c=document.createElement('canvas');c.width=188;c.height=334;
+  const ctx=c.getContext('2d',{willReadFrequently:true}),frames=[];
+  for(let i=0;i<options.durationSec*options.fps;i++){A.drawPeriodic(ctx,route,i/options.fps,options);frames.push(frameBytes(ctx));}
+  A.drawPeriodic(ctx,route,options.durationSec,options);
+  const report=A.seamReport(frames,frameBytes(ctx));
+  result={schema:'FXJ_A0_SEAM_REPORT',version:1,sourceRoute:route.name,sourceKind:'local-or-fallback',durationSec:options.durationSec,fps:options.fps,headCycles:options.headCycles,report};
+  $('metrics').textContent=JSON.stringify(result,null,2).replace('"seamless": false','"seamless": false');
+  $('save').disabled=false;$('report').disabled=false;
+  createStrip(route,options,true);
+ }catch(e){$('metrics').textContent='测量失败：'+e.message;result=null;$('save').disabled=true;$('report').disabled=true;}
+}
+$('check').onclick=check;
+$('save').onclick=()=>{if(strips)fetch(strips).then(r=>r.blob()).then(b=>download(b,'FXJ_A0_seam_triptych.png'));};
+$('report').onclick=()=>{if(result)download(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),'FXJ_A0_seam_report.json');};
+for(const id of ['route','duration','fps','headCycles'])$(id).addEventListener('change',()=>{result=null;$('save').disabled=true;$('report').disabled=true;$('metrics').textContent='参数已改变，请重新测量。';});
+async function load(){
+ try{
+   const response=await fetch('/api/profile',{cache:'no-store'});
+   if(!response.ok)throw Error('读取本地配置接口失败');
+   const o=await response.json(),cfg=o.draft||o.published;
+   if(cfg&&Array.isArray(cfg.routes)&&cfg.routes.length){
+     const ok=cfg.routes.filter(r=>r&&Array.isArray(r.knots)&&r.knots.length>=4);
+     if(ok.length){routes=ok;$('source').textContent='本地配置路径（'+(o.draft?'草稿':'已发布')+'），只读。不代表母版已经通过本机审核。';}
+   }else $('source').textContent='未找到本地配置：显示旧 renderer 的默认路径示例，不代表你的已调好母版。';
+ }catch(e){$('source').textContent='无法读取本地配置：'+e.message+'；使用默认几何测试。';}
+ updateOptions();
+}
+function animate(t){
+ try{const {route,options}=current();A.drawPeriodic($('preview').getContext('2d'),route,t/1000,options);}
+ catch(e){$('source').textContent='动画错误：'+e.message;}
+ requestAnimationFrame(animate);
+}
+updateOptions();load();requestAnimationFrame(animate);
+})();
+</script></body></html>

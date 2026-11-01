@@ -50,6 +50,11 @@ const server=http.createServer(async(req,res)=>{
       const src=fs.readFileSync(sourceFile,'utf8');
       const html=compose(src,dir);return sendPage(res,html);
     }
+    // A0 is a self-contained, READ-ONLY time-domain experiment, not a new editor mode.
+    if(req.method==='GET' && url.pathname==='/a0')
+      return sendPage(res,fs.readFileSync(path.join(gameDir,'experiments','a0-periodic-ribbon','index.html'),'utf8'));
+    if(req.method==='GET' && url.pathname==='/a0/core.js')
+      return reply(res,200,fs.readFileSync(path.join(gameDir,'experiments','a0-periodic-ribbon','core.js'),'utf8'),'application/javascript; charset=utf-8');
     if(req.method==='GET' && url.pathname==='/perf')return sendPage(res,loadPage('perf.html'));
     if(req.method==='GET' && url.pathname==='/vfx/editor-publish.js')return reply(res,200,loadPage('editor-publish.js'),'application/javascript; charset=utf-8');
     if(req.method==='GET' && url.pathname==='/vfx/vfx-bake-export.js')return reply(res,200,loadPage('vfx-bake-export.js'),'application/javascript; charset=utf-8');

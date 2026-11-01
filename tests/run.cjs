@@ -7,7 +7,8 @@ const targets=[
   'workshop/test-workflow.cjs',
   'workshop/test-runtime.cjs',
   'workshop/test-bake-contract.cjs',
-  'tests/standalone-contract.cjs'
+  'tests/standalone-contract.cjs',
+  'tests/a0-periodic-ribbon.cjs'
 ];
 let failed=0;
 for(const script of targets){
