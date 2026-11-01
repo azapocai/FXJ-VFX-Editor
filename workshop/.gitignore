@@ -1,0 +1,6 @@
+# Local editing autosaves; never commit a private intermediate state.
+draft.local.json
+*.tmp
+
+# Local versioned snapshots of approved editor settings; do not commit private drafts.
+local-backups/

@@ -1,0 +1,21 @@
+'use strict';
+// Lightweight, non-mutating source contract. Full RGBA/ZIP browser tests require Playwright.
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const root=__dirname;
+const renderer=fs.readFileSync(path.join(root,'renderer-v2.2.1.html'),'utf8');
+const exporter=fs.readFileSync(path.join(root,'vfx-bake-export.js'),'utf8');
+const server=fs.readFileSync(path.join(root,'dev-server.cjs'),'utf8');
+assert(renderer.includes('window.__FXJ_VFX_BAKE'),'Bake API not installed in renderer');
+assert(renderer.includes('renderActorLight(time)'),'Bake API must update the character light layer');
+assert(renderer.includes('preserveDrawingBuffer:true'),'WebGL2 must preserve exportable RGBA buffers');
+assert(renderer.includes('restoreHistory(saved.entry)'),'Bake must restore editor state without recording an edit');
+assert(exporter.includes('class StoredZip'),'No PNG ZIP packer');
+assert(exporter.includes('function plist('),'Missing Cocos 2.4 plist output');
+assert(exporter.includes('fxBakeAllowFallback'),'Missing browser quality fallback guard');
+assert(exporter.includes('seamless:false'),'Continuous idle export may not be truly seamless');
+assert(server.includes('/vfx/vfx-bake-export.js')&&server.includes('<script src="/vfx/vfx-bake-export.js"></script>'),'Exporter must be editor-only');
+new vm.Script(exporter,{filename:'vfx-bake-export.js'});
+console.log('PASS · VFX deterministic bake hook, alpha preserving WebGL2, state restoration, ZIP/PLIST exporter, local editor wiring.');

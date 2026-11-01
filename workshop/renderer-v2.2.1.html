@@ -1,0 +1,1926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FXJ-001 · 灵气环绕 VFX 突破聚能编排工作台 v2.2.1</title>
+  <style>
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, "Microsoft YaHei", system-ui, sans-serif; background:#080e14; color:#e4e9eb; }
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1d303c 0%,#0b1119 40%,#070c12 100%)}.app{max-width:1380px;margin:auto;padding:28px 34px 65px}.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2d3943;padding-bottom:24px;margin-bottom:24px}.topbar h1{font-size:30px;font-weight:650;letter-spacing:1px;margin:8px 0}.topbar h1 span{font-weight:300;color:#9cafbd}.topbar p,.note{color:#82929f;font-size:12px;line-height:1.8;margin:4px 0}.eyebrow,.view-heading,.sectiontitle{font-size:11px;letter-spacing:2px;color:#a2cce0;font-weight:650}.status{border:1px solid #325c67;color:#86e4d9;padding:9px 13px;border-radius:25px;font:11px ui-monospace,monospace}.layout{display:grid;grid-template-columns:minmax(380px,1fr) 350px;gap:24px}.view-panel,.panel{background:#101922;border:1px solid #2a3844;border-radius:14px}.view-panel{padding:18px}.view-heading{display:flex;justify-content:space-between;padding:0 3px 15px}.preview-shell{display:flex;justify-content:center;background:linear-gradient(135deg,#0b1018,#0e1620);padding:12px;border-radius:8px;min-height:560px}.preview{width:min(100%,395px);aspect-ratio:750/1334;max-height:76vh;position:relative;isolation:isolate;overflow:hidden;background:#202a30;box-shadow:0 20px 55px #0009}.preview .fx,.room,.default-character,.character-image{position:absolute;inset:0;width:100%;height:100%}.fx{pointer-events:none}.behind{z-index:2}.default-character,.character-image{z-index:3;object-fit:fill;pointer-events:none}.infront{z-index:4}.room{z-index:1;background:radial-gradient(ellipse at 49% 45%,#5e6a70 0%,#343e45 48%,#182029 100%)}.wall{position:absolute;top:0;left:0;right:0;height:65%;background:linear-gradient(110deg,#212b30 0,#46535a 46%,#242c31 100%);box-shadow:inset 0 -50px 90px #21252a99}.roof{position:absolute;inset:0 0 auto;height:13%;background:repeating-linear-gradient(15deg,#101820 0 14px,#2d3035 15px 30px);opacity:.8}.window{position:absolute;top:19%;left:7%;width:37%;height:29%;border:15px solid #242d31;background:linear-gradient(100deg,#819ba4,#bfd0c9,#7f989e);box-shadow:0 0 80px 8px #9da9ac45}.lattice{width:100%;height:100%;background:repeating-linear-gradient(to right,transparent 0 28%,#283139 29% 32%,transparent 33% 54%),repeating-linear-gradient(to bottom,transparent 0 23%,#2b353b 24% 27%,transparent 28% 52%)}.furniture{position:absolute;top:53%;background:#20252a;box-shadow:0 20px 30px #0008}.furniture.left{left:0;width:23%;height:23%;border-top:9px solid #333437}.furniture.right{right:0;width:24%;height:26%;border-top:10px solid #373538}.floor{position:absolute;inset:72% 0 0;background:repeating-linear-gradient(97deg,#35393d 0 70px,#272b30 72px 75px,#35393d 76px 120px);box-shadow:inset 0 28px 50px #12191ccc}.sunray{position:absolute;left:7%;top:35%;width:42%;height:45%;background:linear-gradient(120deg,#c8e4ed2e,#c8e4ed00 70%);filter:blur(25px);transform:rotate(-17deg)}.stagemark{position:absolute;top:2%;left:4%;right:4%;display:flex;justify-content:space-between;z-index:7;font:10px ui-monospace,monospace;letter-spacing:1px;color:#d4f1ffb0}.hint{position:absolute;bottom:2%;z-index:7;left:0;width:100%;text-align:center;font:10px system-ui;color:#cbd5dab0;text-shadow:0 1px 4px #000}.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding-top:15px}.toolbar button{flex:1 1 auto}.controls{display:flex;flex-direction:column;gap:14px}.panel{padding:21px}.sectiontitle{margin-bottom:12px}.panel label:not(.upload){display:block;font-size:12px;color:#b7c3cb;margin-top:21px}.panel output{float:right;color:#7accf2;font-family:ui-monospace,monospace}input[type=range]{width:100%;appearance:none;height:4px;accent-color:#7ac5e8;background:#384753;display:block;margin:16px 0 4px;border-radius:4px}input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid #b7e5fa;border-radius:100%;background:#1e6580;cursor:pointer}.presets{display:flex;gap:10px;margin-top:25px}.presets button{flex:1}button,.upload{border:1px solid #355267;background:#1a303e;color:#bad5e4;padding:10px 12px;border-radius:7px;cursor:pointer;font:12px system-ui;transition:background .15s}button:hover,.upload:hover{background:#274960}.upload{display:block;margin:12px 0}.upload input{max-width:100%;display:block;margin-top:9px;color:#9caeb8;font-size:11px}.smallnote{font-size:11px;line-height:1.7;color:#80929e}.foot{font-size:12px;color:#7c929f;line-height:1.9}.foot strong{color:#c0d8e5}.foot p{margin-bottom:0}@media(max-width:980px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr}.foot{grid-column:1/-1}.preview{max-height:78vh}}@media(max-width:620px){.app{padding:16px}.topbar{align-items:flex-start}.topbar h1{font-size:23px}.status{font-size:9px;padding:7px}.view-panel{padding:10px}.preview-shell{padding:4px;min-height:0}.preview{max-height:none;max-width:380px}.controls{grid-template-columns:1fr}}
+.room.custom-bg{background-position:center;background-repeat:no-repeat;background-size:cover}.room.custom-bg>*{display:none}.character-image[hidden],.default-character[hidden]{display:none}.character-image{inset:auto;left:50%;top:50%;width:65%;height:60%;transform:translate(-50%,-50%);object-fit:contain}.error{position:absolute;top:20%;left:10%;right:10%;z-index:30;border:1px solid #e88776;background:#342222;color:#fff;padding:20px}
+
+
+
+/* V0.6: No embedded scene or character. Both WebGL/2D canvases stay transparent. */
+.preview{background:radial-gradient(ellipse at 51% 54%,#263744 0,#101c28 52%,#0a111b 100%)}
+.preview::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(45deg,#fff2 25%,transparent 25%,transparent 75%,#fff2 75%),linear-gradient(45deg,#fff2 25%,transparent 25%,transparent 75%,#fff2 75%);
+ background-size:48px 48px;background-position:0 0,24px 24px;opacity:.12}
+.room:not(.custom-bg){background:none!important}.room{pointer-events:none}
+.room.custom-bg{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.character-image{z-index:3}.fx.core{z-index:5;pointer-events:none}
+  .core-visibility-controls{padding:10px 11px;margin:9px 0;border:1px solid #324b5a;background:#10202a;border-radius:8px}
+  .core-visibility-controls label{display:block;margin:5px 0;font-size:12px;color:#c7e6fa;cursor:pointer}
+  .core-visibility-controls input{accent-color:#60c8ff;margin-right:8px}
+  .core-visibility-controls label.is-disabled{opacity:.45}
+
+
+
+  .breakthrough-config{border:1px solid #42617a;background:linear-gradient(150deg,#152b39,#101d2a);padding:12px;border-radius:10px;margin-top:12px}
+  .breakthrough-config label.editor-control{margin:10px 0 0}
+  .breakthrough-config .editor-number{width:100%;max-width:100%;margin-top:6px}
+  .breakthrough-toggle{display:block;color:#c1e7ff;font-size:12px;margin:12px 0 5px;cursor:pointer}
+  /* Light follows the separately uploaded character alpha, NOT the background. */
+  .fx.actor-light{position:absolute;inset:0;width:100%;height:100%;z-index:4;mix-blend-mode:screen;pointer-events:none}
+  .fx.infront{z-index:5}
+  .fx.core{z-index:6}
+
+/* v1.6 tuning studio */
+.editor-control{font-size:12px;color:#cbd8e3;margin:7px 0 9px;display:block}
+.editor-control .meter{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px}.editor-control output{color:#9cddff}
+.editor-control input[type=range]{margin:4px 0 14px;height:5px}
+.editor-panels details{border-top:1px solid #2a3a49;padding:12px 0}
+.editor-panels summary{cursor:pointer;list-style:none;color:#bce8ff;letter-spacing:.5px;font-weight:650;font-size:13px}
+.editor-panels summary::before{content:'▸';margin-right:8px;color:#79a7c6}
+.editor-panels details[open] summary::before{content:'▾'}
+.editor-panels .intro{font-size:11px;color:#9bafbb;line-height:1.7;margin:9px 0}
+.editor-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.editor-buttons button{flex:1 1 auto}
+.editor-select,.editor-number,.editor-color{background:#0c1922;color:#dbedfc;border:1px solid #3c5668;border-radius:6px;padding:8px;font-size:12px;max-width:100%}
+.editor-select{width:100%}.editor-number{width:100%}.editor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.editor-grid label{display:block!important;margin:0!important;color:#a9c5d8;font-size:11px!important}
+.editor-grid input{margin-top:4px}.editor-feedback{color:#95dfc2;font-size:11px;min-height:18px;line-height:1.6;overflow-wrap:anywhere}
+.editor-feedback.warn{color:#f0c18e}
+#pathOverlay{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;display:none;touch-action:none}
+#pathOverlay.editing{display:block;pointer-events:auto;cursor:crosshair}
+.editor-active{background:#286588!important;color:#fff!important}
+@media(min-width:981px){.view-panel{position:sticky;top:12px;align-self:start}}
+@media(max-width:980px){.view-panel{position:static}}
+@media(max-width:980px){.editor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v1.7 cinematic timeline */
+.motion-panel{border-color:#2e5976;background:linear-gradient(160deg,#122839 0%,#10202b 65%,#101b25 100%)}
+.motion-timeline-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a9d9ef;font-size:12px;margin-top:12px}
+.motion-timeline-meta output{color:#f8e4ab;font:600 12px ui-monospace,monospace;white-space:nowrap}
+#timelineSeek{width:100%;margin:13px 0 7px;accent-color:#71d1ff;cursor:pointer}
+.motion-modes button{min-width:120px}.motion-panel details{margin-top:12px;border-top:1px solid #315269;padding-top:10px}
+.motion-panel summary{cursor:pointer;color:#aee4ff;font-size:12px;font-weight:650}
+.motion-panel .editor-control{margin:9px 0}
+
+/* v2.0: selected-stream material and particle controls with shared core, not 16 simultaneously active strips. */
+.stream-list{max-height:440px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin:11px 0;border:1px solid #2c4456;border-radius:9px;padding:7px;background:#091620}
+.stream-row{display:grid;grid-template-columns:auto 22px minmax(80px,1fr) 96px auto;gap:7px;align-items:center;border:1px solid #264052;border-radius:7px;padding:7px;background:#132431;min-width:0}
+.stream-row[data-off="true"]{opacity:.56}.stream-row.is-selected{border-color:#70caff;background:#17384a}
+.stream-row .stream-name{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.stream-row .stream-no{font:10px ui-monospace,monospace;color:#95cfe9}
+.stream-row .stream-group{background:#102536;border:1px solid #3a6075;color:#c7e3f4;border-radius:5px;min-width:0;width:100%;padding:5px 2px;font-size:11px}
+.stream-row button{padding:6px 8px;font-size:11px}.stream-row input[type=checkbox]{width:16px;height:16px;accent-color:#83d6fb;cursor:pointer;margin:0}
+.stream-group-summary{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#a6c6dc;font-size:11px}
+.stream-group-summary span{padding:4px 7px;border:1px solid #375268;border-radius:7px}
+.stream-copy-controls,.stream-bulk{margin-top:11px;padding-top:6px;border-top:1px solid #2a3a49}
+#activeStreamLabel{color:#8de2f6;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.stream-row{grid-template-columns:auto 18px minmax(60px,1fr) 80px auto;gap:4px;padding:6px 3px}.stream-row .stream-name,.stream-row .stream-group,.stream-row button{font-size:10px}}
+
+/* v2.0 selected-stream editor */
+.selection-indicator{margin:10px 0;padding:11px;border:1px solid #327fa4;border-radius:8px;background:#102f41;color:#d5f3ff;font-size:12px;font-weight:650}
+.shared-core-panel{margin:16px 0;padding:11px;border:1px solid #294c61;border-radius:7px}.shared-core-panel summary,.per-track summary{color:#bde9ff;cursor:pointer;font-size:12px;font-weight:650}
+.per-track{margin:12px 0;padding:12px;border:1px solid #254b60;border-radius:8px}.editor-control.is-disabled{opacity:.42;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><div><div class="eyebrow">FXJ-001 / CULTIVATION VFX · LIGHTING LAB 21</div><h1>灵气环绕 <span>16 流束 · 人物受光工作台</span></h1><p>16 条独立编辑 · 雾丝细节 / 珠光亮芯 / 微粒纹理 · 无缝挂机 · JSON</p></div><span class="status">● V2.2.1 / BREAKTHROUGH LOOP</span></header>
+  <main class="layout">
+    <section class="view-panel">
+      <div class="view-heading"><span>01 / 动态合成预览</span><span id="fps">-- FPS</span></div>
+      <div class="preview-shell">
+        <div class="preview" id="stage">
+          <div id="bgArt" class="room" aria-hidden="true"></div>
+          <canvas class="fx behind" id="fxBehind" width="750" height="1334"></canvas>
+          <img id="characterImg" class="character-image" alt="自定义透明人物素材" hidden>
+          <canvas class="fx actor-light" id="fxActorLight" width="375" height="667" aria-label="人物动态蓝白受光合成层"></canvas>
+          <canvas class="fx infront" id="fxFront" width="750" height="1334"></canvas>
+          <canvas class="fx core" id="fxCore" width="750" height="1334"></canvas>
+          <canvas id="pathOverlay" width="750" height="1334" aria-label="拖动流束控制点编辑轨迹"></canvas>
+          <div class="stagemark"><span>LIVE / FX COMPOSITE</span><span>750 × 1334</span></div>
+          <div class="hint">WebGL2 光效 · 柔边受光 · 突破演示可定时 · 16 条流束</div>
+        </div>
+      </div>
+      <div class="toolbar"><button id="pauseBtn" type="button">Ⅱ 暂停</button><button id="compareBtn" type="button">◉ 隐藏光效</button><button id="saveBtn" type="button">↓ 导出特效透明 PNG（含人物受光）</button><button id="resetBtn" type="button">↺ 恢复默认</button></div>
+    </section>
+    <aside class="controls">
+      <div class="panel motion-panel">
+        <div class="sectiontitle">02 / 灵气运动编排 · 视频对标</div>
+        <p class="note">默认【挂机连续模式】：主光带常驻、移动亮芯分批更新、吸纳错峰、核心保底。视频演示是有起有落的单次表演，不强行回环。</p>
+        <div class="editor-buttons motion-modes"><button type="button" id="showcaseModeBtn">视频演示 · 单次</button><button type="button" id="idleModeBtn" class="editor-active">挂机持续 · 无重置</button></div>
+        <div class="breakthrough-config" id="breakthroughConfig" hidden>
+          <div class="editor-buttons"><button type="button" id="breakthroughPresetBtn">✦ 突破聚能预设</button><button type="button" id="normalShowcaseBtn">普通演示预设</button></div>
+          <label class="editor-control">演示总时长（秒）<input class="editor-number" id="showcaseDuration" type="number" min="3" max="60" step="0.5" value="10"></label>
+          <label class="editor-control">高潮出现位置 <output id="burstPeakLabel">82%</output><input id="burstPeak" type="range" min="0.50" max="0.94" step="0.01" value="0.82"></label>
+          <label class="editor-control">突破能量强度 <output id="burstPowerLabel">2.20</output><input id="burstPower" type="range" min="0" max="4" step="0.05" value="2.2"></label>
+          <label class="editor-control">突破临时参与流束数 <output id="burstStreamsLabel">12 条</output><input id="burstStreams" type="range" min="0" max="16" step="1" value="12"></label>
+          <label class="breakthrough-toggle"><input id="burstEnabled" type="checkbox" checked> 启用突破高潮 / 临时备用流束</label>
+          <label class="breakthrough-toggle"><input id="showcaseLoop" type="checkbox"> 循环播放视频演示（便于边观察边调参）</label>
+          <p class="smallnote">只作用于「视频演示」；挂机保持你在④中实际启用的流束。每条流束的「出现/飞行」参数沿用 10 秒模板比例，并按演示总时长自动伸缩。</p>
+        </div>
+        <div class="motion-timeline-meta"><span id="phaseLabel">起势 / 聚气</span><output id="timelineClock">0.00 / 10.00s</output></div>
+        <input type="range" id="timelineSeek" min="0" max="10" step="0.01" value="0" aria-label="拖动动画时间轴">
+        <div class="editor-buttons"><button id="timelinePlayBtn" type="button">Ⅱ 暂停时间轴</button><button id="timelineReplayBtn" type="button">↻ 重启 / 从头重播</button></div>
+        <p class="smallnote">挂机模式可持续运行，不会每 10 秒重置。此时间轴只用于手动检查前 10 秒；视频演示在自定义时长结束后停住，可按“重播”再次播放。</p>
+        <div id="motionSliders"></div>
+
+      </div>
+      <div class="panel"><div class="sectiontitle">03 / 全局参数（所有流束共享）</div><p class="note">全局光带粗细仅改宽度，轨迹展开仅改位置；个别流束的材质、粒子、吸纳及动画请在 ④ 选中后到 ⑤ 工作台修改。</p>
+        <label>流动速度 <output id="speedValue"></output><input type="range" id="speed" min="0" max="2.5" step="0.05" value="0.85"></label>
+        <label>柔光强度 <output id="glowValue"></output><input type="range" id="glow" min="0" max="2" step="0.05" value="1.2"></label>
+        <label>亮度 <output id="brightnessValue"></output><input type="range" id="brightness" min="0.2" max="1.7" step="0.05" value="1.15"></label>
+        <label>光带整体粗细（不改变轨迹） <output id="scaleValue"></output><input type="range" id="scale" min="0.55" max="1.4" step="0.05" value="1"></label>
+        <label>曲线扰动 <output id="turbulenceValue"></output><input type="range" id="turbulence" min="0" max="2" step="0.05" value="0.65"></label>
+        <label>粒子数量 <output id="particlesValue"></output><input type="range" id="particles" min="0" max="100" step="5" value="42"></label>
+        <label>快速启用数量（按槽位顺序） <output id="streamCountValue"></output><input type="range" id="streamCount" min="0" max="16" step="1" value="5"></label><p class="smallnote">快速数量会按槽位顺序开启前 N 条；自定义任意组合请使用下面的「流束管理」逐条开关，结果会同步显示。</p>
+        <label>轨迹展开范围（不改变粗细） <output id="spreadValue"></output><input type="range" id="spread" min="0.45" max="2.1" step="0.05" value="1"></label>
+        <label>丹田吸纳光强 <output id="corePowerValue"></output><input type="range" id="corePower" min="0" max="2" step="0.05" value="1.10"></label>
+        <label>丹田横向位置 <output id="coreXValue"></output><input type="range" id="coreX" min="-100" max="100" step="5" value="0"></label>
+        <label>丹田纵向位置 <output id="coreYValue"></output><input type="range" id="coreY" min="-100" max="100" step="5" value="0"></label>
+        <details class="shared-core-panel"><summary>全局丹田光核（共享，不随流束切换）</summary><p class="smallnote">这里控制所有流束共同使用的光核外观。每条吸纳流的牵引和脉冲贡献，在下方选中该流束后单独调整。</p><div class="core-visibility-controls">
+        <label><input id="coreVisible" type="checkbox" checked> 显示丹田（总开关）</label>
+        <label><input id="coreCenterVisible" type="checkbox" checked> 显示丹田中心 / 柔光</label>
+        <label><input id="coreRingVisible" type="checkbox" checked> 显示丹田旋转外环</label>
+        <label><input id="corePulseVisible" type="checkbox" checked> 显示丹田吸收脉冲 / 爆亮</label>
+        <p class="smallnote">四项均随 JSON 保存；关闭丹田不会关闭灵气流束或停止粒子运动。</p>
+        </div><div id="coreSliders"></div></details>
+        <div class="presets"><button id="subtleBtn" type="button">克制版</button><button id="richBtn" type="button">充盈版</button></div>
+      </div>
+      <div class="panel"><div class="sectiontitle">04 / 换成你的角色与背景</div><p class="note">图片只保存在当前浏览器内存中，不上传服务器。角色建议使用透明 PNG。</p><label class="upload">上传角色透明 PNG <input id="characterFile" type="file" accept="image/png,image/webp,image/*"></label><label class="upload">上传背景图片 <input id="backgroundFile" type="file" accept="image/*"></label><button type="button" id="clearImages">清除已上传图片</button>
+        <div class="light-settings" style="border:1px solid #304f64;background:#10222f;border-radius:9px;margin:12px 0;padding:10px 12px">
+          <div style="font-weight:700;color:#b9eaff;margin-bottom:7px">人物动态受光 · 只作用于上传的透明角色</div>
+          <label style="display:block;font-size:12px;margin:7px 0"><input type="checkbox" id="actorLightEnabled" checked> 启用流光同步受光</label>
+          <label>受光强度 <output id="actorLightStrengthValue">1.10</output><input id="actorLightStrength" type="range" min="0" max="2.5" step="0.05" value="1.1"></label>
+          <label>受光范围 <output id="actorLightRadiusValue">1.00</output><input id="actorLightRadius" type="range" min="0.5" max="2.5" step="0.05" value="1"></label>
+          <label>受光边缘柔化 <output id="actorLightFeatherValue">8</output><input id="actorLightFeather" type="range" min="0" max="20" step="1" value="8"></label>
+          <label>丹田补光权重 <output id="actorLightCoreValue">0.70</output><input id="actorLightCore" type="range" min="0" max="2" step="0.05" value="0.7"></label>
+          <div id="actorLightStatus" class="smallnote">等待上传透明角色 PNG；不会修改原图，也不会照亮背景。</div>
+        </div>
+        <div class="smallnote">角色自动以约定的画面坐标放置，可直接用下方滑块微调。</div>
+        <label>人物尺寸 <output id="charSizeValue"></output><input type="range" id="charSize" min="0.45" max="1.5" step="0.05" value="1"></label>
+        <label>人物纵向偏移 <output id="charYValue"></output><input type="range" id="charY" min="-180" max="180" step="5" value="0"></label>
+      </div>
+
+      <div class="panel editor-panels" id="editorPanel">
+        <div class="sectiontitle">05 / 当前流束完整参数编辑</div>
+        <p class="note">先在④中点「编辑」，再调整①材质、②粒子、③吸纳反馈、⑤轨迹与动画。所有单条参数随选中流束同步；丹田全局外观单独保留。</p><div id="selectedRouteHeading" class="selection-indicator" aria-live="polite">当前选中：01 / 16</div>
+        <div class="editor-buttons">
+          <button type="button" id="editPathBtn">✎ 开启画面拖点</button>
+          <button type="button" id="undoEditBtn" title="Ctrl+Z">↶ 撤销 Ctrl+Z</button><button type="button" id="redoEditBtn" title="Ctrl+Y">↷ 重做 Ctrl+Y</button>
+        </div>
+        <details open id="materialDetail"><summary>① 当前流束 · 雾丝 / 亮芯材质</summary><p class="intro">仅作用于当前选中的流束；边缘虚化加强，主体亮度独立保留。</p><div id="materialSliders"></div></details>
+        <details id="particleDetail"><summary>② 当前流束 · 粒子 / 吸纳</summary><p class="intro">只调整这条流束的粒子，不影响其他流束；整体粒子预算仍在上方全局区。</p><div id="particleSliders"></div></details>
+        <details id="intakeDetail"><summary>③ 当前流束 · 吸纳牵引 / 丹田贡献</summary><p class="intro" id="intakeHelp">仅丹田吸纳类流束有效；更强的牵引会更早弯向丹田，脉冲贡献控制本条到达时的光核响应。</p><div id="intakeSliders"></div></details>
+
+        <details open id="streamManagement"><summary>④ 流束管理 · <span id="activeStreamLabel">5 / 16 启用</span></summary>
+          <p class="intro">16 个槽位为容量，并不等于同时渲染。点击某行「编辑」会联动切换①②③⑤的全部参数；关闭的流束不会消耗光带绘制开销。</p>
+          <div class="stream-group-summary" id="groupSummary"></div>
+          <div id="streamList" class="stream-list" aria-label="16条灵气独立启用和分组"></div>
+          <div class="stream-bulk">
+            <label class="editor-control">操作分组 <select id="bulkGroup" class="editor-select"><option value="main">主灵气</option><option value="secondary">辅助雾丝</option><option value="intake">丹田吸纳</option></select></label>
+            <div class="editor-buttons"><button type="button" id="enableGroupBtn">启用本组</button><button type="button" id="disableGroupBtn">关闭本组</button></div>
+          </div>
+          <div class="stream-copy-controls">
+            <label class="editor-control">复制目标槽位 <select id="copyTarget" class="editor-select"><option value="auto">自动选择一个未启用槽位</option></select></label>
+            <div class="editor-buttons"><button type="button" id="cloneRouteBtn">复制整条</button><button type="button" id="mirrorRouteBtn">左右镜像复制</button></div>
+            <div class="editor-buttons"><button type="button" id="copySettingsBtn">仅复制材质 / 动画参数</button><button type="button" id="copyPathBtn">仅复制轨迹 / 深度</button></div>
+            <div class="editor-buttons"><button type="button" id="jitterRouteBtn">轻微扰动复制</button><button type="button" id="selectUnusedBtn">定位备用槽位</button></div>
+          </div>
+          <p id="streamPerfNote" class="smallnote">默认启用 5 / 16 条，其他 11 条不绘制。</p>
+        </details>
+        <details open id="routeDetail"><summary>⑤ 当前流束 · 轨迹 / 动画</summary>
+          <p class="intro">选中流束后可调颜色、宽度、强度及每个控制点的 X、Y、前后深度 Z（负数在人物后方，正数在人物前方）。开启画面拖点可直接调整 X/Y。</p>
+          <label class="editor-control">选择流束（包含未启用槽位）<select id="routeSelect" class="editor-select"></select></label>
+          <div id="routeStatus" class="smallnote"></div><div id="routeSliders"></div><details class="per-track"><summary>本条流束 · 动画轨道（有实际作用）</summary><p class="intro">挂机模式里，出现时间用于错峰相位、飞行时长用于回环周期；演示模式里对应真实出现时刻和飞行时长。拖尾、亮度两种模式均生效。</p><div id="trackSliders"></div><div id="trackReadout" class="editor-feedback"></div></details>
+          <label class="editor-control">流束颜色 <input id="routeColor" class="editor-color" type="color" value="#69c6ff"></label>
+          <label class="editor-control">选择曲线控制点<select id="knotSelect" class="editor-select"></select></label>
+          <div class="editor-grid"><label>X<input id="knotX" class="editor-number" type="number" min="0" max="750" step="1"></label><label>Y<input id="knotY" class="editor-number" type="number" min="0" max="1334" step="1"></label><label>深度 Z<input id="knotZ" class="editor-number" type="number" min="-1" max="1" step="0.05"></label></div>
+          <p class="smallnote" id="knotHelp">吸纳流束的终点固定跟随丹田，不能单独拖动；可通过丹田 X/Y 滑块调整。</p>
+          <div class="editor-buttons"><button id="insertKnotBtn" type="button">＋ 中间插入控制点</button><button id="deleteKnotBtn" type="button">－ 删除控制点</button><button id="resetRouteBtn" type="button">↺ 恢复本条</button></div>
+        </details>
+        <details open><summary>⑥ 配置保存 / 导入导出</summary>
+          <p class="intro">保存的是参数与控制点，不包含角色、背景图片。可导出 JSON 作为正式 VFX 配置。</p>
+          <div class="editor-buttons"><button id="exportConfigBtn" type="button">↓ 导出 JSON</button><button id="saveLocalBtn" type="button">本机记住配置</button><button id="loadLocalBtn" type="button">恢复本机配置</button></div>
+          <label class="upload">导入 JSON 配置<input id="importConfigFile" type="file" accept=".json,application/json"></label>
+          <div id="editorFeedback" class="editor-feedback" role="status"></div>
+        </details>
+      </div>
+      <div class="panel foot"><strong>验证边界</strong><p>这是可执行的浏览器 Tech Spike。左上帧率栏会显示 WebGL2 或 Canvas 2D；仅 WebGL2 模式使用完整噪声纹理 Shader；丹田光核两种模式均使用透明 Canvas 2D。未经 Cocos Creator 2.4.11 与手机测试，不能判定正式可用。上传的是包含蓝光的截图会造成叠加重影，建议用去光后的独立背景与人物素材。</p></div>
+    </aside>
+  </main>
+</div>
+<script>
+/* FXJ-001 VFX Tech Spike v2.0 — unified per-route editor for up to 16 ribbons. No build step.
+   Visual-only reference implementation. No game-state mutation or production claims. */
+(() => {
+  'use strict';
+  const W = 750, H = 1334;
+  const defaults = { speed: .79, glow: 1.57, brightness: 1.55, scale: 1, turbulence: .57, particles: 72, streamCount: 5, spread: 1.00, converge: .90, corePower: 1.38, coreX: 0, coreY: 0, charSize: 1, charY: 0,
+    mistStrength:1.0, silkStrength:1.0, fiberStrength:1.0, highlightStrength:1.0, edgeSoftness:1.65, highlightLength:1.0, highlightRate:1.0, brushStrength:1.0, vaporCurl:1.1, pearlSheen:1.15, microDust:0.9,
+    particleSize:1.0, particleBrightness:1.0, intakeParticleBoost:1.0, particleAcceleration:.72,
+    coreSize:1.0, corePulseRate:1.0, coreRingStrength:1.0, bloomStrength:1.1, motionIntensity:1.2, trailBloom:1.15,
+    coreVisible:true, coreCenterVisible:true, coreRingVisible:true, corePulseVisible:true,
+    actorLightEnabled:true,actorLightStrength:1.1,actorLightRadius:1.0,actorLightCore:.7,actorLightFeather:8 };
+  const state = {...defaults};
+  const coreVisibilityKeys=['coreVisible','coreCenterVisible','coreRingVisible','corePulseVisible'];
+  const booleanStateKeys=[...coreVisibilityKeys,'actorLightEnabled'];
+  let lightMaskDirty=true;
+
+  const $ = (id) => document.getElementById(id);
+  const rangeIds = ['speed','glow','brightness','scale','turbulence','particles','streamCount','spread','corePower','coreX','coreY','charSize','charY','actorLightStrength','actorLightRadius','actorLightCore','actorLightFeather'];
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const frac = (v) => v - Math.floor(v);
+  const hash = (seed) => frac(Math.sin(seed * 127.1 + 19.19) * 43758.5453);
+  const smooth = (a, b, x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
+  // Two independent visual families. ORBIT ribbons preserve long airy space / front-back
+  // traversal; INTAKE threads begin near those ribbons and terminate at the core.
+  // 750x1334 coordinates, detached from any uploaded art.
+  // A deliberately asymmetric figure-eight around the waist and both palms.
+  // Independent absorption threads originate locally from the orbit; they never
+  // bend an entire ribbon straight into the focal point.
+  // FXJ v1.6 | 750 x 1334 coordinates. Keep a clear head/face area.
+  // REAR: shoulder-level atmospheric sweep; FRONT: palm -> torso -> palm,
+  // with explicit depth turnarounds. INTAKE: only fine light and particles
+  // converge, never the whole main vapor sheet. The body image is not modified.
+  // ART-DIRECTED V1.6: deliberate overlapping S-scapes, varied high and low
+  // inflections, separated front/back energies.  Not multiple parallel loops.
+  // Unit stage: 750 x 1334, focal center 375,736.
+  // V1.6 COMPOSITION: connected breathing circulation, not two detached loops.
+  // Rear veil travels from the left side upward across the shoulders to the right.
+  // A distinct near-camera return travels back right-to-left through both palms.
+  // A soft bridge introduces a visual relationship between the two flows without
+  // producing a permanent hard ring around the character.
+  const orbitRoutes = [
+    {name:'rear-breath',kind:'orbit',knots:[[146,776],[164,730],[196,673],[238,630],[293,610],[352,619],[419,647],[482,669],[534,659],[578,633],[619,663],[644,716]],
+      depth:[-.96,-.98,-.99,-.99,-.98,-.96,-.94,-.92,-.90,-.90,-.91,-.96],width:46,intensity:1.18,hue:[.28,.71,1.0],seed:1.6,echo:.60},
+    {name:'front-return',kind:'orbit',knots:[[642,744],[612,787],[570,825],[517,825],[472,807],[428,777],[384,757],[338,757],[294,777],[252,808],[211,824],[173,795],[145,752]],
+      depth:[-.84,-.56,-.15,.48,.89,.97,.99,.97,.89,.61,.20,-.42,-.88],width:39,intensity:1.06,hue:[.34,.79,1.0],seed:4.3,echo:.44},
+    {name:'bridging-wisp',kind:'orbit',knots:[[203,747],[255,710],[306,678],[359,677],[407,705],[450,738],[503,757],[551,736]],
+      depth:[-.94,-.86,-.70,-.36,.27,.62,.38,-.60],width:23,intensity:.47,hue:[.47,.85,1.0],seed:6.8,echo:.22}
+  ];
+  const intakeRoutes = [
+    {name:'left-intake',kind:'intake',knots:[[299,692],[321,707],[341,718],[359,729],[375,736]],
+      depth:[-.28,.10,.54,.88,1],width:7.8,intensity:.81,hue:[.48,.85,1],seed:9.7,echo:.12},
+    {name:'right-intake',kind:'intake',knots:[[476,721],[447,716],[419,717],[395,727],[375,736]],
+      depth:[-.15,.21,.60,.91,1],width:7.7,intensity:.85,hue:[.51,.87,1],seed:13.2,echo:.12},
+    {name:'left-palm-intake',kind:'intake',knots:[[217,793],[276,774],[323,741],[351,731],[375,736]],
+      depth:[.15,.55,.87,.99,1],width:5.5,intensity:.43,hue:[.55,.89,1],seed:15.2,echo:.08},
+    {name:'right-palm-intake',kind:'intake',knots:[[543,798],[486,770],[438,738],[408,727],[375,736]],
+      depth:[.08,.50,.85,.98,1],width:5.5,intensity:.46,hue:[.54,.89,1],seed:17.6,echo:.08}
+  ];
+  // Sixteen permanent slots. Nine EXTRA paths are initialized from existing
+  // art-directed sources with deterministic offsets; they start DISABLED.
+  // Disabled slots are neither tessellated nor passed to the particle renderer.
+  const bonusSpecs = [
+    ['aux-upper-left','rear-breath',-22,-42, .96,'secondary',.46],
+    ['aux-upper-right','rear-breath', 33,-30, .92,'secondary',.88],
+    ['aux-front-soft','front-return',-25, 16, .84,'secondary',1.34],
+    ['aux-front-high','front-return', 22,-25, .78,'main',1.82],
+    ['aux-bridge-west','bridging-wisp',-28, 20, .90,'secondary',2.26],
+    ['aux-bridge-east','bridging-wisp', 33,-18, .94,'secondary',2.78],
+    ['aux-intake-left','left-intake',-34, 18, .94,'intake',3.14],
+    ['aux-intake-right','right-intake', 32, -8, .92,'intake',3.65],
+    ['aux-intake-palm','left-palm-intake',-20,-18, .88,'intake',4.21]
+  ];
+  const originals = [...orbitRoutes,...intakeRoutes];
+  const extraRoutes = bonusSpecs.map(([name,sourceName,dx,dy,scaleFactor,group,seedOffset],i)=>{
+    const base=JSON.parse(JSON.stringify(originals.find(r=>r.name===sourceName)));
+    base.name=name; base.seed+=seedOffset; base.group=group; base.enabled=false;
+    base.knots=base.knots.map(([x,y],j)=>{
+      if(base.kind==='intake'&&j===base.knots.length-1)return [375,736];
+      return [Math.round(clamp(375+(x-375)*scaleFactor+dx,0,750)),Math.round(clamp(736+(y-736)*scaleFactor+dy,0,1334))];
+    });
+    base.width=Math.round(base.width*(group==='secondary'?.63:.84)*10)/10;
+    base.intensity=Math.round(base.intensity*(group==='secondary'?.68:.82)*100)/100;
+    return base;
+  });
+  const allRoutes = [...originals,...extraRoutes];
+  const materialKeys=['mistStrength','silkStrength','fiberStrength','highlightStrength','edgeSoftness','highlightLength','highlightRate','brushStrength','vaporCurl','pearlSheen','microDust'];
+  const particleKeys=['particleSize','particleBrightness','intakeParticleBoost','particleAcceleration'];
+  const sharedCoreKeys=['coreSize','corePulseRate','coreRingStrength'];
+  function freshVisual(){return {material:Object.fromEntries(materialKeys.map(k=>[k,defaults[k]])),particles:Object.fromEntries(particleKeys.map(k=>[k,defaults[k]])),absorb:{pull:1.0,coreGain:1.0}};}
+  allRoutes.forEach((r,i)=>{r.enabled=i<5;r.group=r.group||(r.kind==='intake'?'intake':i<2?'main':'secondary');r.visual=freshVisual();});
+  const initialRoutes = JSON.parse(JSON.stringify(allRoutes));
+  let streamManagerReady=false;
+  const streamGroups=['main','secondary','intake'];
+  const streamGroupLabels={main:'主灵气',secondary:'辅助雾丝',intake:'丹田吸纳'};
+  const activeRoutes=()=>allRoutes.filter(r=>r.enabled);
+  const streamCount=()=>activeRoutes().length;
+  // Explicit art-directed 10-second tracks. These are not baked video frames.
+  const trackDefaults = {
+    'rear-breath':       {spawnTime:2.15,travelTime:5.35,trailLength:.46,headBrightness:1.30},
+    'front-return':      {spawnTime:3.15,travelTime:5.30,trailLength:.38,headBrightness:1.45},
+    'bridging-wisp':     {spawnTime:4.15,travelTime:4.25,trailLength:.34,headBrightness:.90},
+    'left-intake':       {spawnTime:5.50,travelTime:2.45,trailLength:.30,headBrightness:1.45},
+    'right-intake':      {spawnTime:5.62,travelTime:2.53,trailLength:.28,headBrightness:1.50},
+    'left-palm-intake':  {spawnTime:5.80,travelTime:2.05,trailLength:.26,headBrightness:1.20},
+    'right-palm-intake': {spawnTime:6.00,travelTime:1.95,trailLength:.26,headBrightness:1.20}
+  };
+  for(const [i,spec] of bonusSpecs.entries()){
+    const [name,sourceName]=spec, base=trackDefaults[sourceName];
+    trackDefaults[name]={...base,spawnTime:Math.min(8.85,base.spawnTime+.28*(i+1)),headBrightness:Math.max(.15,base.headBrightness*(.74+.025*i))};
+  }
+  const animationTracks = JSON.parse(JSON.stringify(trackDefaults));
+  // Showcase deliberately plays once. Only idle is an indefinitely sustained state.
+  // `loop` remains in JSON for backwards compatibility, not for replaying showcase.
+  const motion = {mode:'idle',duration:10,loop:false,burstEnabled:true,burstPeak:.82,burstPower:2.2,burstStreams:12};
+  const clipTime=t=>motion.mode==='showcase'?clamp(t,0,motion.duration):t;
+  // All old stream tracks are authored in canonical 10s units. Duration changes
+  // remap time, not source coordinates or the never-resetting idle timeline.
+  const cinematicT=t=>motion.mode==='showcase'?clipTime(t)*10/motion.duration:t;
+  const normalizedT=t=>clamp(clipTime(t)/motion.duration,0,1);
+  function breakthroughProfile(t){
+    if(motion.mode!=='showcase'||!motion.burstEnabled||motion.burstPower<=0)return {surge:0,flare:0,progress:0};
+    const q=normalizedT(t),peak=motion.burstPeak;
+    const surge=smooth(.16,Math.max(.28,peak-.11),q)*smooth(1.0,Math.min(.97,peak+.09),q);
+    const flare=Math.exp(-Math.pow((q-peak)/.052,2));
+    return {surge,flare,progress:q};
+  }
+  // Cinematic reserves are temporary: they NEVER change r.enabled or saved
+  // slots, and they NEVER participate in the default idle compositor.
+  function renderRoutes(t){
+    const permanent=activeRoutes();
+    if(motion.mode!=='showcase'||!motion.burstEnabled||motion.burstPower<=0)return permanent;
+    const energy=breakthroughProfile(t);
+    if(energy.surge<.003)return permanent;
+    const target=Math.max(permanent.length,clamp(motion.burstStreams,0,16));
+    return permanent.concat(allRoutes.filter(r=>!r.enabled).slice(0,target-permanent.length));
+  }
+  function cinematicGain(r,t){
+    const b=breakthroughProfile(t);
+    if(motion.mode!=='showcase'||!motion.burstEnabled)return 1;
+    const amp=1+motion.burstPower*(.25*b.surge+.48*b.flare);
+    // Unselected reserves only grow out of the scene as charge accumulates.
+    return r.enabled?amp:(b.surge*(.45+.21*motion.burstPower));
+  }
+
+  function routeMotion(r,t){
+    const tr=animationTracks[r.name];
+    if(motion.mode==='idle'){
+      // Continuous wall-clock simulation: NO global 10-second reset in idle.
+      // Independent staggered lifetimes: fronts/backs are always filled with soft
+      // haze, while their travelling light heads are born and die at soft ends.
+      // Endpoint attenuation prevents a head from teleporting across an open
+      // spline at wrap-around. This is a seamless *continuous* animation rather
+      // than a finite N-second tileable video/sprite sheet.
+      const isIntake=r.kind==='intake';
+      const basePeriod=isIntake?(4.15+(r.seed%3)*.57):(7.25+(r.seed%4)*.51);
+      const period=basePeriod*clamp(tr.travelTime/(isIntake?2.45:5.3),.45,1.9);
+      const offset=frac((tr.spawnTime/10)*.57+(r.seed*.219));
+      const phase=frac(t/period+offset);
+      const fadeIn=smooth(0,isIntake?.13:.16,phase);
+      const fadeOut=smooth(0,isIntake?.16:.18,1-phase);
+      const seamFade=fadeIn*fadeOut;
+      const baseGain=isIntake?.66:.92;
+      return {head:phase,phase,tail:Math.min(isIntake?.34:.48,tr.trailLength),
+        gain:baseGain, seamFade,
+        headBrightness:tr.headBrightness*(isIntake?1.02:.85)*seamFade};
+    }
+    const local=(cinematicT(t)-tr.spawnTime)/Math.max(.4,tr.travelTime);
+    const active=local>=0 && local<=1.10;
+    // At the climax, dormant/finished tracks receive a brief secondary pass;
+    // the visible body never jumps into permanent idle state.
+    const b=breakthroughProfile(t),isReserve=!r.enabled;
+    const secondary=(motion.burstEnabled&&b.surge>.01&&local>1.1) ? frac((cinematicT(t)-tr.spawnTime)*.23+r.seed*.09): -1;
+    const head=active?local:(secondary>=0?secondary:-1);
+    const fade=active?(1-.25*smooth(.95,1.10,local)):(b.surge*.8);
+    return {head,tail:tr.trailLength,gain:fade,headBrightness:tr.headBrightness*(isReserve?.82:1)};
+  }
+  function absorptionPulse(t){
+    if(motion.mode==='idle'){
+      // Staggered short peaks are driven by the actual intake head phases.
+      // No burst can coincide with a hard global timeline reset.
+      let value=.18;
+      for(const r of activeRoutes().filter(r=>r.kind==='intake')){
+        const phase=routeMotion(r,t).phase;
+        const pulse=Math.pow(Math.max(0,Math.cos(TAU*(phase-.83))),18);
+        value+=.28*pulse*r.visual.absorb.coreGain;
+      }
+      return clamp(value,.18,.88);
+    }
+    let pulse=0;
+    for(const r of renderRoutes(t).filter(r=>r.kind==='intake')){
+      const tr=animationTracks[r.name], center=tr.spawnTime+tr.travelTime;
+      pulse+=Math.exp(-Math.pow((cinematicT(t)-center)/.26,2))*Math.min(1.0,tr.headBrightness*.72)*r.visual.absorb.coreGain;
+    }
+    return clamp(pulse+breakthroughProfile(t).surge*motion.burstPower*.22,0,2.9);
+  }
+  function coreEnvelope(t){
+    if(motion.mode==='idle')return .83+.05*Math.sin(t*.51)+.03*Math.sin(t*1.11+.4);
+    // Startup dark, then progressively charged, 8-second core climax.
+    const q=normalizedT(t),b=breakthroughProfile(t);
+    return .18+.34*smooth(.16,.41,q)+.34*smooth(.47,Math.max(.54,motion.burstPeak-.11),q)+.74*b.flare*motion.burstPower+.45*b.surge;
+  }
+
+  // Active route filtering now uses each slot's enabled flag (not a slice/count).
+  const ribbonVS = `#version 300 es
+  precision highp float;
+  in vec2 aPos; in float aSide; in float aU; in vec3 aColor; in float aPower;
+  uniform vec2 uResolution;
+  out float vSide; out float vU; out vec3 vColor; out float vPower;
+  void main(){
+    gl_Position=vec4((aPos/uResolution*2.0-1.0)*vec2(1.0,-1.0),0.,1.);
+    vSide=aSide; vU=aU; vColor=aColor; vPower=aPower;
+  }`;
+  const ribbonFS = `#version 300 es
+  precision highp float;
+  in float vSide; in float vU; in vec3 vColor; in float vPower;
+  uniform float uTime, uGlow, uBrightness, uKind;
+  uniform float uMistStrength, uSilkStrength, uFiberStrength, uHighlightStrength;
+  uniform float uEdgeSoftness, uGlintLength, uGlintRate, uBrushStrength;
+  uniform float uVaporCurl, uPearlSheen, uMicroDust;
+  uniform float uRouteHead, uRouteTail, uRouteGain, uShowcase, uHeadBrightness;
+  uniform int uPass;
+  uniform sampler2D uNoise, uBrush;
+  out vec4 outColor;
+
+  float gaussian(float x, float radius){ return exp(-pow(x/max(.001,radius),2.0)); }
+  void main(){
+    float u=vU,s=vSide,t=uTime,intake=uKind;
+    // The two materials run at different rates. Large vapor folds lag the
+    // fast pearl filaments so the band never looks like a single solid tube.
+    float a=texture(uNoise,vec2(u*1.66-t*.018,s*.39+t*.004)).r;
+    float b=texture(uNoise,vec2(u*5.17-t*.073,s*.73+.21-t*.016)).g;
+    float c=texture(uNoise,vec2(u*10.8+t*.040,s*1.47+.33+t*.021)).b;
+    float turbulence=texture(uNoise,vec2(u*3.34+t*.024,s*.92+.37-t*.017)).r;
+    vec2 paintedUV=vec2(fract(u*.94-t*.018),clamp(.5+s*.40+.045*sin(u*8.7-t*.25),0.,1.));
+    vec3 pigment=texture(uBrush,paintedUV).rgb;
+    float painted=mix(1.0,.78+.48*pigment.r,uBrushStrength);
+    float authoredFiber=mix(.54,.45+.78*pow(max(.0,pigment.g),1.2),uBrushStrength);
+    float authoredSpec=mix(.62,.45+.95*pow(max(.0,pigment.b),1.6),uBrushStrength);
+
+    // Distort transverse density in the material, never clip its edges with
+    // a solid strip. A non-periodic mixture of fields breaks the hard rim.
+    float bend=((a-.5)*.16+(b-.5)*.095+(turbulence-.5)*.08)*uVaporCurl;
+    float x=s+bend;
+    float d=abs(x);
+    float edgePosition=clamp(.39-.16*(uEdgeSoftness-1.0)+.12*(a-.5)+.11*(c-.5),.14,.72);
+    float dissolve=1.0-smoothstep(edgePosition,1.0,d);
+    float airy=gaussian(d,.70)*smoothstep(1.0,.30,d);
+    float ribbon=gaussian(d,.42)*dissolve;
+    float soft=clamp((uEdgeSoftness-.20)/3.30,0.,1.);
+    // Long-edge feather: stronger slider effect, width-independent; center
+    // silk survives while the vapor falls off across an irregular broad rim.
+    float edgeStart=mix(.70,.19,soft);
+    float diffuseRim=1.0-smoothstep(edgeStart,1.0,d);
+    float edgeFray=mix(1.0,.45+.55*smoothstep(.13,.83,a*.40+c*.45+turbulence*.15),soft*.86);
+    float feather=gaussian(d,mix(.54,1.04,soft))*pow(max(.0,diffuseRim),mix(.66,1.45,soft))*edgeFray;
+    float vaporStriae=.90+.10*smoothstep(.19,.77,a*.53+b*.24+turbulence*.23);
+    float atomize=.73+.27*smoothstep(.18,.80,a*.35+c*.45+pigment.r*.20);
+    float breath=.90+.10*sin(t*.58+u*7.2);
+
+    // 2-3 translucent filament braids wander independently inside the vapor.
+    float axis=.082*sin(u*9.7-t*.34)+.040*(b-.5);
+    float silkA=gaussian(x-axis,.122+.025*a);
+    float silkB=gaussian(x+.27+.07*sin(u*13.0+t*.22),.118+.020*c);
+    float silkC=gaussian(x-.34+.07*sin(u*15.0-t*.16),.104+.024*b);
+    float hairline=silkA*.58+silkB*.17+silkC*.11;
+    float fineFlow=.88+.12*sin(u*12.4+c*2.4-t*.19);
+
+    // Moving energy crests excite the fibers, rather than a perpetual neon
+    // center line. Weak pearl highlights may persist in the body in between.
+    float travel=fract(u*1.18-t*.106*uGlintRate);
+    float travel2=fract(u*1.83-t*.065*uGlintRate+.21);
+    float crest=gaussian(travel-.46,.095*max(.20,uGlintLength));
+    float crest2=gaussian(travel2-.55,.065*max(.20,uGlintLength));
+    float sparkle=smoothstep(.72,.93,c*.46+b*.31+turbulence*.23);
+    float localLight=clamp(crest+.32*crest2,0.,1.0);
+    float tinyFlicker=sparkle*gaussian(x-axis,.27)*(.22+.55*localLight)*uMicroDust;
+    float endMist=smoothstep(.0,.13,u)*smoothstep(.0,.20,1.-u);
+    float endSilk=smoothstep(.0,.14,u)*smoothstep(.0,mix(.18,.07,intake),1.-u);
+    float endGlint=smoothstep(.0,.15,u)*smoothstep(.0,mix(.15,.06,intake),1.-u);
+    float endFocus=smoothstep(.70,1.0,u);
+
+    // The long-running idle mode keeps the vapor alive; only the heads
+    // periodically respawn. Showcase preserves its finite growing trail.
+    float leading=1.0-smoothstep(uRouteHead-.012,uRouteHead+.015,u);
+    float trailing=smoothstep(uRouteHead-uRouteTail-.075,uRouteHead-uRouteTail+.06,u);
+    float animationVisibility=mix(1.0,.04+.96*clamp(leading*trailing,0.,1.),uShowcase)*uRouteGain;
+    float headHotspot=gaussian(u-uRouteHead,max(.025,uRouteTail*.12));
+
+    float alpha=0.;vec3 color=vColor;
+    if(uPass==0){
+      // Low frequency vapor. Pale blue at the center, deep blue scattered at
+      // the edge; breaks in density stop the material reading as fabric.
+      float density=feather*vaporStriae*atomize*(.70+.46*pigment.r);
+      alpha=(.42+.12*a)*density*endMist*vPower*uGlow*uMistStrength*breath*mix(1.,.84,intake);
+      color=mix(vec3(.10,.34,.72),vColor,.48+.24*b);
+    } else if(uPass==1){
+      // Translucent body / luminous pearly weave, independently adjustable.
+      float body=(.54+.25*b)*ribbon*painted*fineFlow;
+      float braid=(silkA*.075+silkB*.042+silkC*.032)*dissolve*authoredFiber;
+      float pearl=hairline*(.075+.22*localLight)*(.50+.50*c)*uPearlSheen;
+      alpha=(body*uSilkStrength + braid*uFiberStrength + pearl + tinyFlicker*.08)*
+        vaporStriae*endSilk*vPower*uBrightness*breath*mix(1.,1.10+.27*endFocus,intake);
+      color=mix(vColor,vec3(.79,.94,1.),clamp(.18+.26*b+.20*localLight+.10*uPearlSheen,0.,.75));
+    } else {
+      // Mobile highlights inside the sheet. Diffuse cyan shoulder + compact
+      // white filaments; independent of the outer haze's density fade.
+      float speck=(silkA*.68+silkB*.26*crest2+silkC*.18*crest)*authoredSpec;
+      float core=gaussian(x-axis,.048)*(.48+.52*c);
+      float shoulder=gaussian(x-axis,.16)*(.28+.36*b);
+      float energy=pow(localLight,1.22);
+      alpha=(speck*.86+core*.43+shoulder*.23)*energy*endGlint*vPower*
+        uBrightness*uHighlightStrength*uPearlSheen*mix(1.68,1.91+.36*endFocus,intake)*dissolve;
+      float headSheen=headHotspot*(core*.34+shoulder*.11);
+      alpha+=headSheen*uHeadBrightness*uHighlightStrength;
+      alpha+=tinyFlicker*.045*endGlint*vPower*uBrightness;
+      color=mix(vec3(.33,.75,1.0),vec3(.98,.994,1.0),
+        clamp(.31+.62*crest+.13*headHotspot,0.,1.));
+    }
+    outColor=vec4(color,clamp(alpha*animationVisibility,0.,.96));
+  }`;
+  const pointVS = `#version 300 es
+    precision highp float;
+    in vec2 aPos; in float aSize; in vec3 aColor; in float aPower;
+    uniform vec2 uResolution;
+    out vec3 vColor; out float vPower;
+    void main(){gl_Position=vec4((aPos/uResolution*2.-1.)*vec2(1.,-1.),0.,1.);gl_PointSize=aSize;vColor=aColor;vPower=aPower;}
+  `;
+  const pointFS = `#version 300 es
+  precision highp float;
+  in vec3 vColor; in float vPower; out vec4 outColor;
+  void main(){
+    vec2 q=(gl_PointCoord-.5)*2.;float r=length(q);
+    float halo=exp(-r*r*5.8),core=exp(-r*r*36.0);
+    // A radial comet point: no cross star spikes or sharp protrusions.
+    float shimmer=core*.78+halo*.29;
+    vec3 color=mix(vColor,vec3(.96,.995,1.),clamp(core*.72,0.,.9));
+    outColor=vec4(color,clamp(shimmer*vPower,0.,.93));
+  }`;
+  const compile = (gl, type, src) => {
+    const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    return sh;
+  };
+  const program = (gl, vs, fs) => {
+    const p=gl.createProgram();gl.attachShader(p,compile(gl,gl.VERTEX_SHADER,vs));gl.attachShader(p,compile(gl,gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  };
+
+  function createFlowTexture(gl){
+    const size=128, bytes=new Uint8Array(size*size*4);
+    const rnd=(x,y,seed)=>hash((x+seed*13.7)*9.19+(y+seed*1.11)*17.73);
+    function tileNoise(x,y,cells,seed){
+      const tx=x*cells,ty=y*cells;
+      const ix=Math.floor(tx),iy=Math.floor(ty);
+      let fx=tx-ix,fy=ty-iy;
+      fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
+      const a=rnd(ix%cells,iy%cells,seed),b=rnd((ix+1)%cells,iy%cells,seed);
+      const c=rnd(ix%cells,(iy+1)%cells,seed),d=rnd((ix+1)%cells,(iy+1)%cells,seed);
+      return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy;
+    }
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const fx=x/size,fy=y/size,k=(y*size+x)*4;
+      bytes[k]=Math.round(255*(.74*tileNoise(fx,fy,7,1)+.26*tileNoise(fx,fy,17,2)));
+      bytes[k+1]=Math.round(255*(.69*tileNoise(fx,fy,11,3)+.31*tileNoise(fx,fy,29,4)));
+      bytes[k+2]=Math.round(255*(.53*tileNoise(fx,fy,23,5)+.47*tileNoise(fx,fy,37,6)));
+      bytes[k+3]=255;
+    }
+    const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,size,size,0,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    return tex;
+  }
+
+  // Single-file art-authored wisps: deterministic painted RGBA brush atlas.
+  // No external texture download and no need to bundle a raster asset.
+  function createBrushTexture(gl){
+    const canvas=document.createElement('canvas'); canvas.width=512;canvas.height=256;
+    const p=canvas.getContext('2d',{alpha:true});
+    p.clearRect(0,0,512,256);
+    const seeded=(n)=>hash(n*12.347+4.571);
+    const paint=(i,thickness,opacity,blur,color)=>{
+      const y=126+(seeded(i+33)-.5)*135;
+      const bend=(seeded(i+19)-.5)*86;
+      p.save();p.globalAlpha=opacity;p.lineCap='round';p.lineJoin='round';
+      p.shadowBlur=blur;p.shadowColor=color;p.strokeStyle=color;p.lineWidth=thickness;
+      p.beginPath();p.moveTo(-25,y+(seeded(i+40)-.5)*26);
+      p.bezierCurveTo(100,y+bend,190,y-bend*.7,288,y+bend*.45);
+      p.bezierCurveTo(395,y-bend*.25,445,y+bend*.5,540,y+(seeded(i+11)-.5)*40);
+      p.stroke();p.restore();
+    };
+    // Fine broad haze has staggered, imperfectly overlapping curves.
+    for(let i=0;i<9;i++)paint(i,24+seeded(i+1)*36,.075+.070*seeded(i+7),20+seeded(i+31)*14,'#78b4fc');
+    for(let i=0;i<8;i++)paint(i+70,5+seeded(i+10)*9,.095+.11*seeded(i+21),11+seeded(i+22)*9,'#8dd8ff');
+    // Bright hairlines are sparse and interrupted: they only flare when Shader
+    // crests pass; they are not permanently luminous wires.
+    for(let i=0;i<5;i++){
+      p.save();
+      p.globalCompositeOperation='screen';
+      const x=seeded(i+100)*450;
+      const yy=126+(seeded(i+130)-.5)*115;
+      const len=24+seeded(i+150)*92;
+      p.strokeStyle='rgba(204,241,255,.30)';p.lineWidth=1.5+seeded(i+160)*2.0;
+      p.shadowColor='#9bd7ff';p.shadowBlur=10;
+      p.beginPath();p.moveTo(x,yy);p.bezierCurveTo(x+len*.4,yy-10,x+len*.7,yy+13,x+len,yy-3);p.stroke();
+      p.restore();
+    }
+    // x-axis fade erases seam at texture repeat boundary.
+    const fade=p.createLinearGradient(0,0,512,0);
+    fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(.07,'rgba(0,0,0,1)');
+    fade.addColorStop(.91,'rgba(0,0,0,1)');fade.addColorStop(1,'rgba(0,0,0,0)');
+    p.globalCompositeOperation='destination-in';p.fillStyle=fade;p.fillRect(0,0,512,256);
+    p.globalCompositeOperation='source-over';
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    return tex;
+  }
+
+  // Genuine screen-space bloom: luminance extraction + separable Gaussian blur,
+  // composited over the original RGBA target. Applied separately to back/front
+  // layers so character occlusion remains intact. All buffers stay transparent.
+  const postVS = `#version 300 es
+  precision highp float; out vec2 vUV;
+  void main(){vec2 p=vec2((gl_VertexID==1)?3.0:-1.0,(gl_VertexID==2)?3.0:-1.0);vUV=(p+1.0)*.5;gl_Position=vec4(p,0.,1.);}`;
+  const brightFS=`#version 300 es
+  precision highp float;in vec2 vUV;uniform sampler2D uSource;out vec4 outColor;
+  void main(){vec4 s=texture(uSource,vUV);float l=max(s.r,max(s.g,s.b));float w=smoothstep(.18,.77,l)*s.a;outColor=vec4(s.rgb*w,w);}`;
+  const blurFS=`#version 300 es
+  precision highp float;in vec2 vUV;uniform sampler2D uSource;uniform vec2 uDirection;out vec4 outColor;
+  void main(){vec4 c=texture(uSource,vUV)*.227027;
+    c+=(texture(uSource,vUV+uDirection*1.384615)+texture(uSource,vUV-uDirection*1.384615))*.316216;
+    c+=(texture(uSource,vUV+uDirection*3.230769)+texture(uSource,vUV-uDirection*3.230769))*.070270;
+    outColor=c;}`;
+  const composeFS=`#version 300 es
+  precision highp float;in vec2 vUV;uniform sampler2D uSource,uBloom;uniform float uBloomStrength;out vec4 outColor;
+  void main(){vec4 s=texture(uSource,vUV);vec3 b=texture(uBloom,vUV).rgb*uBloomStrength;
+    float a=clamp(s.a+max(b.r,max(b.g,b.b))*.5,0.0,1.0);
+    vec3 color=(s.rgb*s.a+b)/max(a,.0001);outColor=vec4(clamp(color,0.,1.),a);}`;
+  function newTarget(gl,w,h){
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    const fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Bloom framebuffer incomplete');
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);return {tex,fbo};
+  }
+  function initBloom(gl){
+    const scene=newTarget(gl,W,H),bw=W/2|0,bh=H/2|0;
+    return {scene,bw,bh,bright:newTarget(gl,bw,bh),ping:newTarget(gl,bw,bh),pong:newTarget(gl,bw,bh),
+      brightProgram:program(gl,postVS,brightFS),blurProgram:program(gl,postVS,blurFS),composeProgram:program(gl,postVS,composeFS),vao:gl.createVertexArray()};
+  }
+  function drawPost(gl,prog,sourceTex,extraTex){
+    gl.useProgram(prog);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sourceTex);
+    gl.uniform1i(gl.getUniformLocation(prog,'uSource'),0);
+    if(extraTex){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,extraTex);gl.uniform1i(gl.getUniformLocation(prog,'uBloom'),1);}
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function applyBloom(gl,bloom,amount){
+    gl.disable(gl.BLEND);gl.bindVertexArray(bloom.vao);
+    gl.viewport(0,0,bloom.bw,bloom.bh);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,bloom.bright.fbo);
+    drawPost(gl,bloom.brightProgram,bloom.scene.tex);
+    gl.useProgram(bloom.blurProgram);
+    gl.uniform2f(gl.getUniformLocation(bloom.blurProgram,'uDirection'),1/bloom.bw,0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,bloom.ping.fbo);
+    drawPost(gl,bloom.blurProgram,bloom.bright.tex);
+    gl.useProgram(bloom.blurProgram);
+    gl.uniform2f(gl.getUniformLocation(bloom.blurProgram,'uDirection'),0,1/bloom.bh);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,bloom.pong.fbo);
+    drawPost(gl,bloom.blurProgram,bloom.ping.tex);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);
+    gl.useProgram(bloom.composeProgram);
+    gl.uniform1f(gl.getUniformLocation(bloom.composeProgram,'uBloomStrength'),amount);
+    drawPost(gl,bloom.composeProgram,bloom.scene.tex,bloom.pong.tex);
+    gl.bindVertexArray(null);gl.enable(gl.BLEND);
+  }
+  function initCanvas(id){
+    const canvas=$(id);
+    const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:true,preserveDrawingBuffer:true});
+    if(!gl) {
+      console.warn('WebGL2 unavailable; using half-resolution Canvas2D visual fallback (not a GPU quality or performance test).');
+      canvas.width=375;canvas.height=667;
+      const ctx=canvas.getContext('2d',{alpha:true});
+      ctx.setTransform(.5,0,0,.5,0,0);
+      return {canvas,gl:null,ctx};
+    }
+    const rp=program(gl,ribbonVS,ribbonFS), pp=program(gl,pointVS,pointFS);
+    const rb=gl.createBuffer(),pb=gl.createBuffer(),noiseTex=createFlowTexture(gl),brushTex=createBrushTexture(gl);
+    gl.viewport(0,0,W,H);
+    gl.enable(gl.BLEND);
+    gl.blendEquation(gl.FUNC_ADD);
+    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    return {canvas,gl,rp,pp,rb,pb,noiseTex,brushTex,bloom:initBloom(gl)};
+  }
+  let back,front;
+  try{back=initCanvas('fxBehind');front=initCanvas('fxFront');}
+  catch(err){const textNode=document.createElement('p');textNode.className='error';textNode.textContent=`WebGL 初始化失败：${err.message}`;$('stage').appendChild(textNode);console.error(err);return;}
+  // Open centripetal-looking Catmull-Rom interpolation with local wind perturbation.
+  // Endpoints stay anchored; no uniform ellipse/sine-orbit skeleton remains.
+  function catmull(a,b,c,d,t){
+    const t2=t*t,t3=t2*t;
+    return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);
+  }
+  const focus=()=>({x:375+state.coreX,y:736+state.coreY});
+  function path(route,u,time){
+    const knots=route.knots,n=knots.length-1;
+    const safeU=clamp(u,0,.9999999);
+    const f=safeU*n,i=Math.floor(f),t=f-i;
+    const p0=knots[Math.max(0,i-1)],p1=knots[i],p2=knots[i+1],p3=knots[Math.min(n,i+2)];
+    const center=focus();
+    const windEnv=Math.sin(Math.PI*safeU);
+    const wave=(Math.sin(u*10.1+time*.23+route.seed)*2.2+Math.sin(u*25.8-time*.14)*.8)*state.turbulence*windEnv;
+    const bx=catmull(p0[0],p1[0],p2[0],p3[0],t),by=catmull(p0[1],p1[1],p2[1],p3[1],t);
+    const x0=center.x+(bx-375)*state.spread+wave;
+    const y0=center.y+(by-736)*state.spread+wave*.55;
+    // The orbit NEVER collapses to the focus. Only dedicated intake paths taper there.
+    const gather=route.kind==='intake' ? clamp(route.visual.absorb.pull*.72,0,.93)*smooth(.12,.88,u) : 0;
+    const x=x0+(center.x-x0)*gather,y=y0+(center.y-y0)*gather;
+    const z=catmull(route.depth[Math.max(0,i-1)],route.depth[i],route.depth[i+1],route.depth[Math.min(n,i+2)],t);
+    return {x,y,z,t:f};
+  }
+  function strandDefs(route){
+    const defs=[{shift:0,width:1,power:1,glow:1,phase:route.seed*.7}];
+    if(route.kind==='orbit' && route.name!=='high-wisp')
+      defs.push({shift:route.echo*.30,width:.98,power:.17,glow:.48,phase:route.seed*1.9});
+    if(route.kind==='intake') defs.push({shift:route.echo*.22,width:.78,power:.18,glow:.52,phase:route.seed*2.4});
+    return defs;
+  }
+  function strandShift(route, strand, u, time){
+    if(!strand.shift) return 0;
+    const env=smooth(0,.08,u)*smooth(0,.12,1-u);
+    const wave=Math.sin(u*(7.5+strand.phase)+time*(.22+.03*route.intensity)+strand.phase)*.55;
+    const fine=Math.sin(u*(23.0+strand.phase*1.7)-time*.31+route.seed)*.20;
+    return route.width*state.scale*strand.shift*(.84+.16*wave+.12*fine)*env;
+  }
+  function ribbonWidth(route,strand,u,time){
+    const base=route.width*state.scale*strand.width;
+    const undulate=.91+.20*Math.sin(u*10.7+route.seed)+.10*Math.sin(u*26.0-time*.18+strand.phase);
+    if(route.kind==='orbit') return Math.max(.2,base*undulate*(.92+.19*Math.sin(u*7+route.seed)));
+    const intakeNeck=1-.86*smooth(.76,1,u);
+    return Math.max(.12,base*undulate*intakeNeck);
+  }
+  function ribbonPower(route,strand,u,time){
+    // Artistically feather orbit tails BEFORE the last sharp curvature/brush tip;
+    // keeps the main luminous body while preventing detached V-shaped fins.
+    const fade=smooth(0,.095,u)*(route.kind==='orbit'?smooth(.83,.58,u):smooth(0,.10,1-u));
+    const pulse=.92+.14*Math.sin(u*9.2+time*.27+route.seed);
+    const convergeBoost=route.kind==='intake' ? (1.0 + .55*smooth(.62,.98,u)) : 1.0;
+    return fade*route.intensity*strand.power*pulse*convergeBoost;
+  }
+  function pushVertex(dst,p,side,u,hue,power){dst.push(p.x,p.y,side,u,hue[0],hue[1],hue[2],power);}
+  function pushRibbonQuad(dst,p,q,nx,ny,u,v,offset1,offset2,w1,w2,hue,p1,p2){
+    const cx1={x:p.x+nx*offset1,y:p.y+ny*offset1};
+    const cx2={x:q.x+nx*offset2,y:q.y+ny*offset2};
+    const a={x:cx1.x+nx*w1,y:cx1.y+ny*w1};
+    const b={x:cx1.x-nx*w1,y:cx1.y-ny*w1};
+    const c={x:cx2.x+nx*w2,y:cx2.y+ny*w2};
+    const d={x:cx2.x-nx*w2,y:cx2.y-ny*w2};
+    pushVertex(dst,a,1,u,hue,p1); pushVertex(dst,b,-1,u,hue,p1); pushVertex(dst,c,1,v,hue,p2);
+    pushVertex(dst,c,1,v,hue,p2); pushVertex(dst,b,-1,u,hue,p1); pushVertex(dst,d,-1,v,hue,p2);
+  }
+  function buildRibbons(layer,time,kind,onlyRoute=null,meshExpand=1){
+    const out=[];
+    for(const r of renderRoutes(time).filter(r=>r.kind===kind && (!onlyRoute||r===onlyRoute))){
+      const count=190, pts=[];
+      for(let i=0;i<=count;i++) pts.push(path(r,i/count,time));
+      const strands=strandDefs(r);
+      for(let i=0;i<count;i++){
+        const p=pts[i],q=pts[i+1];
+        if(((p.z+q.z)*.5>=0)!==layer) continue;
+        const before=pts[Math.max(0,i-1)], after=pts[Math.min(count,i+2)];
+        const dx=after.x-before.x, dy=after.y-before.y, len=Math.hypot(dx,dy)||1;
+        const nx=-dy/len, ny=dx/len;
+        const u=i/count, v=(i+1)/count;
+        for(const strand of strands){
+          const offset1=strandShift(r,strand,u,time), offset2=strandShift(r,strand,v,time);
+          const w1=ribbonWidth(r,strand,u,time)*meshExpand, w2=ribbonWidth(r,strand,v,time)*meshExpand;
+          const p1=ribbonPower(r,strand,u,time)*strand.glow*cinematicGain(r,time), p2=ribbonPower(r,strand,v,time)*strand.glow*cinematicGain(r,time);
+          pushRibbonQuad(out,p,q,nx,ny,u,v,offset1,offset2,w1,w2,r.hue,p1,p2);
+        }
+      }
+    }
+    return new Float32Array(out);
+  }
+  function pushPoint(dst,x,y,size,color,power){dst.push(x,y,size,color[0],color[1],color[2],power);}
+  function buildParticles(layer,time){
+    const out=[],density=state.particles/100;
+    for(const [k,r] of renderRoutes(time).entries()){
+      const pv=r.visual.particles;
+      const count=Math.round((r.kind==='intake'?58*pv.intakeParticleBoost:30)*density*Math.min(2.4,cinematicGain(r,time)));
+      for(let i=0;i<count;i++){
+        const seed=i*7.17+k*39.11;
+        const cyc=frac(hash(seed)*.93+time*(r.kind==='intake'?.084:.029)*(1+.2*hash(seed+2)));
+        // Energy particles on the intake threads accelerate into the focus; orbit
+        // particles continue round the body and never all converge at once.
+        const u=r.kind==='intake'?(1-Math.pow(1-cyc,pv.particleAcceleration)):cyc;
+        const pos=path(r,u,time);
+        const anim=routeMotion(r,time);
+        if(motion.mode==='showcase'&&(anim.head<0||u>anim.head||u<anim.head-anim.tail))continue;
+        if((pos.z>=0)!==layer)continue;
+        const fade=r.kind==='intake' ? (smooth(0,.07,u)*(1-.12*smooth(.985,1,u))) : (smooth(0,.10,u)*smooth(0,.12,1-u));
+        const spread=r.kind==='intake'?(1-.90*smooth(.54,1,u)):1;
+        const drift=(hash(seed+1)-.5)*r.width*spread*.8;
+        const angle=seed*3.1+time*.4;
+        const x=pos.x+Math.cos(angle)*drift,y=pos.y+Math.sin(angle)*drift*.6;
+        const twinkle=.68+.32*Math.sin(time*1.3+seed);
+        const inhaleFocus=r.kind==='intake'?(1.0+1.18*smooth(.56,.98,u)):1.0;
+        const power=fade*twinkle*(.28+.68*hash(seed+3))*r.intensity*inhaleFocus*pv.particleBrightness*Math.min(2.5,cinematicGain(r,time));
+        const size=((r.kind==='intake'?(2.7+2.2*smooth(.63,.98,u)):2.9)+7.9*hash(seed+4))*pv.particleSize;
+        pushPoint(out,x,y,size,r.hue,power);
+      }
+    }
+    for(const r of renderRoutes(time)){
+      const anim=routeMotion(r,time);
+      if(anim.head<0||anim.head>1)continue;
+      const pos=path(r,anim.head,time);
+      if((pos.z>=0)!==layer)continue;
+      const headPower=anim.headBrightness*state.motionIntensity*Math.min(2.4,cinematicGain(r,time));
+      pushPoint(out,pos.x,pos.y,37*state.particleSize,r.hue,.48*headPower);
+      pushPoint(out,pos.x,pos.y,14*state.particleSize,[.92,.985,1],1.16*headPower);
+    }
+    // Burst-only ephemeral intake sparks: sample each route in the air, then
+    // accelerate inward. They are not extra editable streams or persistent slots.
+    const b=breakthroughProfile(time);
+    if(b.surge>.01 && layer){
+      const loc=focus(),amount=Math.min(320,Math.floor((60+70*motion.burstPower)*b.surge));
+      const chargingRoutes=renderRoutes(time);
+      for(let j=0;j<amount;j++){
+        const seed=j*13.1+17.3;
+        const src=chargingRoutes[j%Math.max(1,chargingRoutes.length)];
+        if(!src)break;
+        const base=path(src,.19+.52*hash(seed+3),time);
+        const cycle=frac(hash(seed+5)+cinematicT(time)*(.11+.025*hash(seed+1)));
+        const pull=Math.pow(cycle,.55),fan=(1-pull)*.72;
+        const x=base.x+(loc.x-base.x)*pull+Math.sin(seed*2.3+time*.5)*22*fan;
+        const y=base.y+(loc.y-base.y)*pull+Math.cos(seed+time*.4)*13*fan;
+        const power=b.surge*(.20+.72*hash(seed+8))*(.65+.8*pull)*Math.min(2.1,motion.burstPower);
+        pushPoint(out,x,y,(3+9*hash(seed+6)),[.54,.86,1],power);
+      }
+    }
+    return new Float32Array(out);
+  }
+  function routeWidth(route,u,time){ return route.width*state.scale*(.9+.1*Math.sin(u*12.6+route.seed)); }
+  function setAttr(gl,loc,n,stride,offset){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,stride*4,offset*4);}
+  function renderDantian2D(c,layer,time){
+    if(layer) return;
+    const pulse=.66+.34*Math.sin(time*.95);
+    const x=378,y=736;
+    const rg=c.createRadialGradient(x,y,0,x,y,92*state.coreSize);
+    rg.addColorStop(0,`rgba(247,253,255,${.19*pulse*state.brightness})`);
+    rg.addColorStop(.08,`rgba(226,247,255,${.32*pulse*state.brightness})`);
+    rg.addColorStop(.22,`rgba(115,214,255,${.23*pulse*state.glow})`);
+    rg.addColorStop(.55,`rgba(66,157,248,${.060*pulse*state.glow})`);
+    rg.addColorStop(1,'rgba(16,64,180,0)');
+    c.fillStyle=rg; c.beginPath(); c.arc(x,y,92*state.coreSize,0,TAU); c.fill();
+    c.beginPath(); c.arc(x,y,9.5*state.coreSize+Math.sin(time*2.2)*1.2,0,TAU);
+    c.fillStyle=`rgba(242,252,255,${.38*pulse*state.brightness})`; c.fill();
+    c.beginPath(); c.arc(x,y,18.0*state.coreSize+Math.sin(time*2.0)*2.5,0,TAU);
+    c.strokeStyle=`rgba(133,219,255,${.17*pulse*state.glow})`; c.lineWidth=1.6; c.stroke();
+  }
+  // Canvas2D fallback: fill a tapered silhouette ONCE for each split segment.
+  // This avoids the old constant-width, round-capped "neon noodle" look.
+  function render2D(ctx,layer,time){
+    const c=ctx.ctx;
+    c.clearRect(0,0,W,H);
+    c.save();c.globalCompositeOperation='source-over';c.lineJoin='round';c.lineCap='round';
+    function silhouette(piece,route,scale){
+      const left=[],right=[];
+      for(let i=0;i<piece.length;i++){
+        const p=piece[i],a=piece[Math.max(0,i-1)],b=piece[Math.min(piece.length-1,i+1)];
+        const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+        const nx=-dy/len,ny=dx/len;
+        const u=p.u;
+        const wiggle=.88+.15*Math.sin(u*17.7+route.seed+time*.4);
+        const endTaper=smooth(0,.09,u)*(.08+.92*smooth(0,.08,1-u));
+        const r=route.width*state.scale*scale*wiggle*endTaper;
+        left.push([p.x+nx*r,p.y+ny*r]);right.push([p.x-nx*r,p.y-ny*r]);
+      }
+      const path=new Path2D();
+      path.moveTo(...left[0]);
+      for(let i=1;i<left.length;i++)path.lineTo(...left[i]);
+      for(let i=right.length-1;i>=0;i--)path.lineTo(...right[i]);
+      path.closePath();return path;
+    }
+    function strokePart(path,w,color,alpha,blur=0){
+      if(alpha<.002)return;
+      c.globalAlpha=clamp(alpha,0,.85);c.filter=blur?`blur(${blur}px)`:'none';
+      c.lineWidth=w;c.strokeStyle=color;c.stroke(path);c.filter='none';c.globalAlpha=1;
+    }
+    for(const r of renderRoutes(time)){
+      const n=r.kind==='orbit'?136:104,pts=[];
+      for(let i=0;i<=n;i++)pts.push({...path(r,i/n,time),u:i/n});
+      const pieces=[];let part=null;
+      for(let i=0;i<=n;i++){
+        const p=pts[i];
+        if((p.z>=0)===layer){if(!part){part=[];pieces.push(part);}part.push(p);}
+        else part=null;
+      }
+      for(const piece of pieces){
+        if(piece.length<3)continue;
+        const mid=(piece[0].u+piece[piece.length-1].u)*.5;
+        const level=r.intensity*(.89+.11*Math.sin(mid*10+r.seed))*Math.min(2.0,cinematicGain(r,time));
+        const tint=`rgb(${Math.round(82+r.hue[0]*64)},${Math.round(141+r.hue[1]*92)},255)`;
+        const vapor=(r.kind==='orbit'?1:.48)*r.visual.material.mistStrength;
+        c.fillStyle=tint;
+        c.filter=`blur(${Math.max(3,20*state.edgeSoftness).toFixed(1)}px)`;c.globalAlpha=.12*vapor*level*state.glow*state.mistStrength;c.fill(silhouette(piece,r,2.5));
+        c.filter='blur(10px)';c.globalAlpha=.15*vapor*level*state.glow*state.mistStrength;c.fill(silhouette(piece,r,1.65));
+        c.filter='blur(3px)';c.globalAlpha=.19*vapor*level*state.brightness*state.silkStrength;c.fill(silhouette(piece,r,.90));
+        c.globalAlpha=1;c.filter='none';
+      }
+      // Light lives in a moving pocket, not across the entire ribbon.
+      // In idle, the moving head is softly faded at both open-curve endpoints.
+      let highlight=null,energy=0;
+      const headAnim=routeMotion(r,time);
+      const flush=()=>{
+        if(!highlight)return;
+        strokePart(highlight,Math.max(2.1,r.width*(r.kind==='intake'?.26:.13)*state.scale),'rgb(115,209,255)',.39*energy*r.intensity*state.brightness,4);
+        strokePart(highlight,Math.max(.8,r.width*(r.kind==='intake'?.12:.065)*state.scale),'rgb(238,250,255)',.60*energy*r.intensity*state.brightness,.9);
+        highlight=null;energy=0;
+      };
+      for(let i=1;i<=n;i++){
+        const a=pts[i-1],b=pts[i],u=(a.u+b.u)*.5;
+        const crest=Math.exp(-Math.pow((frac(u*1.08-time*.125)-.48)*8,2));
+        const crest2=Math.exp(-Math.pow((frac(u*1.81-time*.071)-.53)*12,2));
+        const periodicHead=motion.mode==='idle'?Math.exp(-Math.pow((u-headAnim.head)/Math.max(.035,headAnim.tail*.35),2))*headAnim.seamFade:0;
+        const light=Math.max(crest*.35,crest2*.18,periodicHead*.95);
+        if((a.z>=0)===layer&&(b.z>=0)===layer&&light>.28&&u>.10&&u<(r.kind==='intake'?.82:.91)){
+          if(!highlight){highlight=new Path2D();highlight.moveTo(a.x,a.y);energy=light;}
+          else energy=Math.max(energy,light);
+          highlight.lineTo(b.x,b.y);
+        }else flush();
+      }
+      flush();
+    }
+    const particles=buildParticles(layer,time);
+    for(let i=0;i<particles.length;i+=7){
+      const x=particles[i],y=particles[i+1],rad=particles[i+2]/3,power=particles[i+6];
+      const g=c.createRadialGradient(x,y,0,x,y,rad*2.7);
+      g.addColorStop(0,`rgba(225,249,255,${Math.min(.78,.61*power)})`);
+      g.addColorStop(.24,`rgba(125,214,255,${.24*power})`);
+      g.addColorStop(1,'rgba(24,115,235,0)');
+      c.fillStyle=g;c.beginPath();c.arc(x,y,rad*2.7,0,TAU);c.fill();
+    }
+    c.restore();
+  }
+  function renderCanvas(ctx,layer,time){
+    if(!ctx.gl){render2D(ctx,layer,time);return;}
+    const {gl,rp,pp,rb,pb,noiseTex,brushTex}=ctx;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,ctx.bloom.scene.fbo);
+    gl.viewport(0,0,W,H);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(rp);
+    const attrs=[['aPos',2,0],['aSide',1,2],['aU',1,3],['aColor',3,4],['aPower',1,7]];
+    gl.uniform2f(gl.getUniformLocation(rp,'uResolution'),W,H);
+    gl.uniform1f(gl.getUniformLocation(rp,'uTime'),time);
+    gl.uniform1f(gl.getUniformLocation(rp,'uGlow'),state.glow);
+    gl.uniform1f(gl.getUniformLocation(rp,'uBrightness'),state.brightness);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,noiseTex);gl.uniform1i(gl.getUniformLocation(rp,'uNoise'),0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,brushTex);gl.uniform1i(gl.getUniformLocation(rp,'uBrush'),1);
+    gl.bindBuffer(gl.ARRAY_BUFFER,rb);
+    for(const [name,n,offset] of attrs)setAttr(gl,gl.getAttribLocation(rp,name),n,8,offset);
+    const materialLocs=ctx.materialLocs??(ctx.materialLocs=[
+      ['uMistStrength','mistStrength'],['uSilkStrength','silkStrength'],['uFiberStrength','fiberStrength'],
+      ['uHighlightStrength','highlightStrength'],['uEdgeSoftness','edgeSoftness'],['uGlintLength','highlightLength'],
+      ['uGlintRate','highlightRate'],['uBrushStrength','brushStrength'],['uVaporCurl','vaporCurl'],
+      ['uPearlSheen','pearlSheen'],['uMicroDust','microDust']
+    ].map(([name,key])=>[gl.getUniformLocation(rp,name),key]));
+    for(const r of renderRoutes(time)){
+      // Each ribbon gets its own material; locations are cached for 16 slots.
+      for(const [loc,key] of materialLocs)gl.uniform1f(loc,r.visual.material[key]);
+      const ribbon=buildRibbons(layer,time,r.kind,r);
+      if(!ribbon.length)continue;
+      const anim=routeMotion(r,time);
+      gl.uniform1f(gl.getUniformLocation(rp,'uRouteHead'),anim.head);
+      gl.uniform1f(gl.getUniformLocation(rp,'uRouteTail'),anim.tail);
+      gl.uniform1f(gl.getUniformLocation(rp,'uRouteGain'),anim.gain);
+      // Idle keeps the full mist body; showcase clips behind the moving head.
+      gl.uniform1f(gl.getUniformLocation(rp,'uShowcase'),motion.mode==='showcase'?1:0);
+      gl.uniform1f(gl.getUniformLocation(rp,'uHeadBrightness'),anim.headBrightness*state.motionIntensity*Math.min(2.2,cinematicGain(r,time)));
+      gl.uniform1f(gl.getUniformLocation(rp,'uKind'),r.kind==='intake'?1:0);
+      // Wide vapor geometry and fine silk geometry are independent: the long
+      // sides can truly diffuse beyond the visible ribbon body. The edge
+      // softness slider now increases *spatial spread*, not just opacity.
+      const hazeScale=1.27+.74*r.visual.material.edgeSoftness;
+      const hazeRibbon=buildRibbons(layer,time,r.kind,r,hazeScale);
+      gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      gl.bufferData(gl.ARRAY_BUFFER,hazeRibbon,gl.DYNAMIC_DRAW);
+      gl.uniform1i(gl.getUniformLocation(rp,'uPass'),0);
+      gl.drawArrays(gl.TRIANGLES,0,hazeRibbon.length/8);
+      gl.bufferData(gl.ARRAY_BUFFER,ribbon,gl.DYNAMIC_DRAW);
+      gl.uniform1i(gl.getUniformLocation(rp,'uPass'),1);
+      gl.drawArrays(gl.TRIANGLES,0,ribbon.length/8);
+      gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1i(gl.getUniformLocation(rp,'uPass'),2);
+      gl.drawArrays(gl.TRIANGLES,0,ribbon.length/8);
+    }
+    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    for(const [name] of attrs)gl.disableVertexAttribArray(gl.getAttribLocation(rp,name));
+    const particles=buildParticles(layer,time);
+    gl.useProgram(pp);gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,particles,gl.DYNAMIC_DRAW);
+    for(const [name,n,offset] of [['aPos',2,0],['aSize',1,2],['aColor',3,3],['aPower',1,6]])setAttr(gl,gl.getAttribLocation(pp,name),n,7,offset);
+    gl.uniform2f(gl.getUniformLocation(pp,'uResolution'),W,H);
+    gl.drawArrays(gl.POINTS,0,particles.length/7);
+    for(const [name] of [['aPos'],['aSize'],['aColor'],['aPower']]){
+      const loc=gl.getAttribLocation(pp,name);if(loc>=0)gl.disableVertexAttribArray(loc);
+    }
+    applyBloom(gl,ctx.bloom,Math.min(4,state.bloomStrength*state.trailBloom*(1+breakthroughProfile(time).flare*motion.burstPower*.42)));
+  }
+  // Small absorption vortex rendered in 2D for the SAME result in WebGL2 and fallback.
+  // It is a separate transparent layer above the independently supplied character.
+  const coreCanvas=$('fxCore'),coreCtx=coreCanvas.getContext('2d');
+  function renderCore(time){
+    const c=coreCtx,loc=focus(),x=loc.x,y=loc.y,p=state.corePower;
+    // A hidden core must have genuinely transparent pixels in PNG exports.
+    c.clearRect(0,0,W,H);
+    if(!state.coreVisible || p<=0)return;
+    const pulsing=state.corePulseVisible;
+    const absorption=pulsing?absorptionPulse(time):0;
+    const envelope=pulsing?coreEnvelope(time):.86;
+    const breath=pulsing ? (.84+.16*Math.sin(time*1.42)) : 1.0;
+    const pulse=pulsing ? (1.0+.22*Math.sin(time*4.4*state.corePulseRate)+
+      .13*Math.pow(Math.max(0,Math.sin(time*2.1*state.corePulseRate)),8)) : 1.0;
+    const breakthrough=breakthroughProfile(time);
+    const rad=(43+22*absorption+15*Math.max(0,envelope-.8)+70*breakthrough.flare*motion.burstPower)*state.coreSize;
+    const powerBoost=.24+.92*envelope+.36*absorption;
+    c.save(); c.globalCompositeOperation='source-over';
+    c.globalAlpha=clamp(powerBoost,0,1.0);
+    if(state.coreCenterVisible){
+      const glow=c.createRadialGradient(x,y,0,x,y,rad);
+      glow.addColorStop(0,`rgba(248,253,255,${Math.min(.52,.38*p*breath)})`);
+      glow.addColorStop(.06,`rgba(240,252,255,${Math.min(.82,.64*p*breath*pulse)})`);
+      glow.addColorStop(.18,`rgba(176,232,255,${Math.min(.48,.36*p*breath)})`);
+      glow.addColorStop(.42,`rgba(82,186,255,${Math.min(.20,.15*p*breath)})`);
+      glow.addColorStop(.78,`rgba(53,127,235,${Math.min(.055,.04*p*breath)})`);
+      glow.addColorStop(1,'rgba(44,110,210,0)');
+      c.fillStyle=glow;c.beginPath();c.arc(x,y,rad,0,TAU);c.fill();
+      c.beginPath();c.arc(x,y,(5.6+.85*(pulsing?Math.sin(time*2.6*state.corePulseRate):0))*state.coreSize,0,TAU);
+      c.fillStyle=`rgba(242,253,255,${Math.min(.98,.78*p*breath*pulse)})`;c.fill();
+      c.beginPath();c.arc(x,y,(2.2+.55*(pulsing?Math.sin(time*3.1*state.corePulseRate):0))*state.coreSize,0,TAU);
+      c.fillStyle=`rgba(255,255,255,${Math.min(1,.94*p*breath)})`;c.fill();
+    }
+    if(state.coreRingVisible){
+      // Persistent rings; these can be hidden without hiding the center.
+      c.beginPath();
+      c.arc(x,y,(15+(pulsing?(Math.sin(time*3.4*state.corePulseRate)*.5+.5)*4.2:2))*state.coreSize,0,TAU);
+      c.strokeStyle=`rgba(142,223,255,${Math.min(.75,.25*p*breath*state.coreRingStrength)})`;
+      c.lineWidth=1.8;c.stroke();
+      for(let i=0;i<4;i++){
+        const a=time*(.52+i*.05)+i*TAU/4;
+        c.beginPath();c.ellipse(x,y,(7.4+i*1.8)*state.coreSize,(4.3+i*.95)*state.coreSize,0,a,a+.62);
+        c.strokeStyle=`rgba(168,232,255,${Math.min(.44,.24*p*breath)})`;
+        c.lineWidth=.9;c.stroke();
+      }
+    }
+    if(pulsing){
+      // Distinct absorption/crescendo burst; hidden when pulse is disabled.
+      const burst=motion.mode==='showcase'?(breakthrough.flare*Math.max(.55,motion.burstPower)):absorption*.12;
+      if(burst>.01){
+        c.globalCompositeOperation='lighter';
+        const coronaRadius=(125+85*breakthrough.flare*motion.burstPower)*state.coreSize;
+        const corona=c.createRadialGradient(x,y,0,x,y,coronaRadius);
+        corona.addColorStop(0,`rgba(255,255,255,${.75*burst})`);
+        corona.addColorStop(.15,`rgba(149,227,255,${.55*burst})`);
+        corona.addColorStop(.42,`rgba(64,170,255,${.24*burst})`);
+        corona.addColorStop(1,'rgba(40,116,255,0)');
+        c.fillStyle=corona;c.beginPath();c.arc(x,y,coronaRadius,0,TAU);c.fill();
+        // Irregular, rotating translucent energy arcs rather than twelve rigid
+        // star rays. Soft radial corona and moving wisps carry the climax.
+        c.save();c.translate(x,y);c.rotate(time*.18);
+        for(let i=0;i<7;i++){
+          const angle=i*TAU/7+Math.sin(time*.27+i)*.16;
+          const rr=(28+i*9)*state.coreSize;
+          c.beginPath();
+          c.ellipse(0,0,rr,rr*(.66+.09*Math.sin(i*1.7)),angle,
+            angle+.1,angle+(.85+.15*Math.sin(i+time*.23)));
+          c.strokeStyle=`rgba(121,209,255,${Math.min(.30,.10*burst)})`;
+          c.lineWidth=(1.5+1.2*burst)*state.coreSize;
+          c.shadowBlur=11*state.coreSize;c.shadowColor='rgba(78,182,255,.8)';
+          c.stroke();
+        }
+        c.shadowBlur=0;
+        c.restore();
+      }
+    }
+    c.restore();
+  }
+  let paused=false,visible=true,time=0,last=0,frames=0,frameClock=0,initialized=false,last2d=0;
+  const params={speed:()=>state.speed,glow:()=>state.glow,brightness:()=>state.brightness,scale:()=>state.scale,turbulence:()=>state.turbulence,particles:()=>state.particles,streamCount:()=>state.streamCount,spread:()=>state.spread,corePower:()=>state.corePower,coreX:()=>state.coreX,coreY:()=>state.coreY,charSize:()=>state.charSize,charY:()=>state.charY};
+  function setParam(id,value){
+    if(id==='streamCount'){
+      const n=clamp(Math.round(Number(value)),0,16);
+      allRoutes.forEach((r,i)=>r.enabled=i<n);
+      state.streamCount=n;
+      syncStreamCountUI();
+      if(streamManagerReady)refreshStreamManager();
+      return;
+    }
+    state[id]=Number(value);$(id).value=state[id];
+    $(id+'Value').textContent=(id==='particles'?Math.round(state[id]):['charY','coreX','coreY'].includes(id)?state[id]+'px':state[id].toFixed(2));
+    if(id==='charSize'||id==='charY')positionCharacter();
+  }
+  function syncStreamCountUI(){
+    state.streamCount=streamCount();
+    $('streamCount').value=state.streamCount;
+    $('streamCountValue').textContent=state.streamCount+' / 16';
+    $('activeStreamLabel').textContent=state.streamCount+' / 16 启用';
+  }
+  rangeIds.forEach(id=>{$(id).addEventListener('input',(e)=>setParam(id,e.target.value));setParam(id,defaults[id]);});
+  function syncCoreToggles(){
+    for(const key of coreVisibilityKeys)$(key).checked=!!state[key];
+    for(const key of coreVisibilityKeys.slice(1)){
+      const control=$(key);control.disabled=!state.coreVisible;
+      control.closest('label').classList.toggle('is-disabled',!state.coreVisible);
+    }
+  }
+  for(const key of coreVisibilityKeys){
+    $(key).addEventListener('change',e=>{
+      snapshot();state[key]=e.target.checked;syncCoreToggles();
+    });
+  }
+  syncCoreToggles();
+  function syncActorLightUI(){
+    $('actorLightEnabled').checked=!!state.actorLightEnabled;
+    for(const key of ['actorLightStrength','actorLightRadius','actorLightCore','actorLightFeather']) $(key).disabled=!state.actorLightEnabled;
+    if(!state.actorLightEnabled){$('fxActorLight').getContext('2d').clearRect(0,0,375,667);}
+  }
+  $('actorLightEnabled').addEventListener('change',e=>{
+    snapshot();state.actorLightEnabled=e.target.checked;syncActorLightUI();
+  });
+  for(const id of ['actorLightStrength','actorLightRadius','actorLightCore','actorLightFeather']){
+    $(id).addEventListener('pointerdown',()=>snapshot());
+    $(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))snapshot();});
+  }
+  syncActorLightUI();
+  function setPreset(values){snapshot();for(const [k,v] of Object.entries(values))setParam(k,v);}
+  $('subtleBtn').addEventListener('click',()=>setPreset({glow:1.24,brightness:1.27,particles:36,streamCount:4,spread:.98,corePower:1.05,speed:.70,turbulence:.42,scale:1}));
+  $('richBtn').addEventListener('click',()=>setPreset({glow:1.63,brightness:1.69,particles:82,streamCount:7,spread:1.08,corePower:1.44,speed:.93,turbulence:.65,scale:1.06}));
+  // Reset is owned by the v1.6 editor so route data and advanced controls stay in sync.
+  $('pauseBtn').addEventListener('click',()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ 继续':'Ⅱ 暂停';});
+  $('compareBtn').addEventListener('click',()=>{visible=!visible;$('fxActorLight').style.visibility=$('fxCore').style.visibility=$('fxFront').style.visibility=$('fxBehind').style.visibility=visible?'visible':'hidden';$('compareBtn').textContent=visible?'◉ 隐藏光效':'◉ 显示光效';});
+  function downloadPNG(canvas,name){
+    // Fallback canvases are half-res for preview; exported assets always match
+    // the same 750x1334 logical stage as the WebGL and dantian core layers.
+    const exportCanvas=document.createElement('canvas');
+    exportCanvas.width=W;exportCanvas.height=H;
+    const ctx=exportCanvas.getContext('2d',{alpha:true});
+    ctx.drawImage(canvas,0,0,W,H);
+    exportCanvas.toBlob((blob)=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');
+  }
+  $('saveBtn').addEventListener('click',()=>{
+    // Three transparent single-frame layers (NOT a production animated Sprite Sheet).
+    downloadPNG(back.canvas,'fxj-lingqi-behind-frame.png');
+    downloadPNG(front.canvas,'fxj-lingqi-front-frame.png');
+    downloadPNG(coreCanvas,'fxj-dantian-core-frame.png');
+    downloadPNG($('fxActorLight'),'fxj-actor-light-masked-preview-frame.png');
+  });
+  let charURL=null,bgURL=null;
+  function revoke(url){if(url)URL.revokeObjectURL(url);}
+  function positionCharacter(){const img=$('characterImg');img.style.width=`${65*state.charSize}%`;img.style.height=`${60*state.charSize}%`;img.style.top=`calc(50% + ${state.charY/1334*100}%)`;lightMaskDirty=true;}
+  $('characterFile').addEventListener('change',(e)=>{const file=e.target.files?.[0];if(!file)return;revoke(charURL);charURL=URL.createObjectURL(file);const img=$('characterImg');img.onload=()=>{lightMaskDirty=true;updateActorMask();};img.src=charURL;img.hidden=false;positionCharacter();});
+  $('backgroundFile').addEventListener('change',(e)=>{const file=e.target.files?.[0];if(!file)return;revoke(bgURL);bgURL=URL.createObjectURL(file);$('bgArt').classList.add('custom-bg');$('bgArt').style.backgroundImage=`url("${bgURL}")`;});
+  $('clearImages').addEventListener('click',()=>{revoke(charURL);revoke(bgURL);charURL=null;bgURL=null;$('characterImg').removeAttribute('src');$('characterImg').hidden=true;lightMaskDirty=true;clearActorLight();$('bgArt').classList.remove('custom-bg');$('bgArt').style.backgroundImage='';$('characterFile').value='';$('backgroundFile').value='';setParam('charSize',1);setParam('charY',0);});
+  // v1.7.1 animation transport. Frames and route animation parameters are deterministic.
+  const seek=$('timelineSeek'),timelineClock=$('timelineClock'),phaseLabel=$('phaseLabel');
+  function phaseText(t){
+    if(motion.mode==='idle')return '挂机 / 周身灵气循环';
+    const q=normalizedT(t),peak=motion.burstPeak;
+    return q<.16?'起势 / 汇聚前静场':q<.35?'灵气出现 / 光头拖尾':q<peak-.15?'多流束环绕 / 能量充盈':q<peak-.05?'加速吸纳 / 丹田压缩':q<peak+.055?'突破高潮 / 灵气爆发':q<.96?'余辉散逸 / 回落':'演示结束';
+  }
+  function syncBreakthroughUI(){
+    $('showcaseDuration').value=motion.duration;
+    $('burstPeak').value=motion.burstPeak;
+    $('burstPeakLabel').textContent=Math.round(motion.burstPeak*100)+'%';
+    $('burstPower').value=motion.burstPower;
+    $('burstPowerLabel').textContent=motion.burstPower.toFixed(2);
+    $('burstStreams').value=motion.burstStreams;
+    $('burstStreamsLabel').textContent=motion.burstStreams+' 条';
+    $('burstEnabled').checked=!!motion.burstEnabled;
+    $('showcaseLoop').checked=!!motion.loop;
+    $('showcaseModeBtn').textContent=`视频演示 · ${motion.loop?'循环':'单次'} ${motion.duration}s`;
+    $('breakthroughConfig').hidden=motion.mode!=='showcase';
+    seek.max=motion.mode==='showcase'?motion.duration:10;
+  }
+  function syncTimeline(){
+    // Idle has no global reset. Showcase stretches the original 10-second
+    // track layout to an arbitrary user-defined duration.
+    seek.max=motion.mode==='showcase'?motion.duration:10;
+    seek.value=motion.mode==='showcase'?clipTime(time):frac(time/10)*10;
+    timelineClock.textContent=motion.mode==='showcase'?(clipTime(time).toFixed(2)+' / '+motion.duration.toFixed(2)+'s'):(time.toFixed(1)+' s / 持续运行');
+    phaseLabel.textContent=phaseText(time);
+    seek.title=motion.mode==='idle'?'仅显示10秒滚动窗口，不会重启动画。':(motion.loop?'自定义时长时间轴，演示按设定时长循环播放。':'自定义时长时间轴，演示播完即停。');
+    $('timelinePlayBtn').textContent=paused?'▶ 播放时间轴':'Ⅱ 暂停时间轴';
+    $('showcaseModeBtn').classList.toggle('editor-active',motion.mode==='showcase');
+    $('idleModeBtn').classList.toggle('editor-active',motion.mode==='idle');
+  }
+  function editBreakthrough(key,value){
+    const n=Number(value);
+    if(!Number.isFinite(n))return;
+    const next=key==='duration'?clamp(Math.round(n*2)/2,3,60):
+      key==='burstPeak'?clamp(n,.50,.94):key==='burstPower'?clamp(n,0,4):
+      key==='burstStreams'?Math.round(clamp(n,0,16)):null;
+    if(next===null || next===motion[key]){syncBreakthroughUI();return;}
+    // Duration is a number field (snapshot here); sliders are already captured
+    // once at pointer-down or keyboard step by the existing undo system.
+    if(key==='duration')snapshot();
+    const previous=motion.duration;
+    motion[key]=next;
+    if(key==='duration'&&motion.mode==='showcase')time=clamp(time*next/previous,0,next);
+    syncBreakthroughUI();syncTimeline();
+  }
+  $('showcaseDuration').addEventListener('change',e=>editBreakthrough('duration',e.target.value));
+  for(const [id,key] of [['burstPeak','burstPeak'],['burstPower','burstPower'],['burstStreams','burstStreams']]){
+    $(id).addEventListener('input',e=>editBreakthrough(key,e.target.value));
+  }
+  $('burstEnabled').addEventListener('change',e=>{snapshot();motion.burstEnabled=e.target.checked;syncBreakthroughUI();});
+  $('showcaseLoop').addEventListener('change',e=>{snapshot();motion.loop=e.target.checked;syncBreakthroughUI();syncTimeline();});
+  $('breakthroughPresetBtn').addEventListener('click',()=>{
+    snapshot();Object.assign(motion,{mode:'showcase',burstEnabled:true,burstPeak:.82,burstPower:2.75,burstStreams:12,loop:false});
+    time=0;paused=false;syncBreakthroughUI();syncTimeline();
+  });
+  $('normalShowcaseBtn').addEventListener('click',()=>{
+    snapshot();Object.assign(motion,{mode:'showcase',burstEnabled:false,burstPeak:.82,burstPower:0,burstStreams:0,loop:false});
+    time=0;paused=false;syncBreakthroughUI();syncTimeline();
+  });
+  $('timelinePlayBtn').addEventListener('click',()=>{if(motion.mode==='showcase'&&time>=motion.duration)time=0;paused=!paused;$('pauseBtn').textContent=paused?'▶ 继续':'Ⅱ 暂停';syncTimeline();});
+  $('timelineReplayBtn').addEventListener('click',()=>{time=0;paused=false;$('pauseBtn').textContent='Ⅱ 暂停';syncTimeline();});
+  $('showcaseModeBtn').addEventListener('click',()=>{snapshot();motion.mode='showcase';time=0;paused=false;syncBreakthroughUI();syncTimeline();});
+  $('idleModeBtn').addEventListener('click',()=>{snapshot();motion.mode='idle';time=0;paused=false;syncBreakthroughUI();syncTimeline();});
+  seek.addEventListener('input',()=>{time=Number(seek.value);paused=true;syncTimeline();renderCanvas(back,false,time);renderCanvas(front,true,time);renderCore(time);renderActorLight(time);});
+  syncBreakthroughUI();
+  const motionSliders=$('motionSliders');
+  function makeMotionSlider(target,key,label,min,max,step,onInput){
+    const wrap=document.createElement('div');wrap.className='editor-control';
+    const meter=document.createElement('div');meter.className='meter';const lab=document.createElement('span');lab.textContent=label;
+    const val=document.createElement('output');val.id=key+'MotionValue';meter.append(lab,val);
+    const input=document.createElement('input');input.type='range';input.id=key+'Motion';
+    input.min=min;input.max=max;input.step=step;
+    input.addEventListener('input',()=>{onInput(Number(input.value));val.textContent=Number(input.value).toFixed(2);});
+    wrap.append(meter,input);target.append(wrap);return ()=>{input.value=key in state?state[key]:animationTracks[selectedRoute().name][key];val.textContent=Number(input.value).toFixed(2);};
+  }
+  const syncMotionControls=[];
+  syncMotionControls.push(makeMotionSlider(motionSliders,'bloomStrength','真实 Bloom 强度',0,2,.05,n=>state.bloomStrength=n));
+  syncMotionControls.push(makeMotionSlider(motionSliders,'motionIntensity','运动光头亮度',0,2.8,.05,n=>state.motionIntensity=n));
+  syncMotionControls.push(makeMotionSlider(motionSliders,'trailBloom','柔光拖尾扩散',0,2.8,.05,n=>state.trailBloom=n));
+  const syncTrackControls=[];
+  const trackSliders=$('trackSliders');
+  for(const [key,label,min,max,step] of [
+    ['spawnTime','出现时刻（10秒模板）/ 挂机错峰',0,9,.05],['travelTime','飞行时长（10秒模板）/ 挂机周期',.4,8,.05],
+    ['trailLength','拖尾比例',.08,.95,.01],['headBrightness','独立光头强度',.05,3,.05]
+  ])syncTrackControls.push(makeMotionSlider(trackSliders,key,label,min,max,step,n=>{animationTracks[selectedRoute().name][key]=n;}));
+  function syncMotionEditor(){for(const update of [...syncMotionControls,...syncTrackControls])update();
+    const tr=animationTracks[selectedRoute().name];
+    $('trackReadout').textContent=`${selectedRoute().name}：${tr.spawnTime.toFixed(2)}s 出现，${tr.travelTime.toFixed(2)}s 飞行，尾长 ${tr.trailLength.toFixed(2)}，强度 ${tr.headBrightness.toFixed(2)}`;
+  }
+  syncTimeline();
+  // v2.1 preview-only lighting. Light gradients are clipped by the alpha
+  // silhouette of an uploaded transparent character; no rectangle or room tint.
+  const actorLightCanvas=$('fxActorLight'),actorLightCtx=actorLightCanvas.getContext('2d',{alpha:true});
+  const actorMaskCanvas=document.createElement('canvas');actorMaskCanvas.width=375;actorMaskCanvas.height=667;
+  const actorMaskCtx=actorMaskCanvas.getContext('2d',{willReadFrequently:true});
+  let actorMaskReady=false,actorMaskOpaque=false,lastLightFrame=-Infinity;
+  function clearActorLight(){
+    actorLightCtx.clearRect(0,0,375,667);actorMaskReady=false;
+    $('actorLightStatus').textContent='请上传透明角色 PNG 才能生成受光遮罩。';
+  }
+  function updateActorMask(){
+    if(!lightMaskDirty)return;
+    lightMaskDirty=false;actorMaskReady=false;actorMaskOpaque=false;
+    const img=$('characterImg');
+    if(img.hidden||!img.complete||img.naturalWidth<1){clearActorLight();return;}
+    const stageRect=$('stage').getBoundingClientRect(),rect=img.getBoundingClientRect();
+    if(!stageRect.width||!stageRect.height){lightMaskDirty=true;return;}
+    const x=(rect.left-stageRect.left)/stageRect.width*375;
+    const y=(rect.top-stageRect.top)/stageRect.height*667;
+    const w=rect.width/stageRect.width*375,h=rect.height/stageRect.height*667;
+    actorMaskCtx.clearRect(0,0,375,667);actorMaskCtx.drawImage(img,x,y,w,h);
+    // Opaque screenshots/photos should never become luminous rectangles.
+    const corners=[[x+3,y+3],[x+w-3,y+3],[x+3,y+h-3],[x+w-3,y+h-3]];
+    const opaqueCorners=corners.filter(([cx,cy])=>{
+      if(cx<0||cy<0||cx>=375||cy>=667)return false;
+      return actorMaskCtx.getImageData(Math.round(cx),Math.round(cy),1,1).data[3]>235;
+    }).length;
+    actorMaskOpaque=opaqueCorners>=3;
+    actorMaskReady=!actorMaskOpaque;
+    $('actorLightStatus').textContent=actorMaskOpaque?
+      '检测到人物图片背景不透明，已自动停用人物受光以避免整个矩形泛蓝；请上传抠图透明 PNG。':
+      '人物 Alpha 遮罩已就绪：流光经过衣服与双手时同步补光（不影响房间）。';
+    if(!actorMaskReady)actorLightCtx.clearRect(0,0,375,667);
+  }
+  function lightSpot(x,y,radius,power,white=false){
+    if(power<=.003)return;
+    const c=actorLightCtx;
+    const X=x*.5,Y=y*.5,R=radius*.5*state.actorLightRadius;
+    if(R<1)return;
+    const gr=c.createRadialGradient(X,Y,1,X,Y,R);
+    const a=clamp(power*state.actorLightStrength,0,.65);
+    gr.addColorStop(0,white?`rgba(221,249,255,${a})`:`rgba(140,214,255,${a})`);
+    gr.addColorStop(.25,`rgba(96,192,255,${a*.54})`);
+    gr.addColorStop(.65,`rgba(46,141,238,${a*.16})`);
+    gr.addColorStop(1,'rgba(22,111,232,0)');
+    c.fillStyle=gr;c.beginPath();c.arc(X,Y,R,0,TAU);c.fill();
+  }
+  function renderActorLight(t){
+    updateActorMask();
+    actorLightCtx.clearRect(0,0,375,667);
+    if(!visible||!state.actorLightEnabled||!actorMaskReady||state.actorLightStrength<=0)return;
+    actorLightCtx.save();
+    const sources=[];
+    for(const r of renderRoutes(t)){
+      const anim=routeMotion(r,t);
+      if(anim.head<0||anim.head>1||anim.headBrightness<=.01)continue;
+      const pos=path(r,clamp(anim.head,0,.999999),t);
+      const dist=Math.hypot(pos.x-375,(pos.y-715)*.8);
+      if(dist>340)continue;
+      const contribution=clamp(r.intensity*anim.headBrightness*.16*(r.kind==='intake'?1.2:1)*Math.min(2,cinematicGain(r,t)),0,.42);
+      sources.push({x:pos.x,y:pos.y,weight:contribution,radius:r.kind==='intake'?110:145,priority:contribution*(1-dist/750)});
+    }
+    sources.sort((a,b)=>b.priority-a.priority);
+    // Limit overdraw even when 16 streams are enabled.
+    for(const spot of sources.slice(0,6))lightSpot(spot.x,spot.y,spot.radius,spot.weight);
+    if(state.actorLightCore>0&&state.coreVisible&&state.corePower>0){
+      const f=focus();
+      lightSpot(f.x,f.y,118,clamp(.12*state.actorLightCore*state.corePower*(.85+.15*Math.sin(t*2.4)),0,.42),true);
+    }
+    actorLightCtx.globalCompositeOperation='destination-in';
+    actorLightCtx.filter=state.actorLightFeather>0?`blur(${state.actorLightFeather/2}px)`:'none';
+    actorLightCtx.drawImage(actorMaskCanvas,0,0);
+    actorLightCtx.filter='none';
+    actorLightCtx.restore();
+  }
+  function tick(now){
+    if(window.__FXJ_BENCHMARK_SUSPENDED){last=now;requestAnimationFrame(tick);return;}
+    if(!initialized){last=now;frameClock=now;initialized=true;}
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    if(!paused){
+      time+=dt*state.speed;
+      if(motion.mode==='showcase' && time>=motion.duration){
+        if(motion.loop){
+          time=time%motion.duration;
+        }else{
+          time=motion.duration;paused=true;
+        }
+      }
+      // Idle deliberately never resets `time` at 10 seconds: no global seam.
+    }
+    syncTimeline();
+    if(back.gl || now-last2d>=130){renderCanvas(back,false,time);renderCanvas(front,true,time);renderCore(time);last2d=now;frames++;}
+    if(now-lastLightFrame>=33){renderActorLight(time);lastLightFrame=now;}
+    if(now-frameClock>=750){$('fps').textContent=`${back.gl?'WebGL2':'Canvas 2D'} · ${Math.round(frames*1000/(now-frameClock))} FPS`;frames=0;frameClock=now;}
+    requestAnimationFrame(tick);
+  }
+  // Do not retain file uploads or launch background work.
+  // Deterministic inspection hook for offline browser screenshots; never used by game code.
+  window.__FXJ_VFX_INSPECT = {continuityAt(seconds){return {mode:motion.mode,instant:seconds,core:coreEnvelope(seconds),pulse:absorptionPulse(seconds),routes:activeRoutes().map(r=>({name:r.name,kind:r.kind,...routeMotion(r,seconds)}))};},frameAt(seconds){paused=true;$('pauseBtn').textContent='▶ 继续';time=Number(seconds)||0;renderCanvas(back,false,time);renderCanvas(front,true,time);renderCore(time);return {webgl:!!back.gl,seconds:time,focus:focus(),activeStreams:renderRoutes(time).length,motionMode:motion.mode,phase:phaseText(time),coreEnergy:coreEnvelope(time),absorption:absorptionPulse(time),heads:activeRoutes().map(r=>({name:r.name,...routeMotion(r,time)})),orbitCount:activeRoutes().filter(r=>r.kind==='orbit').length,intakeCount:activeRoutes().filter(r=>r.kind==='intake').length,paths:activeRoutes().map(r=>({name:r.name,kind:r.kind,start:path(r,0,time),end:path(r,1,time)}))};}};
+
+  // --- v1.6: parameter studio. All controls are local; imported configs are validated. ---
+  const tuningGroups={
+    materialSliders:[
+      ['mistStrength','雾层密度',0,2.5,.05],['silkStrength','主体丝带强度',0,2.5,.05],
+      ['fiberStrength','内部雾丝强度',0,3,.05],['highlightStrength','局部蓝白高光强度',0,3,.05],
+      ['edgeSoftness','长边柔化 / 消散（明显变化）',.20,3.5,.05],['highlightLength','高光流段长度',.2,2.5,.05],
+      ['highlightRate','高光沿丝带流速',0,3,.05],['brushStrength','画笔流纹参与度',0,2,.05],
+      ['vaporCurl','雾丝卷曲扰动',0,2,.05],['pearlSheen','珠光流纹层次',0,2,.05],['microDust','微光细屑密度',0,2,.05]
+    ],
+    particleSliders:[
+      ['particleSize','本条粒子尺寸',.2,3,.05],['particleBrightness','本条粒子亮度',0,3,.05],
+      ['intakeParticleBoost','本条吸纳粒子密度',0,3,.05],['particleAcceleration','本条粒子吸入加速指数',.2,2,.05]
+    ],
+    intakeSliders:[['pull','本条吸纳牵引力度（直接弯向丹田）',0,2.5,.05],['coreGain','本条进入丹田的脉冲贡献',0,3,.05]],
+    coreSliders:[['coreSize','共享丹田核心半径',.3,3,.05],['corePulseRate','共享丹田脉冲频率',0,3,.05],['coreRingStrength','共享吸纳环亮度',0,3,.05]]
+  };
+  const paramBounds={};
+  const sliderRefs={};
+  const groupAccessor={
+    materialSliders:()=>selectedRoute().visual.material,
+    particleSliders:()=>selectedRoute().visual.particles,
+    intakeSliders:()=>selectedRoute().visual.absorb,
+    coreSliders:()=>state
+  };
+  for(const [group,rows] of Object.entries(tuningGroups)){
+    const target=$(group);
+    rows.forEach(([key,label,min,max,step])=>{
+      if(group==='coreSliders')paramBounds[key]=[min,max];
+      const wrap=document.createElement('div');wrap.className='editor-control';
+      const meter=document.createElement('div');meter.className='meter';
+      const title=document.createElement('span');title.textContent=label;
+      const output=document.createElement('output');meter.append(title,output);
+      const input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=step;
+      input.id=group+'_'+key;
+      input.addEventListener('input',()=>{
+        const targetState=groupAccessor[group]();
+        targetState[key]=Number(input.value);
+        output.textContent=targetState[key].toFixed(2);
+      });
+      wrap.append(meter,input);target.append(wrap);
+      sliderRefs[group+':'+key]={input,output,wrap};
+    });
+  }
+  function syncAdvanced(){
+    for(const [group,rows] of Object.entries(tuningGroups))for(const [key] of rows){
+      const ref=sliderRefs[group+':'+key],value=groupAccessor[group]()[key];
+      ref.input.value=value;ref.output.textContent=Number(value).toFixed(2);
+      if(group==='intakeSliders' || (group==='particleSliders'&&['intakeParticleBoost','particleAcceleration'].includes(key))){
+        const isIntake=selectedRoute().kind==='intake';
+        ref.input.disabled=!isIntake;ref.wrap.classList.toggle('is-disabled',!isIntake);
+      }
+    }
+    $('intakeHelp').textContent=selectedRoute().kind==='intake'?
+      '该条灵气将向丹田吸纳：牵引 0=原曲线，牵引更大=较早转向丹田；丹田贡献调整本条触达时的光核反馈。':
+      '当前选中的是环绕流束：不参与丹田吸纳，③参数暂时禁用。可在④将其分组改为丹田吸纳。';
+    $('selectedRouteHeading').textContent='当前选中 '+String(routeIndex+1).padStart(2,'0')+' / 16 · '+displayRouteName(selectedRoute())+' · '+(selectedRoute().enabled?'已启用':'未启用')+' · ①②③⑤全部对应此流束';
+  }
+  let routeIndex=0,knotIndex=0,editMode=false,dragIndex=-1;
+  const pathOverlay=$('pathOverlay'),guideCtx=pathOverlay.getContext('2d');
+  const routeNames={'rear-breath':'后景主灵气','front-return':'前景回流','bridging-wisp':'桥接薄雾',
+    'left-intake':'左侧丹田吸纳','right-intake':'右侧丹田吸纳','left-palm-intake':'左掌吸纳','right-palm-intake':'右掌吸纳'};
+  const selectedRoute=()=>allRoutes[routeIndex];
+  const selectedKnot=()=>selectedRoute().knots[knotIndex];
+  const routeSelect=$('routeSelect'),knotSelect=$('knotSelect');
+  const displayRouteName=r=>routeNames[r.name]||r.name.replace(/^aux-/, '备用 · ');
+  function updateRouteOptions(){
+    const wanted=routeIndex;routeSelect.replaceChildren();
+    allRoutes.forEach((r,i)=>{
+      const opt=document.createElement('option');opt.value=i;
+      opt.textContent=`${String(i+1).padStart(2,'0')}. ${displayRouteName(r)} · ${streamGroupLabels[r.group]} ${r.enabled?'●':'○'}`;
+      routeSelect.append(opt);
+    });routeSelect.value=wanted;
+  }
+  updateRouteOptions();
+  let undoStack=[],redoStack=[];
+  const captureRoutes=()=>JSON.stringify(allRoutes);
+  function captureDocument(){return {routes:captureRoutes(),tracks:JSON.stringify(animationTracks),settings:JSON.stringify(state),motion:JSON.stringify(motion),routeIndex,knotIndex};}
+  function snapshot(){
+    const entry=captureDocument();
+    if(undoStack.length&&JSON.stringify(undoStack.at(-1))===JSON.stringify(entry))return;
+    undoStack.push(entry);if(undoStack.length>100)undoStack.shift();redoStack.length=0;
+  }
+  function applyRoutes(config){
+    // Preserve route objects; WebGL renderer holds references to each route.
+    config.forEach((r,i)=>{
+      const target=allRoutes[i];
+      target.knots=r.knots.map(k=>k.slice());target.depth=r.depth.slice();
+      target.width=r.width;target.intensity=r.intensity;target.hue=r.hue.slice();
+      target.echo=r.echo;target.enabled=!!r.enabled;
+      target.kind=r.kind;target.group=r.group|| (r.kind==='intake'?'intake':'secondary');
+      target.seed=r.seed;
+      target.visual=JSON.parse(JSON.stringify(r.visual||freshVisual()));
+    });
+    knotIndex=Math.min(knotIndex,selectedRoute().knots.length-1);
+    refreshRouteEditor();if(streamManagerReady)refreshStreamManager();
+  }
+  function restoreHistory(entry){
+    Object.assign(state,JSON.parse(entry.settings));
+    Object.assign(motion,JSON.parse(entry.motion));
+    routeIndex=entry.routeIndex;knotIndex=entry.knotIndex;
+    applyRoutes(JSON.parse(entry.routes));
+    const tracks=JSON.parse(entry.tracks);
+    for(const r of allRoutes)Object.assign(animationTracks[r.name],tracks[r.name]);
+    rangeIds.filter(k=>k!=='streamCount').forEach(k=>setParam(k,state[k]));
+    syncStreamCountUI();syncCoreToggles();syncActorLightUI();syncAdvanced();syncMotionEditor();syncBreakthroughUI();syncTimeline();refreshStreamManager();refreshRouteEditor();
+  }
+  function undoEdit(){if(!undoStack.length)return notify('没有可撤销的编辑。',true);
+    const current=captureDocument();const prev=undoStack.pop();redoStack.push(current);
+    restoreHistory(prev);notify('已撤销。Ctrl+Y 可以重做。');}
+  function redoEdit(){if(!redoStack.length)return notify('没有可重做的编辑。',true);
+    const current=captureDocument();const next=redoStack.pop();undoStack.push(current);
+    restoreHistory(next);notify('已重做。');}
+  $('undoEditBtn').addEventListener('click',undoEdit);
+  $('redoEditBtn').addEventListener('click',redoEdit);
+  document.addEventListener('keydown',e=>{
+    if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+    const target=e.target,tag=target?.tagName?.toLowerCase();
+    if(target?.isContentEditable||tag==='textarea'||(tag==='input'&&['text','number','file','color','password','search'].includes(target.type)))return;
+    const key=e.key.toLowerCase();
+    if(key==='z'){e.preventDefault();if(e.shiftKey)redoEdit();else undoEdit();}
+    else if(key==='y'){e.preventDefault();redoEdit();}
+  });
+  // Range/color controls get one undo snapshot at gesture start, not each frame.
+  document.addEventListener('pointerdown',e=>{
+    if(e.target?.matches?.('input[type="range"],input[type="color"]'))snapshot();
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.target?.matches?.('input[type="range"]')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))snapshot();
+  },true);
+  const isLockedEnd=()=>selectedRoute().kind==='intake'&&knotIndex===selectedRoute().knots.length-1;
+  function refreshKnotInputs(){
+    const r=selectedRoute(),k=r.knots[knotIndex];if(!k)return;
+    $('knotX').value=k[0];$('knotY').value=k[1];$('knotZ').value=r.depth[knotIndex];
+    $('knotX').disabled=$('knotY').disabled=isLockedEnd();
+    $('deleteKnotBtn').disabled=r.knots.length<=4||isLockedEnd();
+    $('knotHelp').textContent=isLockedEnd()?'这是吸纳终点，始终跟随丹田。请使用丹田 X/Y 滑块移动它。':'Z：-1 表示人物后方，+1 表示人物前方；X/Y 可以在画面中直接拖动。';
+    drawPathOverlay();
+  }
+  function refreshRouteEditor(){
+    routeSelect.value=routeIndex;
+    const r=selectedRoute();
+    $('routeWidth').value=r.width;$('routeWidthValue').textContent=r.width.toFixed(1)+' px';
+    $('routeIntensity').value=r.intensity;$('routeIntensityValue').textContent=r.intensity.toFixed(2);
+    $('routeEcho').value=r.echo;$('routeEchoValue').textContent=r.echo.toFixed(2);
+    $('routeColor').value='#'+r.hue.map(c=>Math.round(clamp(c,0,1)*255).toString(16).padStart(2,'0')).join('');
+    knotSelect.replaceChildren();
+    r.knots.forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1} / ${r.knots.length}`+(r.kind==='intake'&&i===r.knots.length-1?'（丹田终点）':'');knotSelect.append(o);});
+    knotIndex=Math.min(knotIndex,r.knots.length-1);knotSelect.value=knotIndex;
+    refreshKnotInputs();syncAdvanced();syncMotionEditor();
+    $('routeStatus').textContent=`槽位 ${routeIndex+1}/16 · ${streamGroupLabels[r.group]} · ${r.enabled?'已启用（参与渲染）':'未启用（不参与渲染）'} · ${r.kind==='intake'?'终点吸纳丹田':'周身环绕'}。`;
+    if(!r.enabled)notify('本条流束当前未启用；你仍可编辑，启用后再预览。',true);
+  }
+  const routeSliders=$('routeSliders');
+  for(const [id,label,min,max,step] of [['routeWidth','单条流束宽度',2,110,.5],['routeIntensity','单条流束亮度',0,3,.05],['routeEcho','伴生薄雾偏移',0,2,.05]]){
+    const wrap=document.createElement('div');wrap.className='editor-control';
+    const meter=document.createElement('div');meter.className='meter';
+    const title=document.createElement('span');title.textContent=label;
+    const val=document.createElement('output');val.id=id+'Value';meter.append(title,val);
+    const input=document.createElement('input');input.type='range';input.id=id;input.min=min;input.max=max;input.step=step;
+    input.addEventListener('pointerdown',snapshot,{passive:true});
+    input.addEventListener('input',()=>{
+      selectedRoute()[id==='routeWidth'?'width':id==='routeIntensity'?'intensity':'echo']=Number(input.value);
+      val.textContent=Number(input.value).toFixed(id==='routeWidth'?1:2)+(id==='routeWidth'?' px':'');
+      drawPathOverlay();
+    });
+    wrap.append(meter,input);routeSliders.append(wrap);
+  }
+  routeSelect.addEventListener('change',()=>{routeIndex=Number(routeSelect.value);knotIndex=0;refreshRouteEditor();syncMotionEditor();refreshStreamManager();});
+  function refreshStreamManager(){
+    if(!streamManagerReady)return;
+    syncStreamCountUI();updateRouteOptions();
+    const list=$('streamList');list.replaceChildren();
+    for(const [i,r] of allRoutes.entries()){
+      const row=document.createElement('div');row.className='stream-row'+(i===routeIndex?' is-selected':'');
+      row.dataset.off=String(!r.enabled);
+      const no=document.createElement('span');no.className='stream-no';no.textContent=String(i+1).padStart(2,'0');
+      const enabled=document.createElement('input');enabled.type='checkbox';enabled.checked=r.enabled;
+      enabled.setAttribute('aria-label',`启用第${i+1}条 ${displayRouteName(r)}`);
+      enabled.addEventListener('change',()=>{snapshot();r.enabled=enabled.checked;refreshStreamManager();refreshRouteEditor();});
+      const name=document.createElement('span');name.className='stream-name';name.textContent=displayRouteName(r);name.title=r.name;
+      const grp=document.createElement('select');grp.className='stream-group';grp.title='流束分组 / 类型';
+      for(const g of streamGroups){const option=document.createElement('option');option.value=g;option.textContent=streamGroupLabels[g];grp.append(option);}
+      grp.value=r.group;
+      grp.addEventListener('change',()=>{
+        snapshot();r.group=grp.value;r.kind=grp.value==='intake'?'intake':'orbit';
+        if(r.kind==='intake')r.knots[r.knots.length-1]=[375,736];
+        refreshStreamManager();refreshRouteEditor();
+        notify('已更改流束分组，吸纳组将以丹田为终点。');
+      });
+      const edit=document.createElement('button');edit.type='button';edit.textContent='编辑';
+      edit.addEventListener('click',()=>{routeIndex=i;knotIndex=0;refreshRouteEditor();refreshStreamManager();$('materialDetail').open=true;$('routeDetail').open=true;$('selectedRouteHeading').scrollIntoView({block:'center',behavior:'smooth'});});
+      row.append(no,enabled,name,grp,edit);list.append(row);
+    }
+    const counts=Object.fromEntries(streamGroups.map(g=>[g,allRoutes.filter(r=>r.enabled&&r.group===g).length]));
+    const summary=$('groupSummary');summary.replaceChildren();
+    for(const g of streamGroups){const span=document.createElement('span');span.textContent=streamGroupLabels[g]+' '+counts[g]+' 条';summary.append(span);}
+    $('streamPerfNote').textContent=streamCount()>12 ? `当前 ${streamCount()}/16 条：数量较多，WebGL2 绘制/粒子开销会上升；请在目标手机实测。`:
+      `当前启用 ${streamCount()}/16 条，关闭 ${16-streamCount()} 条；关闭的流束不会生成光带或粒子。`;
+    const target=$('copyTarget'),previous=target.value;target.replaceChildren();
+    const auto=document.createElement('option');auto.value='auto';auto.textContent='自动找未启用槽位';target.append(auto);
+    allRoutes.forEach((r,i)=>{if(i===routeIndex)return;const o=document.createElement('option');o.value=String(i);o.textContent=`${i+1}. ${displayRouteName(r)} ${r.enabled?'[已启用]':'[备用]'}`;target.append(o);});
+    target.value=[...target.options].some(o=>o.value===previous)?previous:'auto';
+  }
+  function resolveCopyTarget(){
+    const v=$('copyTarget').value;
+    const i=v==='auto'?allRoutes.findIndex((r,j)=>j!==routeIndex&&!r.enabled):Number(v);
+    if(i<0||i>=16||i===routeIndex){notify('没有空闲目标槽位；先关闭一条备用流束或明确指定目标。',true);return -1;}
+    return i;
+  }
+  function cloneTo(mode){
+    const to=resolveCopyTarget();if(to<0)return;
+    const from=selectedRoute(),target=allRoutes[to];
+    if((mode==='clone'||mode==='mirror'||mode==='jitter')&&target.enabled){notify('完整复制只允许写入未启用的目标槽位，请先关闭目标。',true);return;}
+    snapshot();
+    if(mode!=='settings'){
+      target.knots=from.knots.map(([x,y],k)=>{
+        if(mode==='mirror')return [Math.round(W-x),Math.round(y)];
+        if(mode==='jitter'&&!(from.kind==='intake'&&k===from.knots.length-1)){
+          const s=from.seed*10+to*17+k*3.1;
+          return [Math.round(clamp(x+(hash(s)-.5)*30,0,W)),Math.round(clamp(y+(hash(s+2)-.5)*26,0,H))];
+        }
+        return [x,y];
+      });
+      target.depth=from.depth.slice();
+      if(from.kind==='intake')target.knots[target.knots.length-1]=[375,736];
+    }
+    if(mode!=='path'){
+      target.width=from.width;target.intensity=from.intensity;target.hue=from.hue.slice();target.echo=from.echo;
+      target.visual=JSON.parse(JSON.stringify(from.visual));
+      Object.assign(animationTracks[target.name],animationTracks[from.name]);
+    }
+    if(['clone','mirror','jitter'].includes(mode)){
+      target.kind=from.kind;target.group=from.group;target.enabled=true;
+      // Keep the target seed distinct, preventing identical heads/particle twinkles.
+      animationTracks[target.name].spawnTime=clamp(animationTracks[target.name].spawnTime+.2*(1+to%3),0,9);
+    }else if(mode==='path'){
+      target.kind=from.kind;target.group=from.group;
+    }
+    routeIndex=to;knotIndex=0;refreshRouteEditor();syncMotionEditor();refreshStreamManager();
+    notify(`${mode==='mirror'?'左右镜像':mode==='jitter'?'轻微扰动':mode==='settings'?'材质/动画参数':mode==='path'?'轨迹/深度':'整条流束'}已复制到槽位 ${to+1}。`);
+  }
+  $('cloneRouteBtn').addEventListener('click',()=>cloneTo('clone'));
+  $('mirrorRouteBtn').addEventListener('click',()=>cloneTo('mirror'));
+  $('jitterRouteBtn').addEventListener('click',()=>cloneTo('jitter'));
+  $('copySettingsBtn').addEventListener('click',()=>cloneTo('settings'));
+  $('copyPathBtn').addEventListener('click',()=>cloneTo('path'));
+  $('selectUnusedBtn').addEventListener('click',()=>{const i=allRoutes.findIndex(r=>!r.enabled);if(i<0)return notify('全部 16 条都已启用。',true);routeIndex=i;knotIndex=0;refreshRouteEditor();syncMotionEditor();refreshStreamManager();});
+  for(const [id,enabled] of [['enableGroupBtn',true],['disableGroupBtn',false]]){
+    $(id).addEventListener('click',()=>{
+      snapshot();const group=$('bulkGroup').value;
+      allRoutes.filter(r=>r.group===group).forEach(r=>r.enabled=enabled);
+      refreshStreamManager();refreshRouteEditor();
+      notify(`${streamGroupLabels[group]}已${enabled?'启用':'关闭'}，当前 ${streamCount()}/16 条。`);
+    });
+  }
+  streamManagerReady=true;refreshStreamManager();
+  knotSelect.addEventListener('change',()=>{knotIndex=Number(knotSelect.value);refreshKnotInputs();});
+  $('routeColor').addEventListener('input',e=>{
+    const h=e.target.value.slice(1);selectedRoute().hue=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  });
+  for(const [el,axis,min,max] of [['knotX',0,0,W],['knotY',1,0,H],['knotZ',2,-1,1]]){
+    $(el).addEventListener('focus',snapshot);
+    $(el).addEventListener('change',()=>{
+      if(axis<2&&isLockedEnd())return refreshKnotInputs();
+      const n=Number($(el).value);if(!Number.isFinite(n))return refreshKnotInputs();
+      if(axis<2)selectedKnot()[axis]=Math.round(clamp(n,min,max));
+      else selectedRoute().depth[knotIndex]=Math.round(clamp(n,min,max)*100)/100;
+      refreshKnotInputs();
+    });
+  }
+  $('insertKnotBtn').addEventListener('click',()=>{
+    const r=selectedRoute();if(r.knots.length>=24)return notify('每条流束最多 24 个控制点。',true);
+    snapshot();const at=Math.min(knotIndex+1,r.knots.length-1);
+    const a=r.knots[at-1],b=r.knots[at];
+    r.knots.splice(at,0,[(a[0]+b[0])*.5,(a[1]+b[1])*.5]);
+    r.depth.splice(at,0,(r.depth[at-1]+r.depth[at])*.5);
+    knotIndex=at;refreshRouteEditor();
+  });
+  $('deleteKnotBtn').addEventListener('click',()=>{
+    if(selectedRoute().knots.length<=4||isLockedEnd())return;
+    snapshot();selectedRoute().knots.splice(knotIndex,1);selectedRoute().depth.splice(knotIndex,1);
+    knotIndex=Math.max(0,knotIndex-1);refreshRouteEditor();
+  });
+  $('resetRouteBtn').addEventListener('click',()=>{
+    snapshot();applyRoutes(allRoutes.map((r,i)=>i===routeIndex?initialRoutes[i]:r));notify('已恢复当前流束。');
+  });
+  function toStage(e){const box=pathOverlay.getBoundingClientRect();return {x:(e.clientX-box.left)/box.width*W,y:(e.clientY-box.top)/box.height*H};}
+  function drawPathOverlay(){
+    guideCtx.clearRect(0,0,W,H);if(!editMode)return;
+    const r=selectedRoute(),ctx=guideCtx;
+    ctx.save();ctx.lineWidth=2.5;ctx.strokeStyle='#72e5ff';ctx.setLineDash([12,7]);ctx.beginPath();
+    for(let i=0;i<=180;i++){
+      const p=path(r,i/180,time);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    }
+    ctx.stroke();ctx.setLineDash([]);
+    r.knots.forEach((k,i)=>{
+      const isEnd=r.kind==='intake'&&i===r.knots.length-1;
+      const x=focus().x+(k[0]-375)*state.spread;
+      const y=focus().y+(k[1]-736)*state.spread;
+      ctx.fillStyle=i===knotIndex?'#fff5ae':isEnd?'#f0a4fa':'#39cfff';
+      ctx.strokeStyle='#0c2537';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,i===knotIndex?10:7,0,TAU);ctx.fill();ctx.stroke();
+      ctx.font='bold 16px system-ui';ctx.fillStyle='#e5f9ff';ctx.fillText(String(i+1),x+12,y-8);
+    });ctx.restore();
+  }
+  function setEditMode(v){
+    editMode=v;pathOverlay.classList.toggle('editing',v);$('editPathBtn').classList.toggle('editor-active',v);
+    $('editPathBtn').textContent=v?'✓ 结束画面拖点':'✎ 开启画面拖点';drawPathOverlay();
+  }
+  $('editPathBtn').addEventListener('click',()=>setEditMode(!editMode));
+  pathOverlay.addEventListener('pointerdown',e=>{
+    if(!editMode)return;
+    const p=toStage(e),r=selectedRoute();let idx=-1,best=26;
+    r.knots.forEach((k,i)=>{
+      if(r.kind==='intake'&&i===r.knots.length-1)return;
+      const x=focus().x+(k[0]-375)*state.spread;
+      const y=focus().y+(k[1]-736)*state.spread;
+      const dist=Math.hypot(p.x-x,p.y-y);if(dist<best){best=dist;idx=i;}
+    });
+    if(idx<0)return;
+    snapshot();dragIndex=idx;knotIndex=idx;refreshRouteEditor();
+    pathOverlay.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  pathOverlay.addEventListener('pointermove',e=>{
+    if(dragIndex<0)return;
+    const p=toStage(e),f=focus(),denom=Math.max(.02,state.spread);
+    const r=selectedRoute();r.knots[dragIndex]=[
+      Math.round(clamp(375+(p.x-f.x)/denom,0,W)),
+      Math.round(clamp(736+(p.y-f.y)/denom,0,H))
+    ];
+    refreshKnotInputs();e.preventDefault();
+  });
+  const stopDrag=()=>{dragIndex=-1;};
+  pathOverlay.addEventListener('pointerup',stopDrag);pathOverlay.addEventListener('pointercancel',stopDrag);
+  // Live curve overlay is visual only; it is never exported as a VFX layer.
+  function notify(msg,warn=false){$('editorFeedback').textContent=msg;$('editorFeedback').classList.toggle('warn',warn);}
+  function serializeConfig(){
+    return {schema:'FXJ_VFX_CONFIG',version:3,stage:{width:W,height:H},base:'v2.2',
+      settings:{...state},motion:{...motion},tracks:JSON.parse(JSON.stringify(animationTracks)),routes:allRoutes.map(r=>({name:r.name,kind:r.kind,group:r.group,enabled:r.enabled,seed:r.seed,knots:r.knots.map(k=>k.slice()),depth:r.depth.slice(),width:r.width,intensity:r.intensity,hue:r.hue.slice(),echo:r.echo,visual:JSON.parse(JSON.stringify(r.visual))}))};
+  }
+  function validateConfig(config){
+    if(!config || config.schema!=='FXJ_VFX_CONFIG'|| ![1,2,3].includes(config.version) || !Array.isArray(config.routes))throw Error('配置格式或版本不匹配。');
+    const legacy=config.version===1;const modern=config.version===3;
+    if(config.routes.length!==(legacy?7:16))throw Error('配置流束槽位数量不正确。');
+    if(!config.settings||typeof config.settings!=='object')throw Error('缺少参数。');
+    const next={...defaults};
+    for(const [k,v] of Object.entries(config.settings)){
+      if(!(k in next))continue;
+      if(booleanStateKeys.includes(k)){
+        if(typeof v!=='boolean')throw Error('布尔开关 '+k+' 必须为 true/false。');
+        next[k]=v;continue;
+      }
+      if(typeof v!=='number'||!Number.isFinite(v))throw Error('参数 '+k+' 不是有效数值。');
+      let min=-100000,max=100000;
+      if(k==='streamCount'){min=0;max=16;}
+      else if(paramBounds[k]) [min,max]=paramBounds[k];
+      else if($(k)&&$(k).type==='range'){min=Number($(k).min);max=Number($(k).max);}
+      next[k]=clamp(v,min,max);
+    }
+    const normalized=JSON.parse(JSON.stringify(initialRoutes));
+    config.routes.forEach((r,i)=>{
+      const initial=initialRoutes[i];
+      if(r.name!==initial.name||!['orbit','intake'].includes(r.kind)|| (legacy&&r.kind!==initial.kind)||
+        !Array.isArray(r.knots)||r.knots.length<4||r.knots.length>24||!Array.isArray(r.depth)||r.depth.length!==r.knots.length)
+        throw Error('第 '+(i+1)+' 条路径不合法。');
+      if(!Array.isArray(r.hue)||r.hue.length!==3||r.hue.some(n=>typeof n!=='number'||!Number.isFinite(n)))throw Error('颜色无效。');
+      const knots=r.knots.map(k=>{
+        if(!Array.isArray(k)||k.length!==2||k.some(n=>typeof n!=='number'||!Number.isFinite(n)))throw Error('控制点无效。');
+        return [clamp(k[0],0,W),clamp(k[1],0,H)];
+      });
+      const depth=r.depth.map(z=>{if(typeof z!=='number'||!Number.isFinite(z))throw Error('深度无效。');return clamp(z,-1,1);});
+      ['width','intensity','echo'].forEach(k=>{if(typeof r[k]!=='number'||!Number.isFinite(r[k]))throw Error('流束参数 '+k+' 无效。');});
+      if(!legacy&&(!streamGroups.includes(r.group)||typeof r.enabled!=='boolean'))throw Error('流束分组或启用状态无效。');
+      if(r.kind==='intake')knots[knots.length-1]=[375,736];
+      normalized[i]={...initial,kind:r.kind,group:legacy?initial.group:r.group,
+        enabled:legacy?initial.enabled:r.enabled,
+        seed:legacy?initial.seed:(Number.isFinite(r.seed)?clamp(r.seed,0,1000):initial.seed),
+        knots,depth,width:clamp(r.width,2,110),intensity:clamp(r.intensity,0,3),
+        echo:clamp(r.echo,0,2),hue:r.hue.map(n=>clamp(n,0,1))};
+      const visual=freshVisual();
+      if(modern){
+        if(!r.visual||typeof r.visual!=='object')throw Error('缺少第 '+(i+1)+' 条流束的独立材质数据。');
+        for(const [scope,keys] of [['material',materialKeys],['particles',particleKeys]]){
+          if(!r.visual[scope]||typeof r.visual[scope]!=='object')throw Error('第 '+(i+1)+' 条视觉参数无效。');
+          for(const k of keys){const v=r.visual[scope][k];if(typeof v!=='number'||!Number.isFinite(v))throw Error('第 '+(i+1)+' 条参数 '+k+' 无效。');
+            const range=tuningGroups[scope==='material'?'materialSliders':'particleSliders'].find(row=>row[0]===k);
+            visual[scope][k]=clamp(v,range[2],range[3]);}
+        }
+        if(!r.visual.absorb||typeof r.visual.absorb!=='object')throw Error('第 '+(i+1)+' 条吸纳数据缺失。');
+        for(const [key,lo,hi] of [['pull',0,2.5],['coreGain',0,3]]){const v=r.visual.absorb[key];if(typeof v!=='number'||!Number.isFinite(v))throw Error('吸纳参数无效');visual.absorb[key]=clamp(v,lo,hi);}
+      }else{
+        // v1/v2 settings were global. Copy old material & particle appearance
+        // to each stream, preserving as much of the user's design as possible.
+        for(const k of materialKeys)visual.material[k]=next[k];
+        for(const k of particleKeys)visual.particles[k]=next[k];
+        visual.absorb.pull=next.converge||0;
+      }
+      normalized[i].visual=visual;
+    });
+    if(legacy){
+      normalized.forEach(r=>r.enabled=false);
+      const count=clamp(Math.round(next.streamCount),0,7);
+      const nOrbit=Math.min(3,Math.max(1,Math.ceil(count/2)));
+      for(let i=0;i<nOrbit;i++)normalized[i].enabled=true;
+      for(let i=0;i<count-nOrbit;i++)normalized[3+i].enabled=true;
+    }
+    if(!modern){next.spread=clamp(next.spread*next.scale,.30,2.1);}
+    next.streamCount=normalized.filter(r=>r.enabled).length;
+    let nextMotion={...motion};
+    if(config.motion){
+      if(!['showcase','idle'].includes(config.motion.mode)||typeof config.motion.loop!=='boolean')throw Error('动画模式无效。');
+      nextMotion={...nextMotion,mode:config.motion.mode,loop:config.motion.loop,
+        duration:Number.isFinite(config.motion.duration)?clamp(config.motion.duration,3,60):10,
+        burstEnabled:typeof config.motion.burstEnabled==='boolean'?config.motion.burstEnabled:false,
+        burstPeak:Number.isFinite(config.motion.burstPeak)?clamp(config.motion.burstPeak,.5,.94):.82,
+        burstPower:Number.isFinite(config.motion.burstPower)?clamp(config.motion.burstPower,0,4):0,
+        burstStreams:Number.isFinite(config.motion.burstStreams)?Math.round(clamp(config.motion.burstStreams,0,16)):0};
+    }
+    const nextTracks=JSON.parse(JSON.stringify(trackDefaults));
+    if(config.tracks){
+      if(typeof config.tracks!=='object'||Array.isArray(config.tracks))throw Error('动画轨道格式无效。');
+      for(const r of allRoutes){
+        const obj=config.tracks[r.name];if(!obj)continue;
+        for(const [k,lo,hi] of [['spawnTime',0,9],['travelTime',.4,8],['trailLength',.08,.95],['headBrightness',.05,3]]){
+          if(typeof obj[k]!=='number'||!Number.isFinite(obj[k]))throw Error('动画轨道 '+r.name+' 参数无效：'+k);
+          nextTracks[r.name][k]=clamp(obj[k],lo,hi);
+        }
+      }
+    }
+    return {settings:next,routes:normalized,motion:nextMotion,tracks:nextTracks,legacy};
+  }
+  function restoreConfig(config){
+    const checked=validateConfig(config);snapshot();
+    for(const [k,v] of Object.entries(checked.settings))state[k]=v;
+    rangeIds.filter(k=>k!=='streamCount').forEach(k=>setParam(k,state[k]));applyRoutes(checked.routes);syncAdvanced();
+    Object.assign(motion,checked.motion);
+    for(const r of allRoutes)Object.assign(animationTracks[r.name],checked.tracks[r.name]);
+    time=0;syncMotionEditor();syncBreakthroughUI();syncTimeline();
+    syncCoreToggles();syncActorLightUI();refreshStreamManager();notify(`已加载配置 v${config.version}：启用 ${streamCount()}/16 条；丹田显示状态已恢复。`);
+  }
+  $('exportConfigBtn').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(serializeConfig(),null,2)],{type:'application/json'});
+    const uri=URL.createObjectURL(blob);const a=document.createElement('a');a.href=uri;a.download='FXJ_VFX_Custom_Config.json';a.click();setTimeout(()=>URL.revokeObjectURL(uri),1500);
+    notify('JSON 已导出。保存这个文件可复用所有参数和曲线造型。');
+  });
+  $('importConfigFile').addEventListener('change',async e=>{
+    const f=e.target.files?.[0];if(!f)return;
+    try{if(f.size>650000)throw Error('配置文件超过 650KB。');restoreConfig(JSON.parse(await f.text()));}
+    catch(err){notify('导入失败：'+err.message,true);}
+    e.target.value='';
+  });
+  const localKey='FXJ_VFX_CONFIG_V1';
+  $('saveLocalBtn').addEventListener('click',()=>{
+    try{localStorage.setItem(localKey,JSON.stringify(serializeConfig()));notify('已在此浏览器中保存。仍建议导出 JSON 备份。');}
+    catch(err){notify('本机浏览器禁止存储，请使用导出 JSON。',true);}
+  });
+  $('loadLocalBtn').addEventListener('click',()=>{
+    try{const data=localStorage.getItem(localKey);if(!data)return notify('没有找到本机配置。',true);restoreConfig(JSON.parse(data));}
+    catch(err){notify('读取本机配置失败，请导入 JSON。',true);}
+  });
+  $('resetBtn').addEventListener('click',()=>{snapshot();
+    // V1.6 reset must restore both global parameters and all hand-authored routes.
+    Object.assign(state,defaults);rangeIds.filter(k=>k!=='streamCount').forEach(k=>setParam(k,state[k]));syncAdvanced();
+    applyRoutes(initialRoutes);Object.assign(motion,{mode:'idle',duration:10,loop:false,burstEnabled:true,burstPeak:.82,burstPower:2.2,burstStreams:12});
+    for(const r of allRoutes)Object.assign(animationTracks[r.name],trackDefaults[r.name]);
+    time=0;syncMotionEditor();syncBreakthroughUI();syncTimeline();refreshStreamManager();
+    syncCoreToggles();syncActorLightUI();notify('已恢复 v2.2 默认配置；可按 Ctrl+Z 撤销恢复操作。');
+  });
+  // Editor-only deterministic RGBA bake hook, separate from game VFX playback.
+  // This uses the exact WebGL2/Canvas renderers, with no screen recording or background.
+  window.__FXJ_VFX_BAKE={
+    snapshot(){return {entry:captureDocument(),time,paused,visible};},
+    configure(mode,duration){
+      if(!['idle','showcase'].includes(mode)||!Number.isFinite(duration)||duration<=0)throw Error('Invalid bake timeline');
+      paused=true;visible=true;motion.mode=mode;motion.duration=duration;motion.loop=false;
+      syncBreakthroughUI();syncTimeline();
+    },
+    renderAt(seconds){
+      if(!Number.isFinite(seconds)||seconds<0)throw Error('Invalid sample time');
+      paused=true;time=seconds;
+      renderCanvas(back,false,time);renderCanvas(front,true,time);renderCore(time);renderActorLight(time);
+      return {webgl:!!back.gl,time,actorMaskReady};
+    },
+    restore(saved){
+      if(!saved||!saved.entry)throw Error('Missing bake restore snapshot');
+      restoreHistory(saved.entry);time=saved.time;paused=saved.paused;visible=saved.visible;
+      renderCanvas(back,false,time);renderCanvas(front,true,time);renderCore(time);renderActorLight(time);
+      syncTimeline();
+    }
+  };
+  // Expose deterministic hooks exclusively for local visual tests.
+  window.__FXJ_VFX_EDITOR={getConfig:serializeConfig,loadConfig:restoreConfig,getRoutes:()=>JSON.parse(captureRoutes()),
+    pickRoute(i){routeIndex=clamp(Math.floor(i),0,allRoutes.length-1);knotIndex=0;refreshRouteEditor();refreshStreamManager();},
+    samplePath(i,u,t=6.3){return path(allRoutes[clamp(Math.floor(i),0,15)],clamp(u,0,1),t);},
+    history(){return {undo:undoStack.length,redo:redoStack.length};},
+    showHandles:setEditMode};
+  refreshRouteEditor();syncMotionEditor();syncAdvanced();
+  notify('v2.2.1：新增演示循环勾选框；仅在视频演示模式显示突破预设配置；挂机面板更简洁。');
+  const drawOnce=requestAnimationFrame;
+  function overlayLoop(){if(editMode)drawPathOverlay();requestAnimationFrame(overlayLoop);}requestAnimationFrame(overlayLoop);
+
+  // Integration-only hooks. Keep the standalone VFX editor's settings and 16 routes intact.
+  let fxjIdleValues={brightness:defaults.brightness,glow:defaults.glow,corePower:defaults.corePower,
+    actorLightStrength:defaults.actorLightStrength};
+  window.__FXJ_VFX_BRIDGE={
+    refreshBase(baseline){const v=baseline||state;fxjIdleValues={brightness:v.brightness,glow:v.glow,corePower:v.corePower,actorLightStrength:v.actorLightStrength};},
+    setPausedForBenchmark(off){window.__FXJ_BENCHMARK_SUSPENDED=!!off;},
+    setCore(px,py){state.coreX=clamp(px-375,-200,200);state.coreY=clamp(py-736,-180,180);},
+    setActor(src,rect){
+      const vfxStage=$('stage');
+      Object.assign(vfxStage.style,{width:'375px',height:'667px',maxWidth:'none',maxHeight:'none'});
+      const img=$('characterImg');
+      Object.assign(img.style,{position:'absolute',left:rect.left+'%',top:rect.top+'%',width:rect.width+'%',height:rect.height+'%',inset:'auto',objectFit:'fill'});
+      if(img.src!==src){img.onload=()=>{lightMaskDirty=true;};img.src=src;}
+      img.hidden=false;lightMaskDirty=true;
+    },
+    setIdle(){motion.mode='idle';motion.loop=false;time=0;paused=false;syncBreakthroughUI();syncTimeline();},
+    setMode(mode){
+      const factor=mode==='qi'?1:mode==='cycle'?.72:mode==='refine'?.24:0;
+      state.brightness=fxjIdleValues.brightness*factor;
+      state.glow=fxjIdleValues.glow*factor;
+      state.corePower=fxjIdleValues.corePower*(mode==='refine'?.58:1);
+      state.actorLightStrength=fxjIdleValues.actorLightStrength*factor;
+    },
+    startBreakthrough(success){
+      motion.mode='showcase';motion.duration=success?8:4.5;motion.loop=false;
+      motion.burstEnabled=true;motion.burstPeak=success?.82:.76;
+      motion.burstPower=success?2.8:.85;motion.burstStreams=success?12:7;
+      state.brightness=fxjIdleValues.brightness;state.glow=fxjIdleValues.glow;
+      state.corePower=fxjIdleValues.corePower;
+      state.actorLightStrength=fxjIdleValues.actorLightStrength;
+      time=0;paused=false;syncBreakthroughUI();syncTimeline();
+    },
+    getStatus(){return {mode:motion.mode,time,paused,ended:motion.mode==='showcase'&&paused&&time>=motion.duration};}
+  };
+  if(!window.__FXJ_TEST_STILL)requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>
