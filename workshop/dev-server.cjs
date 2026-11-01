@@ -44,7 +44,10 @@ const server=http.createServer(async(req,res)=>{
       return sendPage(res,html);
     }
     if(req.method==='GET' && url.pathname==='/game'){
-      const src=fs.readFileSync(path.join(gameDir,'index.html'),'utf8');
+      // Standalone editor owns a clearly labeled test fixture, never a copy of FXJ gameplay.
+      // For a real FXJ HTML smoke test, explicitly set FXJ_GAME_HTML to its absolute path.
+      const sourceFile=process.env.FXJ_GAME_HTML?path.resolve(process.env.FXJ_GAME_HTML):path.join(gameDir,'integrations','html','preview-fixture.html');
+      const src=fs.readFileSync(sourceFile,'utf8');
       const html=compose(src,dir);return sendPage(res,html);
     }
     if(req.method==='GET' && url.pathname==='/perf')return sendPage(res,loadPage('perf.html'));
@@ -64,7 +67,7 @@ const server=http.createServer(async(req,res)=>{
 });
 if(require.main===module)server.listen(port,'127.0.0.1',()=>{
   console.log('FXJ-001 VFX 本地工作台：'+origin+'/editor');
-  console.log('游戏预览：'+origin+'/game');
+  console.log('游戏预览：'+origin+'/game'+(process.env.FXJ_GAME_HTML?'（外部 FXJ_HTML）':'（独立测试夹具，不是真实 FXJ 游戏）'));
   console.log('性能采样：'+origin+'/perf');
   console.log('仅本机访问；Ctrl+C 停止。发布后刷新游戏即可看到最新配置。');
 });
