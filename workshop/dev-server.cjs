@@ -43,6 +43,20 @@ const server=http.createServer(async(req,res)=>{
       html=html.replace(/<\/body>/i,'<script src="/vfx/editor-publish.js"></script>\n<script src="/vfx/vfx-bake-export.js"></script>\n</body>');
       return sendPage(res,html);
     }
+    if(req.method==='GET' && url.pathname==='/acceptance'){
+      // Dedicated non-mutating WebGL acceptance page. Not part of the game runtime.
+      return sendPage(res,fs.readFileSync(path.join(gameDir,'tests','visual-acceptance.html'),'utf8'));
+    }
+    if(req.method==='GET' && url.pathname==='/acceptance/visual-acceptance.js'){
+      return reply(res,200,fs.readFileSync(path.join(gameDir,'tests','visual-acceptance.js'),'utf8'),'application/javascript; charset=utf-8');
+    }
+    if(req.method==='GET' && url.pathname==='/acceptance/editor'){
+      // Importantly do NOT load editor-publish.js: the normal editor autosaves every 1.8s.
+      // The isolated iframe only samples the current profile and must never persist changes.
+      const raw=loadPage('renderer-v2.2.1.html');
+      const html=raw.replace(/<\/body>/i,'<script src="/vfx/vfx-bake-export.js"></script>\n</body>');
+      return sendPage(res,html);
+    }
     if(req.method==='GET' && url.pathname==='/game'){
       // Standalone editor owns a clearly labeled test fixture, never a copy of FXJ gameplay.
       // For a real FXJ HTML smoke test, explicitly set FXJ_GAME_HTML to its absolute path.
