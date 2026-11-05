@@ -31,7 +31,29 @@
   <p class="smallnote">图集使用全周期统一裁剪框，避免帧间锚点漂移。突破演示保留当前强度、高潮位置与流束配置；挂机裁取的时间段不保证首尾无缝。</p>
   <div class="editor-buttons"><button type="button" id="fxBakeGo">开始导出 ZIP</button><button type="button" id="fxBakeCancel" disabled>取消</button></div>
   <progress id="fxBakeProgress" value="0" max="100" style="width:100%;margin-top:8px"></progress>
-  <p id="fxBakeStatus" class="smallnote" role="status">准备就绪。</p>`;
+  <p id="fxBakeStatus" class="smallnote" role="status">准备就绪。</p>
+  <section id="fxBakePreview" style="display:none;margin-top:12px;border:1px solid #355064;border-radius:10px;padding:12px;background:#0b1720">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <strong>导出后对比预览</strong>
+      <select id="fxBakePreviewView" aria-label="预览模式">
+        <option value="compare" selected>并排对比：实时 Shader / 烘焙</option>
+        <option value="live">仅实时 Shader</option>
+        <option value="baked">仅烘焙序列帧</option>
+      </select>
+    </div>
+    <div id="fxBakePreviewGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px">
+      <div id="fxBakeLiveWrap"><div class="smallnote">实时 Shader</div><canvas id="fxBakeLiveCanvas" width="160" height="285" style="width:100%;max-width:190px;aspect-ratio:160/285;height:auto;background-color:#14212a;background-image:linear-gradient(45deg,#263844 25%,transparent 25%),linear-gradient(-45deg,#263844 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263844 75%),linear-gradient(-45deg,transparent 75%,#263844 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0"></canvas></div>
+      <div id="fxBakeBakedWrap"><div class="smallnote">烘焙序列帧</div><canvas id="fxBakeBakedCanvas" width="160" height="285" style="width:100%;max-width:190px;aspect-ratio:160/285;height:auto;background-color:#14212a;background-image:linear-gradient(45deg,#263844 25%,transparent 25%),linear-gradient(-45deg,#263844 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263844 75%),linear-gradient(-45deg,transparent 75%,#263844 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0"></canvas></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" id="fxBakePreviewPlay">播放</button>
+      <button type="button" id="fxBakePreviewRestore">结束预览并恢复编辑器</button>
+      <label class="smallnote"><input type="checkbox" id="fxBakePreviewLoop" checked/> 预览循环</label>
+      <span id="fxBakePreviewTime" class="smallnote">0.00 秒</span>
+    </div>
+    <input id="fxBakePreviewSeek" type="range" min="0" max="44" value="0" step="1" style="width:100%;margin-top:8px"/>
+    <p class="smallnote">预览仅用于同时间点画质对比，不改变 ZIP 内容。实时预览结束后可恢复原参数与时间。</p>
+  </section>`;
   existing.closest('details')?.after(container);
   const style=document.createElement('style');
   style.textContent='#fxjBakePanel .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#fxjBakePanel .grid2 label{display:flex;flex-direction:column;font-size:12px;gap:5px}#fxjBakePanel select,#fxjBakePanel input[type=number]{background:#0c1922;color:#dbedfc;border:1px solid #3c5668;border-radius:6px;padding:8px;width:100%}#fxjBakePanel summary{cursor:pointer}@media(max-width:500px){#fxjBakePanel .grid2{grid-template-columns:1fr}}';
@@ -80,6 +102,140 @@
   async function png(canvas){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Canvas 无法编码 PNG')),'image/png'));}
   function fileDownload(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
   let abort=false,running=false;
+  const PREVIEW_W=160,PREVIEW_H=285;
+  let previewBake=null,previewIndex=0,previewPlaying=false,previewRaf=0,previewSnapshot=null,previewCache=new Map(),previewDrawToken=0,previewGeneration=0;
+  let previewStartTime=0,previewStartIndex=0;
+  const previewLive=$('fxBakeLiveCanvas'),previewBaked=$('fxBakeBakedCanvas');
+  const previewLiveCtx=previewLive.getContext('2d'),previewBakedCtx=previewBaked.getContext('2d');
+  function releasePreviewCache(){
+    previewGeneration++;
+    for(const bitmap of previewCache.values())if(bitmap&&typeof bitmap.close==='function')bitmap.close();
+    previewCache.clear();
+  }
+  function restoreLivePreview(){
+    if(previewSnapshot){
+      try{api.restore(previewSnapshot);}catch(e){console.error('[FXJ BAKE] preview restore failed',e);}
+      previewSnapshot=null;
+    }
+  }
+  function ensureLivePreview(){
+    if(!previewSnapshot&&previewBake){
+      previewSnapshot=api.snapshot();
+      api.configure(previewBake.mode,previewBake.duration);
+    }
+  }
+  function drawLivePreview(index){
+    const alreadyActive=!!previewSnapshot;
+    ensureLivePreview();
+    if(!previewSnapshot||!previewBake)return;
+    api.renderAt(index/previewBake.fps);
+    previewLiveCtx.clearRect(0,0,PREVIEW_W,PREVIEW_H);
+    for(const key of previewBake.layers){
+      const layer=LAYERS.find(x=>x[0]===key),canvas=layer?$(layer[1]):null;
+      if(canvas)previewLiveCtx.drawImage(canvas,0,0,PREVIEW_W,PREVIEW_H);
+    }
+    if(!alreadyActive&&!previewPlaying)restoreLivePreview();
+  }
+  async function previewBitmap(index){
+    if(previewCache.has(index))return previewCache.get(index);
+    const generation=previewGeneration,blob=previewBake.frames[index];
+    let bitmap;
+    if(typeof createImageBitmap==='function')bitmap=await createImageBitmap(blob);
+    else bitmap=await new Promise((resolve,reject)=>{
+      const url=URL.createObjectURL(blob),img=new Image();
+      img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('烘焙预览帧解码失败'));};
+      img.src=url;
+    });
+    if(generation!==previewGeneration){if(bitmap&&typeof bitmap.close==='function')bitmap.close();return null;}
+    previewCache.set(index,bitmap);
+    while(previewCache.size>4){
+      const oldest=previewCache.keys().next().value,old=previewCache.get(oldest);
+      if(old&&typeof old.close==='function')old.close();
+      previewCache.delete(oldest);
+    }
+    return bitmap;
+  }
+  async function drawBakedPreview(index){
+    const token=++previewDrawToken,bitmap=await previewBitmap(index);
+    if(token!==previewDrawToken||!bitmap)return;
+    previewBakedCtx.clearRect(0,0,PREVIEW_W,PREVIEW_H);
+    previewBakedCtx.drawImage(bitmap,0,0,PREVIEW_W,PREVIEW_H);
+    const next=(index+1)%previewBake.frames.length;
+    if(!previewCache.has(next))previewBitmap(next).catch(()=>{});
+  }
+  function updatePreviewVisibility(){
+    const mode=$('fxBakePreviewView').value,showLive=mode!=='baked',showBaked=mode!=='live';
+    $('fxBakeLiveWrap').style.display=showLive?'block':'none';
+    $('fxBakeBakedWrap').style.display=showBaked?'block':'none';
+    $('fxBakePreviewGrid').style.gridTemplateColumns=showLive&&showBaked?'repeat(2,minmax(0,1fr))':'minmax(0,190px)';
+    if(showLive)drawLivePreview(previewIndex);else restoreLivePreview();
+    if(showBaked)drawBakedPreview(previewIndex).catch(e=>status('预览解码失败：'+e.message,true));
+  }
+  function renderPreviewFrame(index){
+    if(!previewBake)return;
+    previewIndex=Math.max(0,Math.min(previewBake.frames.length-1,index));
+    $('fxBakePreviewSeek').value=String(previewIndex);
+    $('fxBakePreviewTime').textContent=(previewIndex/previewBake.fps).toFixed(2)+' / '+previewBake.duration.toFixed(2)+' 秒';
+    const mode=$('fxBakePreviewView').value;
+    if(mode!=='baked')drawLivePreview(previewIndex);
+    if(mode!=='live')drawBakedPreview(previewIndex).catch(e=>status('预览解码失败：'+e.message,true));
+  }
+  function stopPreviewPlayback(){
+    previewPlaying=false;
+    if(previewRaf)cancelAnimationFrame(previewRaf);
+    previewRaf=0;
+    $('fxBakePreviewPlay').textContent='播放';
+    restoreLivePreview();
+  }
+  function previewTick(now){
+    if(!previewPlaying||!previewBake)return;
+    const elapsed=(now-previewStartTime)/1000;
+    const raw=previewStartIndex+Math.floor(elapsed*previewBake.fps);
+    const count=previewBake.frames.length;
+    if($('fxBakePreviewLoop').checked)renderPreviewFrame(raw%count);
+    else{
+      renderPreviewFrame(Math.min(raw,count-1));
+      if(raw>=count-1){stopPreviewPlayback();return;}
+    }
+    previewRaf=requestAnimationFrame(previewTick);
+  }
+  function startPreviewPlayback(){
+    if(!previewBake)return;
+    if(previewPlaying){stopPreviewPlayback();return;}
+    if($('fxBakePreviewView').value!=='baked')ensureLivePreview();
+    previewPlaying=true;
+    previewStartTime=performance.now();
+    previewStartIndex=previewIndex;
+    $('fxBakePreviewPlay').textContent='暂停';
+    previewRaf=requestAnimationFrame(previewTick);
+  }
+  function activatePreview(result){
+    stopPreviewPlayback();
+    restoreLivePreview();
+    releasePreviewCache();
+    previewBake=result;
+    previewIndex=0;
+    $('fxBakePreviewSeek').max=String(result.frames.length-1);
+    $('fxBakePreviewSeek').value='0';
+    $('fxBakePreview').style.display='block';
+    $('fxBakePreviewView').value='compare';
+    renderPreviewFrame(0);
+  }
+  $('fxBakePreviewPlay').onclick=startPreviewPlayback;
+  $('fxBakePreviewRestore').onclick=()=>{
+    stopPreviewPlayback();
+    restoreLivePreview();
+    status('已结束实时对比并恢复编辑器状态。');
+  };
+  $('fxBakePreviewView').onchange=()=>{
+    stopPreviewPlayback();
+    updatePreviewVisibility();
+  };
+  $('fxBakePreviewSeek').oninput=()=>{
+    stopPreviewPlayback();
+    renderPreviewFrame(Number($('fxBakePreviewSeek').value));
+  };
   $('fxBakeCancel').onclick=()=>{abort=true;status('正在取消导出…');};
   function checkCancel(){if(abort)throw Error('用户取消导出');}
   async function bake(){
@@ -97,15 +253,22 @@
     const source=selected.map(([key,id])=>({key,canvas:$(id)}));
     const sample=document.createElement('canvas');sample.width=width;sample.height=height;const sc=sample.getContext('2d',{willReadFrequently:true});
     const clip=document.createElement('canvas');const zip=new StoredZip(),manifest={schema:'FXJ_VFX_BAKED',version:1,source:'FXJ-001 v2.2.1',mode,fps,duration,frameCount:count,sourceStage:{width:750,height:1334},stage:{width,height},scale,transparent:true,colorspace:'sRGB',seamless:false,layers:{}};
+    stopPreviewPlayback();restoreLivePreview();releasePreviewCache();
     const restore=api.snapshot();running=true;abort=false;$('fxBakeGo').disabled=true;$('fxBakeCancel').disabled=false;
+    let completedPreview=null;
     try{
       api.configure(mode,duration);
       const renderer=api.renderAt(0);
       if(renderer&&renderer.webgl===false&&!$('fxBakeAllowFallback').checked)throw Error('当前为 Canvas 2D 降级渲染。请在支持 WebGL2 的 Edge/Chrome 中导出，或勾选仅验证。');
       const boxes={};selected.forEach(x=>boxes[x.key]=null);
+      const previewCanvas=document.createElement('canvas');previewCanvas.width=PREVIEW_W;previewCanvas.height=PREVIEW_H;
+      const previewCtx=previewCanvas.getContext('2d'),previewFrames=[];
       for(let i=0;i<count;i++){
         checkCancel();api.renderAt(i/fps);
         for(const entry of source){sc.clearRect(0,0,width,height);sc.drawImage(entry.canvas,0,0,width,height);boxes[entry.key]=union(boxes[entry.key],bounding(sc,width,height));}
+        previewCtx.clearRect(0,0,PREVIEW_W,PREVIEW_H);
+        for(const entry of source)previewCtx.drawImage(entry.canvas,0,0,PREVIEW_W,PREVIEW_H);
+        previewFrames.push(await png(previewCanvas));
         $('fxBakeProgress').value=25*(i+1)/count;
         if(i%2===0){status(`分析透明范围 ${i+1}/${count} 帧`);await tickUI();}
       }
@@ -162,9 +325,10 @@
       await zip.add('manifest.json',enc.encode(JSON.stringify(manifest,null,2)));
       await zip.add('README.txt',enc.encode(`FXJ-001 VFX baked animation\nSource stage 750x1334, output stage ${width}x${height}\nFrame samples: t=i/${fps} seconds, i=0..${count-1}\nTransparent PNG only; no character/background.\nCocos Creator 2.4.11 atlas import: drag .plist and matching .png into Assets together.\nFrame rectangles are stable per layer, relative anchor offset is in manifest.json.\nIdle animation is NOT guaranteed seamless; inspect first/last frames before looping.\nIf a glow looks dark: use additive blend for compatible effect layers; check alpha mode.\n`));
       const data=zip.finish(),filename=`FXJ_VFX_${mode}_${fps}fps_${width}x${height}_${output}.zip`;
-      fileDownload(data,filename);status(`已导出 ${count} 帧 × ${selected.length} 层；ZIP ${Math.round(data.size/1024)} KB。`);$('fxBakeProgress').value=100;
+      fileDownload(data,filename);status(`已导出 ${count} 帧 × ${selected.length} 层；ZIP ${Math.round(data.size/1024)} KB。下方可对比实时 Shader 与烘焙结果。`);$('fxBakeProgress').value=100;
+      completedPreview={frames:previewFrames,layers:selected.map(x=>x[0]),mode,duration,fps};
     }catch(e){status('导出未完成：'+e.message,true);console.error('[FXJ BAKE]',e);}
-    finally{try{api.restore(restore);}catch(e){console.error('[FXJ BAKE] restore failed',e);}running=false;$('fxBakeGo').disabled=false;$('fxBakeCancel').disabled=true;}
+    finally{try{api.restore(restore);}catch(e){console.error('[FXJ BAKE] restore failed',e);}running=false;$('fxBakeGo').disabled=false;$('fxBakeCancel').disabled=true;if(completedPreview)activatePreview(completedPreview);}
   }
   $('fxBakeGo').onclick=bake;
   $('fxBakeMode').onchange=()=>{$('fxBakeDuration').value=$('fxBakeMode').value==='showcase'?'3':'4';};
