@@ -36,7 +36,8 @@ src/
     parameter-panel-model.mjs       # 已建：Schema -> 表单数据模型；没有 DOM/Shader
     editor-shell.mjs                # 待建：工具栏、画布、导航、Dock 布局
     panels/                         # 参数/曲线/材质/时间轴/事件/资源/导出
-    status/                         # 任务进度/设备档位/帧耗时/错误消息
+    status-registry.mjs             # 已建：状态组件独立注册/槽位/优先级，纯数据
+    status/                         # 待建：任务进度/设备档位/帧耗时/错误消息 DOM 呈现
   export/
     bake/                           # 逐帧确定性渲染/透明通道
     atlas/                          # PNG、Cocos .plist、纹理页
