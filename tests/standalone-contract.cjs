@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const http=require('node:http');
 const path=require('node:path');
 const fs=require('node:fs');
+const vm=require('node:vm');
 const {server}=require('../workshop/dev-server.cjs');
 const dir=path.resolve(__dirname,'..');
 for(const name of ['workshop/renderer-v2.2.1.html','workshop/vfx-bake-export.js','integrations/html/preview-fixture.html']){
@@ -32,6 +33,19 @@ function get(endpoint,port){
   assert.equal(perf.status,200,'Performance route');
   const exporter=await get('/vfx/vfx-bake-export.js',port);
   assert.equal(exporter.status,200,'Exporter JS route');
-  console.log('PASS standalone HTTP: /editor, /game fixture, /perf and editor-only exporter');
+  const accept=await get('/acceptance',port);
+  assert.equal(accept.status,200,'Acceptance dashboard route');
+  assert(accept.body.includes('/acceptance/editor'),'Acceptance dashboard must load isolated iframe');
+  const isolated=await get('/acceptance/editor',port);
+  assert.equal(isolated.status,200,'Read-only editor route');
+  assert(isolated.body.includes('/vfx/vfx-bake-export.js'),'Read-only editor must expose bake UI');
+  assert(!isolated.body.includes('<script src="/vfx/editor-publish.js"></script>'),'Read-only editor MUST NOT load autosave/publish script');
+  const visual=await get('/acceptance/visual-acceptance.js',port);
+  assert.equal(visual.status,200,'Browser acceptance logic route');
+  assert(visual.body.includes("api.restore(snapshot)"),'Visual acceptance must restore editor state');
+  assert(visual.body.includes("rendererInfo(doc)"),'Visual acceptance must report actual WebGL2 renderer');
+  assert(!visual.body.includes("fetch('/api/publish'")&&!visual.body.includes("fetch('/api/draft'"),'Visual acceptance must not write profiles');
+  new vm.Script(visual.body,{filename:'visual-acceptance.js'});
+  console.log('PASS standalone HTTP: /editor, /game fixture, /perf, exporter and read-only /acceptance');
  }finally{await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
