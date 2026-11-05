@@ -2,7 +2,8 @@
 
 | Gate | 验收内容 | 本次状态 |
 |---|---|---|
-| M0-SOURCE | 原代码迁移，原版本 SHA 可追溯，Ribbon 未重写 | 源码候选已迁；最终差异/集成测试待验证 |
+| M0-SOURCE | 八个关键文件与 Gamedesign merged main 的 Git blob SHA 相同，Ribbon 未重写 | 源码指纹测试已新增，CI 结果与实际视觉仍分别验收 |
+| M0-MODULES | 注册器、参数 Schema、面板模型的数据合同，旧 renderer 不受影响 | 代码与 Node 测试已新增；真实 UI 替换属于 M1 |
 | P0-BACKUP | Owner 真实参数原始字节备份并核对 manifest | **UNVERIFIED**，不能用默认参数替代 |
 | P0-NODE | `npm test` 四组专项测试 | **NOT RUN IN OWNER ENVIRONMENT** |
 | EDITOR-WEBGL | 本机浏览器 `/editor` 真实 WebGL2 与原游戏视觉对照 | **UNVERIFIED** |
