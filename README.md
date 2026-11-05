@@ -6,7 +6,7 @@
 
 - **M0-01 迁移候选**：新仓库 <https://github.com/azapocai/FXJ-VFX-Editor/pull/1>（Draft，待本地 WebGL2 验收）。
 - 已对齐旧 `azapocai/Gamedesign/main@1ff53746` 中合并的 PR #52（序列帧、Cocos 图集、实时/烘焙对比）和 PR #53（P0 配置保护、校验、暂停性能）。
-- **模块化基础已建，未接管运行时**：`src/core/effect-registry.mjs`、`src/core/parameter-schema.mjs`、`src/ui/parameter-panel-model.mjs`、`src/effects/fxj-flow-ribbon/definition.mjs`。旧 Ribbon renderer 暂冻结为兼容层。
+- **模块化基础已建，未接管运行时**：`src/core/effect-registry.mjs`、`src/core/parameter-schema.mjs`、`src/ui/parameter-panel-model.mjs`、`src/ui/status-registry.mjs`、`src/effects/fxj-flow-ribbon/definition.mjs`。旧 Ribbon renderer 暂冻结为兼容层。
 - **A0 周期化原理实验**：<https://github.com/azapocai/FXJ-VFX-Editor/pull/2>，仍是基于 M0 的 Draft，当前只是 Canvas2D 证明，不是原版 Shader 真正无缝。
 - 真实 Win Edge/Chrome WebGL2、Cocos Creator **2.4.11**、Spine **3.8** 与微信/抖音真机仍需独立验收。**不要标记 production-ready。**
 
