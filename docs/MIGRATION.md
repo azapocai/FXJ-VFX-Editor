@@ -1,43 +1,54 @@
-# M0｜FXJ VFX 源码迁移说明
+# M0-01｜FXJ VFX 迁移基线对齐与验收
 
-STATUS: MIGRATION_CANDIDATE — 未合并新仓库 main，未确认原 FXJ 本地参数已备份
+STATUS: **MIGRATION_CANDIDATE / REVIEW** — 新仓库 PR #1 未合并，新旧 WebGL2 和真实本地配置仍需验收。
+SOURCE_REPOSITORY: `azapocai/Gamedesign`
+SOURCE_MAIN_SNAPSHOT: `1ff53746b0dc2f2ecceb42fc850443e9e3e39724`（2026-11-03；迁移基线，无自动跟随）
+SOURCE_DIR: `projects/FXJ-001/prototype/html/vfx/`
+TARGET_DIR: `workshop/`
+SOURCE_PRS: #52 已合并 `19b2bb1bd6d0be0c57d74bf1db7e5053cac1b878`; #53 已合并 `ba97fc5ee677d12cc3625923b24af7c4b5586111`
 
-## 来源与冻结点
+## 原样迁移的 source blob 锁
 
-| 来源 | Source SHA | 迁入内容 | 验收状态 |
-|---|---|---|---|
-| azapocai/Gamedesign/main | `bf236c7bb9212763e9732b7c64d7c62fd5a99c1e` | 已集成 v2.2.1 Ribbon、16 条流束、游戏 HTML 桥接和发布工具 | 已在源 main，不代表真实 WebGL2/真机验收 |
-| Draft PR #53 | `b7d2109658cc49a5e9455e4a731710e42f6a6d42` | P0 配置校验、原始字节备份、暂停复制优化、对应测试 | 源 PR 未合并，真实 Owner 本地配置未备份 |
-| Draft PR #52 | `f4a8865cf1917b7a814a00721f9b570516b9bced` | 透明 PNG/Atlas 导出脚本、WebGL2 按时间采样钩子、Cocos 2.4 播放示例 | 源 PR 未合并，无缝循环、真实 Cocos 导入仍未验证 |
+下列文件在 M0 中与已合并的 Gamedesign main **字节一致**。运行 `npm test` 的 `tests/module-contract.cjs` 会计算本地 Git blob SHA 校验：
 
-本仓库的 `workshop/` 用 **P0 提供的其他文件** + **PR #52 提供的 `renderer-v2.2.1.html`、`dev-server.cjs` 和新增导出文件** 组成。修改过程不包含 FXJ 整体 HTML Demo、游戏业务或同源库的其他项目目录。
+| 目标文件（均在 workshop 下） | 来源 Git blob SHA |
+|---|---|
+| `renderer-v2.2.1.html` | `1c5373dcf537231192bc44b1ddca278f7e388490` |
+| `profile-store.cjs` | `fca6819a2ff18937ab39ac12d7e83fee84a4b159` |
+| `game-vfx-runtime.js` | `df60778377993c4e932fb01d1855d311ec291ea1` |
+| `vfx-bake-export.js` | `604fff72901e4289a0a9f8b9a85a4c0eefbf34df` |
+| `BAKE_EXPORT.md` | `a5592736314729a3b941ea5a13829d9474e621ed` |
+| `test-bake-contract.cjs` | `c7e153fec8e5164f899cf6e4a63f96df34bc20e4` |
+| `editor-publish.js` | `52a80f7db91acb428e6995b4764229adbd6ff221` |
+| `bundle.cjs` | `6ca9a6bac597117bf4e014304d11236a775295d1` |
 
-### 源码校验原则
+**唯一明确的迁移期运行改动**是 `workshop/dev-server.cjs` 的 `/game` 来源：默认使用 `integrations/html/preview-fixture.html`，或由显式 `FXJ_GAME_HTML` 环境变量指向真实游戏 HTML，绝不默认拷贝整套 FXJ 游戏。其服务端安全限制和路径不应放宽。
 
-- `renderer-v2.2.1.html` 按 PR #52 源 SHA 原样导入，保留原 WebGL2 视觉基线。
-- P0 的 v3 校验器、游戏运行时、工作流测试与本地原字节备份脚本原样导入。
-- 唯一必要的迁移期适配是在 `dev-server.cjs` 中将 `/game` 改为**新仓库独立调试夹具**，或由 `FXJ_GAME_HTML` 指向真实游戏构建；这不更改渲染参数。
-- 原 `workshop/test-build.cjs` 是检查原 FXJ 游戏源码与旧路径的遗留测试，**新仓库默认不运行**；`npm test` 运行独立可执行测试，实际 FXJ 集成须在其游戏仓库/专用工作树中复测。
-- `workshop/README.md`、`LOCAL_WORKFLOW.md` 为原仓库历史使用说明；独立仓库入口以根 README、AGENTS.md 与此文档为准。
+先前迁移分支误用了 #52 的较早源码；本次已补齐最新导出后实时/烘焙对比预览，以及同步的 BAKE_EXPORT 文档与测试。旧游戏仓库中的 `published-config.json` 虽是已追踪文件，**并不代表所有 Owner 本机最终草稿**；本新仓库 `.gitignore` 仍忽略 `published-config.json`，不会自动提交或复制实际用户配置。
 
-## 迁移后命令
+## 新增模块合同（不改变原版运行）
 
-```text
+M0 内新增 `src/core/parameter-schema.mjs`、`src/core/effect-registry.mjs`、`src/ui/parameter-panel-model.mjs` 和 `src/effects/fxj-flow-ribbon/definition.mjs`，为不同特效类型、参数与侧栏控制建立隔离的 ESM 数据接口。现阶段**没有**把这些模块插入旧 renderer 或修改旧 v3 profile，也没有新增真实特效。
+
+下一阶段的文件拆分和公共 UI 接入顺序见 `docs/MODULAR_ARCHITECTURE.md`。不要在 M0 一次性重写 1900 行 HTML；使用逐个模块移出、前后对照的方式验证。
+
+## 命令与 Gate
+
+```powershell
 npm test
 npm start
-# http://127.0.0.1:8787/editor    当前编辑器和导出器
-# http://127.0.0.1:8787/game      独立调试夹具（非真实 FXJ）
-# http://127.0.0.1:8787/perf      原有性能页
+# /editor -> 当前编辑器+导出器
+# /game   -> 独立测试夹具 (NOT FXJ GAME)；真实 FXJ 需设置 FXJ_GAME_HTML
+# /perf   -> 浏览器性能采样（不是 Creator 真机指标）
 ```
 
-真 FXJ HTML 测试时，设置 `FXJ_GAME_HTML` 为**已存在的**构建文件绝对路径，再运行 `npm start`。这只是本地读取游戏 HTML 作视觉测试，不影响原项目源文件。
+`npm test` 包括迁移代码配置/运行时/烘焙契约、独立 HTTP 路由和新模块/源指纹合同。**Node CI PASS 不等于真机/Shader 像素等效。**
 
-## 真源切换 Gate
+验收必须区分：
+1. Owner 确认本地有效草稿/正式参数及其原字节 SHA256 备份；不得用默认 v3 配置替换。
+2. Windows Edge/Chrome 实际 WebGL2 打开原 FXJ 编辑器与独立仓库 `/editor`，同一调参配置对比渲染；并验证“⑦” PNG/Atlas 透明与对比预览、取消时恢复。
+3. 独立仓库 `npm test` PASS，并对 `/game` 夹具和指定 FXJ_GAME_HTML 运行桥接/发布/暂停冒烟。
+4. 新仓库获得经过验收的版本化发布产物之后，才启动 M1 **唯一源码真源**迁移；旧 Gamedesign 编辑器标记 LEGACY/READ_ONLY，而非立即删除。
+5. Cocos Creator 2.4.11、Spine 3.8、小游戏真机均是独立 Gate。PR #2 的 /a0 只是一条 Canvas2D 周期化 PoC，不能代替真实无缝烘焙验收。
 
-1. 用户在 **实际持有调参文件** 的目录核实并备份 `draft.local.json`、`published-config.json` 的 SHA256；任何默认预设都不是 Owner 已认可的母版。
-2. 原仓库两项 PR 或其协调后的等效合并版本通过完整测试，保留源提交与分支身份。
-3. 新仓库 `npm test` PASS，实际浏览器 WebGL2 原版效果和导出画质与旧版一致。
-4. 旧 FXJ 游戏接入通过（不影响玩法/存档），本仓库固定发布版本和资源清单。
-5. **之后**才将 FXJ 游戏原目录的编辑器标记为 LEGACY/READ_ONLY，避免双仓库并行写入同一功能。
-
-正式序列帧/Spine 开发属于 M1+；迁移期间不开发 MagicRing、节点系统或其他通用特效。
+原 `workshop/README.md` 与 `REPOSITORY_EXTRACTION_HANDOFF_20261101.md` 是历史快照，可能保留过去 Draft 状态；当前状态以本文件、新仓库 PR 和 `docs/RELEASE_GATES.md` 为准。
