@@ -22,6 +22,7 @@ npm start
 - <http://127.0.0.1:8787/editor> — 编辑器、⑦ 透明 PNG/Atlas 导出、导出后 Shader/烘焙对比。
 - <http://127.0.0.1:8787/game> — **独立 VFX 演示夹具，不是《符仙纪》游戏本身**。
 - <http://127.0.0.1:8787/perf> — 浏览器参考性能档。
+- <http://127.0.0.1:8787/acceptance> — **M0 只读 WebGL2 验收**：隔离编辑器、透明采样、参数恢复、GPU 信息和 JSON/PNG 证据，不启动自动保存/发布。说明见 [Windows 浏览器验收](docs/M0_BROWSER_ACCEPTANCE.md)。
 
 如需真实 FXJ 游戏测试，明确设置 `FXJ_GAME_HTML` 为本机已构建的 HTML 绝对路径；默认不会引入游戏业务源码。可运行 `workshop/START_VFX_WORKSHOP.cmd`。
 
