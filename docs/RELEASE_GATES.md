@@ -6,7 +6,7 @@
 | M0-MODULES | 注册器、参数 Schema、面板模型的数据合同，旧 renderer 不受影响 | 代码与 Node 测试已新增；真实 UI 替换属于 M1 |
 | P0-BACKUP | Owner 真实参数原始字节备份并核对 manifest | **UNVERIFIED**，不能用默认参数替代 |
 | P0-NODE | `npm test` 四组专项测试 | **NOT RUN IN OWNER ENVIRONMENT** |
-| EDITOR-WEBGL | 本机浏览器 `/editor` 真实 WebGL2 与原游戏视觉对照 | **UNVERIFIED** |
+| EDITOR-WEBGL | 本机浏览器 `/acceptance` 只读 GPU/Alpha/确定性采样，以及 `/editor` 与原游戏视觉对照 | **验收页及合同测试已实现，真实 Windows 浏览器结果 UNVERIFIED** |
 | BAKE-ALPHA | PNG、Atlas、透明边缘、裁剪、首尾帧及导出状态回滚 | 模拟基线有证据，真实 WebGL2 仍 UNVERIFIED |
 | COCOS-24 | Creator 2.4.11 加载 PNG/.plist、动画、图层、BlendFactor | **UNVERIFIED** |
 | SEAMLESS | 4s×15 FPS 真周期接缝量化与人工循环验收 | **NOT IMPLEMENTED** |
