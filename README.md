@@ -1,46 +1,50 @@
 # FXJ-VFX-Editor
 
-FXJ-001《符仙纪》专属灵气特效编辑器；独立于 `azapocai/Gamedesign` 的工具工程，服务 Cocos Creator **2.4.11 + TypeScript** 和小游戏资产制作。
+面向《符仙纪》FXJ-001 的独立 2D VFX 编辑器。短期优先保持已经认可的灵气 Ribbon 视觉与安全保存；长期按 **效果插件 + 参数 Schema + 独立面板 + 渲染/导出适配器** 扩展新的特效类型，而不是无限扩张单个 HTML 文件。
 
-## 当前状态
+## 实际状态
 
-**M0 / 迁移候选，尚未验收发布。** 代码在 `review/m0-import-fxj-vfx-20261101`，原 Gamedesign 的 [PR #53](https://github.com/azapocai/Gamedesign/pull/53)（P0）与 [PR #52](https://github.com/azapocai/Gamedesign/pull/52)（资产导出）在迁移时均为 Draft。原始 Ribbon 渲染器保持来源版本，不重做美术。
+- **M0-01 迁移候选**：新仓库 <https://github.com/azapocai/FXJ-VFX-Editor/pull/1>（Draft，待本地 WebGL2 验收）。
+- 已对齐旧 `azapocai/Gamedesign/main@1ff53746` 中合并的 PR #52（序列帧、Cocos 图集、实时/烘焙对比）和 PR #53（P0 配置保护、校验、暂停性能）。
+- **模块化基础已建，未接管运行时**：`src/core/effect-registry.mjs`、`src/core/parameter-schema.mjs`、`src/ui/parameter-panel-model.mjs`、`src/effects/fxj-flow-ribbon/definition.mjs`。旧 Ribbon renderer 暂冻结为兼容层。
+- **A0 周期化原理实验**：<https://github.com/azapocai/FXJ-VFX-Editor/pull/2>，仍是基于 M0 的 Draft，当前只是 Canvas2D 证明，不是原版 Shader 真正无缝。
+- 真实 Win Edge/Chrome WebGL2、Cocos Creator **2.4.11**、Spine **3.8** 与微信/抖音真机仍需独立验收。**不要标记 production-ready。**
 
-## 本地运行（Node 18+）
+## 开发机运行
+
+要求 Node.js 18+、Windows Edge/Chrome（带 WebGL2 的实际 GPU 用于视觉验收）。
 
 ```powershell
 npm test
 npm start
 ```
 
-- [编辑器](http://127.0.0.1:8787/editor)：Ribbon 编辑与 PNG / Atlas 导出
-- [独立调试页](http://127.0.0.1:8787/game)：**NOT FXJ GAME**，只用于测试视觉桥接
-- [性能页面](http://127.0.0.1:8787/perf)：原本的性能比较工具
+- <http://127.0.0.1:8787/editor> — 编辑器、⑦ 透明 PNG/Atlas 导出、导出后 Shader/烘焙对比。
+- <http://127.0.0.1:8787/game> — **独立 VFX 演示夹具，不是《符仙纪》游戏本身**。
+- <http://127.0.0.1:8787/perf> — 浏览器参考性能档。
 
-也可双击 `workshop/START_VFX_WORKSHOP.cmd`。默认运行时不需要完整 FXJ 游戏。
+如需真实 FXJ 游戏测试，明确设置 `FXJ_GAME_HTML` 为本机已构建的 HTML 绝对路径；默认不会引入游戏业务源码。可运行 `workshop/START_VFX_WORKSHOP.cmd`。
 
-将 `FXJ_GAME_HTML` 环境变量设置为实际 FXJ HTML 构建文件的绝对路径，可在 `/game` 查看真实游戏画面；本工具不会修改源游戏文件。
-
-## 资源与代码边界
+## 模块和运行边界
 
 ```text
-workshop/                       原版 Ribbon 编辑器 / Server / 发布与导出器
-integrations/html/              独立预览夹具与实际 FXJ 接入边界
-integrations/cocos-creator-2.4.11/  PNG/Atlas 播放示例（未真机验收）
-docs/                           迁移、Spine 双路线、资产契约与验证 Gate
-tests/                          独立仓库专项回归测试
+src/core/                    特效注册/参数验证，未来播放状态与时间轴
+src/effects/                 每种特效自己的定义及渲染适配器
+src/ui/                      数据驱动的参数面板，未来独立 Dock/状态栏
+workshop/                    M0 冻结的原版 Ribbon、导出和本地工作台
+integrations/html/           独立夹具，不含正式 FXJ 玩法
+integrations/cocos-creator-2.4.11/  图集播放示例（未验收）
+docs/                        架构、迁移、资产出口、Spine 3.8 双路线和 Gate
+tests/                       Node 合约、源文件指纹、模块验证
 ```
 
-用户真实调参文件 `draft.local.json` / `published-config.json` **不在 GitHub**，需要用户在原工作树进行原字节备份后再迁移。仓库示例配置不可当作人工认可母版。
+新增特效不能靠复制 `renderer-v2.2.1.html`。独立 `typeId`、版本化参数 Schema、面板、渲染适配器、导出能力和测试后才能接入。详细约束见 [模块化架构](docs/MODULAR_ARCHITECTURE.md)。
 
-## 已锁定的资产路线
+## 配置保护与资源出口
 
-1. 透明 PNG/Atlas：已有候选导出功能，实际 WebGL2/Cocos 导入仍需验证。
-2. 挂机无缝循环：待研发原生周期化和有限柔雾补缝，未实现真正无缝。
-3. Spine 3.8 **S-A**：局部灵气短序列 + Linked Mesh/Attachment/Deform。
-4. Spine 3.8 **S-B**：雾丝/亮芯等贴图 + 轨迹/运动参数，在 Spine 中重建。
-5. 实时 WebGL2 渲染运行时：作为视觉基线及按设备选用的候选出口。
+- 不自动跟踪/复制用户本地 `draft.local.json`、`published-config.json`、`local-backups/`。在原有真实工作树先做原始字节和 SHA256 备份，不用仓库旧预设覆盖已认可的调参母版。
+- 透明 PNG + Cocos 2.4 `.plist` 图集：已有候选导出；挂机截段仍 `seamless:false`，需要 A1 真周期化验证。
+- Spine 3.8 必须保留两种制作路线：S-A 局部短序列 + Linked Mesh/Attachment；S-B 亮芯/雾丝贴图 + 路径数据在 Spine 重建。都不是自动 Shader → Spine 骨骼转换。
+- 独立仓库成为**唯一编辑器源码真源**前，旧 Gamedesign 编辑器仍保留，游戏只消费明确版本化的视觉产物。
 
-Skill/Agent 未来通过 CLI/API 生成候选参数与资源；不能自动越过验证发布生产资产。
-
-参阅 `AGENTS.md`、`docs/MIGRATION.md`、`docs/SPINE_3_8_TWO_ROUTES.md`、`docs/RELEASE_GATES.md`。
+参考 [M0 迁移](docs/MIGRATION.md)、[模块化合同](docs/MODULAR_ARCHITECTURE.md)、[Spine 双路线](docs/SPINE_3_8_TWO_ROUTES.md)、[验收 Gate](docs/RELEASE_GATES.md)。
