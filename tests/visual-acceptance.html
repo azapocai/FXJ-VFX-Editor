@@ -24,7 +24,7 @@ small{color:#aabcca}.span{grid-column:1/-1}
 <section>
 <h2>① 隔离渲染器</h2>
 <p>在同源 iframe 中运行冻结的 Ribbon 编辑器，不注入 `editor-publish.js`。可以加载本地已有配置进行只读测试。</p>
-<iframe title="只读 VFX 编辑器" id="editorFrame" src="/acceptance/editor"></iframe>
+<iframe title="只读 VFX 编辑器" id="editorFrame" src="/acceptance/editor" tabindex="-1" style="pointer-events:none"></iframe>
 </section>
 <section>
 <h2>② 启动测试与证据</h2>
