@@ -10,6 +10,10 @@ STATUS: BASE_EXPORT_CANDIDATE / SEAMLESS_AND_SPINE_NOT_IMPLEMENTED
 - 每层统一裁剪范围和锚点；发布/导出必须可恢复编辑器的原始参数。
 - 现有挂机截段 **`seamless:false`**；不能当作无限循环通过。
 
+## 当前导出对比功能
+
+最新版 `workshop/vfx-bake-export.js` 已与旧仓库合并后的源码对齐，导出后支持实时 Shader / 预烘焙透明动画并排预览、同步时间轴及恢复编辑器状态。此对比预览还没有在 Owner 的真实 WebGL2 环境通过画质验收。后续导出逻辑拆分到 `src/export/**` 时必须保持 PNG、Atlas、manifest、裁剪/锚点和恢复行为不变，详见 `docs/MODULAR_ARCHITECTURE.md`。
+
 ## 拟议产物标识（未全部实现）
 
 ```json
