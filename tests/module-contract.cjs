@@ -23,11 +23,12 @@ for(const [name,expected] of Object.entries(frozen)){
   assert.equal(actual,expected,'M0 original-source parity failed: '+name);
 }
 (async()=>{
-  const [{createEffectRegistry},{createParameterValues,validateParameterGroups},{buildParameterPanels},{fxjFlowRibbonDefinition}]=await Promise.all([
+  const [{createEffectRegistry},{createParameterValues,validateParameterGroups},{buildParameterPanels},{fxjFlowRibbonDefinition},{createStatusRegistry}]=await Promise.all([
     import('../src/core/effect-registry.mjs'),
     import('../src/core/parameter-schema.mjs'),
     import('../src/ui/parameter-panel-model.mjs'),
-    import('../src/effects/fxj-flow-ribbon/definition.mjs')
+    import('../src/effects/fxj-flow-ribbon/definition.mjs'),
+    import('../src/ui/status-registry.mjs')
   ]);
   const registry=createEffectRegistry(),legacy=registry.register(fxjFlowRibbonDefinition);
   assert.equal(legacy.availability,'legacy-frozen');
@@ -67,5 +68,13 @@ for(const [name,expected] of Object.entries(frozen)){
   assert.deepEqual(b.groups[0].fields.map(f=>f.id),['enabled','speed','mode']);
   assert.equal(b.values.glow,'#99aaff','hidden controls retain value');
   assert.equal(registry.get('examples.pulse').parameterGroups[0].fields[0].default,true);
-  console.log('PASS M0 source blobs (8/8), effect registry, typed parameter schema and panel models');
+  const status=createStatusRegistry();
+  status.register({id:'editor.selection',label:'Selected',slot:'top',priority:10,read:c=>c.selected??null});
+  status.register({id:'export.progress',label:'Export',slot:'bottom',priority:0,read:c=>c.exportProgress??null});
+  assert.equal(status.count(),2);
+  assert.deepEqual(status.snapshot({selected:'flow-ribbon',exportProgress:42}).map(x=>x.id),['export.progress','editor.selection']);
+  assert.equal(status.snapshot({selected:'flow-ribbon'}).length,1,'empty statuses must be suppressed');
+  assert.throws(()=>status.register({id:'export.progress',label:'Duplicate',read:()=>0}),/duplicate/);
+  status.remove('export.progress');assert.equal(status.count(),1);
+  console.log('PASS M0 source blobs (8/8), effect registry, typed parameter schema, panel and status widget contracts');
 })().catch(e=>{console.error(e);process.exitCode=1;});
