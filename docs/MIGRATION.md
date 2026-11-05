@@ -28,7 +28,7 @@ SOURCE_PRS: #52 已合并 `19b2bb1bd6d0be0c57d74bf1db7e5053cac1b878`; #53 已合
 
 ## 新增模块合同（不改变原版运行）
 
-M0 内新增 `src/core/parameter-schema.mjs`、`src/core/effect-registry.mjs`、`src/ui/parameter-panel-model.mjs` 和 `src/effects/fxj-flow-ribbon/definition.mjs`，为不同特效类型、参数与侧栏控制建立隔离的 ESM 数据接口。现阶段**没有**把这些模块插入旧 renderer 或修改旧 v3 profile，也没有新增真实特效。
+M0 内新增 `src/core/parameter-schema.mjs`、`src/core/effect-registry.mjs`、`src/ui/parameter-panel-model.mjs`、`src/ui/status-registry.mjs` 和 `src/effects/fxj-flow-ribbon/definition.mjs`，为不同特效类型、参数与侧栏控制建立隔离的 ESM 数据接口。现阶段**没有**把这些模块插入旧 renderer 或修改旧 v3 profile，也没有新增真实特效。
 
 下一阶段的文件拆分和公共 UI 接入顺序见 `docs/MODULAR_ARCHITECTURE.md`。不要在 M0 一次性重写 1900 行 HTML；使用逐个模块移出、前后对照的方式验证。
 
