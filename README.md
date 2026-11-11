@@ -10,6 +10,12 @@
 - **A0 周期化原理实验**：<https://github.com/azapocai/FXJ-VFX-Editor/pull/2>，仍是基于 M0 的 Draft，当前只是 Canvas2D 证明，不是原版 Shader 真正无缝。
 - 真实 Win Edge/Chrome WebGL2、Cocos Creator **2.4.11**、Spine **3.8** 与微信/抖音真机仍需独立验收。**不要标记 production-ready。**
 
+## 当前技术路线（Owner 2026-11-11）
+
+**优先完成浏览器版**：TypeScript 模块化编辑器 + WebGL2 视觉基线 + Node 本地工作台。Tauri/Electron 桌面版暂缓，不安排桌面打包研发。可用 box 云环境进行 Node/Chrome 自动化测试、构建和导出验证，但其 Linux WebGL 不替代真实 Windows/Cocos/小游戏验收，私有仓库权限也需单独授权。
+
+技术决策与任务顺序见 [ADR-001](docs/ADR-001_EDITOR_TECH_STACK_2026-11-11.md)。
+
 ## 开发机运行
 
 要求 Node.js 18+、Windows Edge/Chrome（带 WebGL2 的实际 GPU 用于视觉验收）。
