@@ -48,4 +48,4 @@ tests/                       Node 合约、源文件指纹、模块验证
 - Spine 3.8 必须保留两种制作路线：S-A 局部短序列 + Linked Mesh/Attachment；S-B 亮芯/雾丝贴图 + 路径数据在 Spine 重建。都不是自动 Shader → Spine 骨骼转换。
 - 独立仓库成为**唯一编辑器源码真源**前，旧 Gamedesign 编辑器仍保留，游戏只消费明确版本化的视觉产物。
 
-参考 [M0 迁移](docs/MIGRATION.md)、[模块化合同](docs/MODULAR_ARCHITECTURE.md)、[Spine 双路线](docs/SPINE_3_8_TWO_ROUTES.md)、[验收 Gate](docs/RELEASE_GATES.md)。
+参考 [M0 迁移](docs/MIGRATION.md)、[模块化合同](docs/MODULAR_ARCHITECTURE.md)、[编辑器技术栈 ADR-001（提案，待 Owner 审核）](docs/ADR-001_EDITOR_TECH_STACK_2026-11-11.md)、[Spine 双路线](docs/SPINE_3_8_TWO_ROUTES.md)、[验收 Gate](docs/RELEASE_GATES.md)。
