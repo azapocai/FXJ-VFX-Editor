@@ -1,11 +1,41 @@
 # ADR-001｜编辑器技术栈：浏览器模块化内核 + 可选桌面宿主
 
-STATUS: **PROPOSED / OWNER REVIEW REQUIRED**
+STATUS: **ACCEPTED — BROWSER_FIRST / DESKTOP_DEFERRED (Owner 2026-11-11)**
 DATE: 2026-11-11
 PROJECT: FXJ-VFX-Editor
 SCOPE: 技术路线评估，不构成移植授权，不修改运行代码。
 BASELINE: `main@087eb6210dde2b067623dd5c9fafed57a80fe3c9` 仍只有 Bootstrap README；M0 Draft PR #1 `a5e42fc717cad933840faf322d70f9e78545510e` 已含 Ribbon/WebGL2 与模块化候选；A0 PR #2 依赖 M0，未合并。
 GOAL: 保留《符仙纪》已认可的灵气 16 路流束、丹田、受光与 Bloom，逐步发展为可扩展 2D VFX 制作工具，服务 Web/HTML、Cocos Creator 2.4.11、Spine 3.8；Windows 本地优先，2-3 人加 AI 协作。
+
+## Owner 定案（2026-11-11，优先级高于本文旧评估）
+
+**本阶段只交付浏览器版 FXJ-VFX-Editor；不启动 Tauri、Electron、Qt 桌面版开发，也不安排桌面宿主对照实验 D0。** 这一决策是对交付优先级的锁定，不是宣称桌面技术不可行。
+
+- 选定：**模块化 TypeScript + WebGL2**，UI 可采用 Vite + Vue 3 的最小 PoC，待原有 Renderer/参数/撤销/预览不回归再逐渐迁移。浏览器工作台继续通过 Node 的本地 loopback 服务管理用户明确授权的配置与导出。
+- 现有 WebGL2 Ribbon + Alpha/Bloom 是视觉真源；不重写核心 Shader，不将新特效继续堆入单文件 HTML。
+- **box 云环境（用户已授权）用于**：Node 合同测试、构建、静态检查、可复现的 Chrome 浏览器自动化、导出 ZIP/PNG 与 manifest 验证、离线测试报告。box 不自动获得 GitHub 私有仓库读取权限；需要授权的仓库访问只能通过既有 GitHub 工具或用户显式提供安全的只读方式。不得要求在 box 登录 Codex/ChatGPT，也不得把 Token 放入仓库。
+- **不能由 box 代替的 Gate**：真实 Windows Edge + 用户调好的本地 profile 视觉比对；Cocos Creator 2.4.11 真工程与微信/抖音目标机的 GPU、功耗/内存/兼容性实测。box Chrome 即使能够创建 WebGL2 上下文，也必须区分软/硬件渲染。
+- 若未来出现浏览器版无法满足的明确需求（例如跨平台本地文件权限、无法可靠实施的大型批处理、离线分发），才重新立项 Desktop ADR；不预留没有实际使用的 Tauri/Electron 依赖。
+- 对本文中此前的“优先验证 Tauri”与“桌面宿主 Spike”任务，统一标记 **DEFERRED / OUT_OF_CURRENT_SCOPE**，不得自动发起。
+
+### box 已确认环境与限制（2026-11-11）
+
+| 组件 | 已观察 |
+|---|---|
+| box `main` | running；Linux x86-64 |
+| Node / npm | v24.21.0 / v11.19.0 |
+| Git / Python | v2.43.0 / v3.12.3 |
+| Chrome | v157.0.8103.38 |
+| `/dev/dri` | 未发现；不能宣称物理 GPU 可用 |
+| Headless WebGL2 探针 | 未取得有效渲染报告，状态 **UNVERIFIED** |
+| 私有仓库直接 git ls-remote | 无法非交互读取；不得把 box 的访问等同于 GitHub connector 的仓库权限 |
+
+## 最新任务先后
+
+1. **M0 验收与归档**：真实用户参数备份、浏览器视觉回归、现有 PR #1 的 Node/HTTP Gate；通过后合并。
+2. **M1-01 模块化 UI**：以既有 `src/core/` 和 `src/ui/` 为合同，先接真实参数组、状态栏、时间轴，再开始迁移渲染器；此阶段不需要桌面软件。
+3. **box 验证管线**：在获准的源码访问前提下运行 `npm test`，增加 Chrome 无头/可见浏览器视觉与导出格式测试、生成报告；只将经验证的结果提交，不写生产配置。
+4. **A1 真周期化与 Spine 两路线**：根据 M0/M1 结果推进，资产出口统一，但制作路线分别验证。
 
 ## 决策建议（一句话）
 
