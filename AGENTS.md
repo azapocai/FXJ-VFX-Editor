@@ -12,6 +12,13 @@
 - 原始实时效果是视觉金标准；任何烘焙/重制不得在没有对比的情况下宣布等效。
 - AI Skill 未来只通过安全、版本化的 CLI/API 操作编辑器；自动生成候选可以，禁止未经 Owner 审核自动覆盖已发布母版或游戏资源。
 
+## 浏览器优先与 box 验证边界（2026-11-11 Owner 定案）
+
+- 当前正式交付形态**仅浏览器版**：模块化 TypeScript/WebGL2 + 受约束的本地 Node 服务；Tauri/Electron/Qt 桌面版均 DEFERRED，禁止无 Owner 新授权开工，不引入桌面打包依赖。
+- box 云环境可承担 Node、构建、Chrome 自动化、PNG/Atlas 格式和 CI 复核，但不自动拥有私有仓库或用户 Windows 本地配置权限；不得声称云 Chrome 结果替代 Windows 真实 GPU/Cocos/小游戏真机。
+- GitHub connector 与 box 的权限隔离保持不变。不要在仓库里放登录凭证或用户私有 profile，不要求在 box 登录 Codex。长期使用的命令与证据需记录在测试文档。
+- 技术定案见 `docs/ADR-001_EDITOR_TECH_STACK_2026-11-11.md`。
+
 ## 模块化开发硬约束（2026-11-05 Owner 决策）
 
 - 新增一种特效时必须在 `src/effects/<type>/` 独立定义 `typeId` / 版本 / 参数 Schema / 渲染适配器 / 导出能力，不得把新特效的条件分支直接堆到 `workshop/renderer-v2.2.1.html`。
