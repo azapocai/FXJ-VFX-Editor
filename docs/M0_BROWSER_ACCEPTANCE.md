@@ -75,3 +75,15 @@ npm start
 - 仅在 M0/G1 结果核对、Owner 允许且没有其它活动 writer 冲突时，才能把 **PR #1** 从 Draft 转为可合并并进入新仓库 main。
 - PR #2 是 A0 原理实验，**依赖 PR #1**；迁移验收通过不等于真正无缝循环已完成，不能一并宣称 PASS。
 - M0 合并不是立刻删除旧库编辑器。需有版本化资产发布与 FXJ 游戏消费接口后，才让新仓库成为唯一源码真源。
+
+## 5. ZIP / Atlas 实际像素等效检验（新增）
+
+在原本的 ⑦ 导出功能中，以**完全相同的配置、图层、分辨率、时长、帧率与动画模式**分别导出透明 PNG 序列帧 ZIP 与 Cocos Atlas ZIP。再运行（Python 3 标准库，无额外包）：
+
+```powershell
+python tools/validate-baked-output.py "path\to\FXJ_VFX_..._sequence.zip" "path\to\FXJ_VFX_..._atlas.zip"
+```
+
+合格结果应包含 `"allPixelsEqual": true`、`"differentPixels": 0`；工具将读取真实 ZIP、manifest、PNG、plist 并对图集中每一帧的像素区域与 PNG 序列逐个比对。此项用于发现 atlas 排列、锚点/裁剪和编码差异，**不能**取代视觉/真实 GPU/Cocos 2.4.11 验收，也不负责自动判定无缝循环。
+
+在 box 上只完成过 Canvas2D 降级模式（showcase、0.5s、12fps、25%、behind 单层）的实测：6 帧、214,320 对照像素、0 差异。必须在 Windows WebGL2 下复测完整图层组合和正式预设，详见 `BOX_M0_VALIDATION_2026-11-12.md`。
