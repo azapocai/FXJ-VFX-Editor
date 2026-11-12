@@ -1,0 +1,18 @@
+{
+  "name": "fxj-vfx-editor",
+  "version": "0.1.0-migration.0",
+  "private": true,
+  "description": "FXJ-001 exclusive VFX authoring workshop and experimental assets pipeline",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node workshop/dev-server.cjs",
+    "test": "node tests/run.cjs",
+    "test:fxj-legacy": "node workshop/test-build.cjs",
+    "test:workflow": "node workshop/test-workflow.cjs",
+    "test:runtime": "node --test workshop/test-runtime.cjs",
+    "test:bake": "node workshop/test-bake-contract.cjs"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M0 · WebGL2 验收 | FXJ-VFX-Editor</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1520;color:#e2edf7;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid #304b5d;padding:16px 22px}header strong{font-size:19px}header p{margin:6px 0 0;color:#b4c6d3}
+main{max-width:1280px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(330px,1fr) minmax(330px,1fr);gap:16px}
+section{background:#142230;border:1px solid #31485c;border-radius:11px;padding:16px;min-width:0}
+h2{font-size:16px;margin:0 0 8px}p,li{color:#b8ccda}a{color:#88d7ff}
+button,select{padding:8px 13px;background:#174a65;color:#f0fcff;border:1px solid #4a8099;border-radius:6px;cursor:pointer}
+button[disabled]{opacity:.5;cursor:not-allowed}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+iframe{border:1px solid #38566b;width:100%;height:560px;background:#080e15}
+#capture{display:block;background:repeating-conic-gradient(#253849 0% 25%,#102532 0% 50%) 50% / 20px 20px;border:1px solid #4c6474;width:188px;max-width:100%;height:auto;aspect-ratio:188/334}
+.result{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #2d4250}
+.result strong{min-width:59px}.pass{color:#87e5b7}.warn{color:#ffd48b}.fail{color:#ff9d96}
+pre{white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;background:#0a1722;padding:10px;border-radius:7px;color:#b4d9ed}
+small{color:#aabcca}.span{grid-column:1/-1}
+@media(max-width:820px){main{grid-template-columns:1fr}.span{grid-column:1}}
+</style></head>
+<body>
+<header><strong>FXJ-VFX-Editor · M0 WebGL2 视觉验收</strong>
+<p>读取参数、渲染指定帧、报告与截图。隔离实例不会调用草稿自动保存或发布 API；不是 Cocos/真机认证。</p></header>
+<main>
+<section>
+<h2>① 隔离渲染器</h2>
+<p>在同源 iframe 中运行冻结的 Ribbon 编辑器，不注入 `editor-publish.js`。可以加载本地已有配置进行只读测试。</p>
+<iframe title="只读 VFX 编辑器" id="editorFrame" src="/acceptance/editor" tabindex="-1" style="pointer-events:none"></iframe>
+</section>
+<section>
+<h2>② 启动测试与证据</h2>
+<div class="controls">
+<label for="profile">读取配置</label>
+<select id="profile"><option value="draft">优先本地草稿</option><option value="published">优先已发布</option><option value="default">编辑器默认值（只测试格式）</option></select>
+<button id="run">运行只读采样</button>
+</div>
+<p id="progress">加载隔离编辑器中…</p>
+<div class="controls"><button id="savePng" disabled>导出透明合成 PNG</button><button id="saveReport" disabled>导出 JSON 报告</button></div>
+<canvas id="capture" width="188" height="334" aria-label="透明合成画面预览"></canvas>
+<h2 style="margin-top:16px">检测项</h2>
+<div id="tests"></div>
+<p><small>如果显示 SwiftShader / llvmpipe 等软件渲染器，无法据此声称硬件 GPU 通过。导出器完整 ZIP/Atlas 与实际 FXJ 游戏视觉仍需单独验收。</small></p>
+</section>
+<section class="span">
+<h2>③ 设备和状态报告</h2>
+<pre id="details">等待测试…</pre>
+<p>安全边界：本页只发送 GET 请求；导出截图/报告仅下载到你的电脑，不上传 GitHub、不改用户配置、不自动合并。可以再打开 <a href="/editor" target="_blank" rel="noopener">正式编辑器</a> 验证完整 ZIP/Atlas 导出。其自动保存功能正常启用，测试前应先备份有效配置。</p>
+</section>
+</main>
+<script src="/acceptance/visual-acceptance.js"></script>
+</body></html>

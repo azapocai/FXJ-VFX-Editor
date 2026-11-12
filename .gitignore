@@ -1,0 +1,14 @@
+# Secrets and machine-local VFX state — never commit
+**/draft.local.json
+**/published-config.json
+**/local-backups/
+**/*.tmp
+# Generated artifacts and logs
+node_modules/
+out/
+dist/
+exports/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

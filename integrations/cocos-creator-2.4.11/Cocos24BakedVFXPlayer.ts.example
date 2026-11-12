@@ -1,0 +1,67 @@
+// Cocos Creator 2.4.11 / TypeScript -- example integration, not a production-tested component.
+// Attach one instance to each visual layer Sprite node (behind / front / core).
+const { ccclass, property } = cc._decorator;
+@ccclass
+export default class Cocos24BakedVFXPlayer extends cc.Component {
+    @property(cc.Sprite)
+    public target: cc.Sprite = null;
+
+    @property([cc.SpriteAtlas])
+    public pages: cc.SpriteAtlas[] = [];
+
+    @property
+    public framePrefix: string = 'fxj_front_';
+
+    @property
+    public frameCount: number = 45;
+
+    @property
+    public fps: number = 15;
+
+    @property
+    public loop: boolean = false;
+
+    private frames: cc.SpriteFrame[] = [];
+    private elapsed: number = 0;
+    private playing: boolean = false;
+
+    protected onLoad(): void {
+        for (let i = 0; i < this.frameCount; i++) {
+            const name = this.framePrefix + ('0000' + i).slice(-4);
+            let result: cc.SpriteFrame = null;
+            for (const atlas of this.pages) {
+                // Depending on imported atlas naming, Cocos can expose stem or filename.
+                result = atlas.getSpriteFrame(name + '.png') || atlas.getSpriteFrame(name);
+                if (result) break;
+            }
+            if (!result) {
+                cc.error('[FXJ VFX] Missing baked frame: ' + name);
+                return;
+            }
+            this.frames.push(result);
+        }
+        this.target.sizeMode = cc.Sprite.SizeMode.CUSTOM;
+    }
+
+    public play(loop: boolean = this.loop): void {
+        if (!this.target || !this.frames.length || this.fps <= 0) return;
+        this.loop = loop;
+        this.elapsed = 0;
+        this.playing = true;
+        this.target.spriteFrame = this.frames[0];
+    }
+
+    public stop(): void { this.playing = false; }
+
+    protected update(dt: number): void {
+        if (!this.playing || !this.frames.length) return;
+        this.elapsed += dt;
+        const frame = Math.floor(this.elapsed * this.fps);
+        if (!this.loop && frame >= this.frames.length) {
+            this.target.spriteFrame = this.frames[this.frames.length - 1];
+            this.playing = false;
+            return;
+        }
+        this.target.spriteFrame = this.frames[frame % this.frames.length];
+    }
+}
