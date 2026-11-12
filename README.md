@@ -4,11 +4,15 @@
 
 ## 实际状态
 
-- **M0-01 迁移候选**：新仓库 <https://github.com/azapocai/FXJ-VFX-Editor/pull/1>（Draft，待本地 WebGL2 验收）。
+- **M0 已通过并进入 main**：Owner 2026-11-12 确认 M0 PASS；[PR #1](https://github.com/azapocai/FXJ-VFX-Editor/pull/1) 已合并，接收 SHA `a9b45177953f291f9eebf96bcb0a30fdabe00e4e`。原版 WebGL2 视觉仍为唯一质量金标准；Cocos 2.4.11、Spine 和小游戏真机分别验收。
 - 已对齐旧 `azapocai/Gamedesign/main@1ff53746` 中合并的 PR #52（序列帧、Cocos 图集、实时/烘焙对比）和 PR #53（P0 配置保护、校验、暂停性能）。
 - **模块化基础已建，未接管运行时**：`src/core/effect-registry.mjs`、`src/core/parameter-schema.mjs`、`src/ui/parameter-panel-model.mjs`、`src/ui/status-registry.mjs`、`src/effects/fxj-flow-ribbon/definition.mjs`。旧 Ribbon renderer 暂冻结为兼容层。
 - **A0 周期化原理实验**：<https://github.com/azapocai/FXJ-VFX-Editor/pull/2>，仍是基于 M0 的 Draft，当前只是 Canvas2D 证明，不是原版 Shader 真正无缝。
-- 真实 Win Edge/Chrome WebGL2、Cocos Creator **2.4.11**、Spine **3.8** 与微信/抖音真机仍需独立验收。**不要标记 production-ready。**
+- M0 已由 Owner 签收，但 Windows 本地原始 PNG/JSON 证据未由本会话独立读取；Cocos Creator **2.4.11**、Spine **3.8** 与微信/抖音真机仍是后续独立 Gate。**不因 M0 合并就宣布全部资产 production-ready。**
+
+## M1 后续开发
+
+M1-01A 已在长期 `develop` 分支的 [Draft PR #3](https://github.com/azapocai/FXJ-VFX-Editor/pull/3) 实施 Vue 3 + TypeScript 只读参数面板及时间轴。需要先完成独立复核，**主线尚未启用 `/m1`**；现有 `/editor` 原样保留，不自动发布或覆盖用户草稿。
 
 ## 当前技术路线（Owner 2026-11-11）
 
