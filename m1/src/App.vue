@@ -65,7 +65,12 @@ function commitEdit(fieldId:string,value:number){
     const changed=edits.value.edit(index.value,fieldId as RouteEditKey,value);
     if(changed){updateProfile();scrub();message.value='参数已在隔离内存中修改。未保存、未发布。';}
     error.value='';
-  }catch(e){error.value=String(e);updateProfile();scrub();}
+  }catch(e){
+    // Sampling normally clears stale errors, so perform it before exposing the
+    // transaction error. Never hide an unsuccessful write or failed rollback.
+    try{updateProfile();scrub();}catch(refreshError){console.error('[M1] preview after failed edit',refreshError);}
+    error.value=String(e);
+  }
   finally{syncEditState();busy.value=false;}
 }
 function moveHistory(direction:'undo'|'redo'|'reset'){
