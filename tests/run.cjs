@@ -8,7 +8,8 @@ const targets=[
   'workshop/test-runtime.cjs',
   'workshop/test-bake-contract.cjs',
   'tests/standalone-contract.cjs',
-  'tests/module-contract.cjs'
+  'tests/module-contract.cjs',
+  'tests/ui-edge-core.cjs'
 ];
 let failed=0;
 for(const script of targets){
@@ -17,6 +18,6 @@ for(const script of targets){
  if(p.status!==0||p.error||p.signal){failed++;console.error('FAIL '+script+' (status='+p.status+' signal='+p.signal+' error='+(p.error||'none')+')');}
  else console.log('PASS '+script);
 }
-console.log('\nFXJ-VFX M0 + modular Node checks: '+(targets.length-failed)+' PASS / '+failed+' FAIL');
+console.log('\nFXJ-VFX M0 + modular/UI-edge Node checks: '+(targets.length-failed)+' PASS / '+failed+' FAIL');
 if(failed)process.exitCode=1;
 else console.log('BROWSER WEBGL2 / REAL FXJ / COCOS 2.4 / SPINE / LOCAL OWNER PROFILE: UNVERIFIED');

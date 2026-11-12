@@ -2,7 +2,7 @@
 
 ## 本仓库的唯一职责
 
-开发《符仙纪》FXJ-001 专属的灵气特效制作、预览、配置保存、性能测试与资产导出工具。目标环境为 Windows/浏览器本地工作台和 Cocos Creator **2.4.11 + TypeScript** 的微信/抖音小游戏。禁止将 3.x Cocos 接口或 Spine 4.x 数据误当成兼容实现。
+开发《符仙纪》FXJ-001 所需的灵气流束、UI 边缘光效等 2D 特效制作、预览、配置保存、性能测试与资产导出工具。目标环境为 Windows/浏览器本地工作台和 Cocos Creator **2.4.11 + TypeScript** 的微信/抖音小游戏。禁止将 3.x Cocos 接口或 Spine 4.x 数据误当成兼容实现。
 
 ## 技术路线锁定
 
@@ -28,6 +28,14 @@
 - 大文件超过约 300–500 行或出现多个职责时需进行模块拆分评审，但不以机械行数削减正确性。
 - 架构合同：`docs/MODULAR_ARCHITECTURE.md`；新特效接入、扩展 UI 参数、状态栏时必须先检查该合同。不得未经审批引入通用 DAG/node editor。
 
+## 第二种特效类型：UI 边缘光效（2026-11-12 P0 实验）
+
+- Owner 已确认下一种研发方向是 **UI 图标/按钮边缘 VFX**：辉光、绕轮廓流光、边缘火焰等。独立 `ui.edge-fx` 插件放在 `src/effects/ui-outline-fx/`；预览 `/ui-lab`，严禁将这类渲染逻辑堆入 `renderer-v2.2.1.html` 或 M1 的 v3 参数存档。
+- 轮廓识别来自 PNG 真正的 Alpha 像素，不把图标外接矩形误当作真实轮廓；对透明度缺失/多组件/空洞应明确限制。用户本地素材仅在浏览器内读取，不自动上传服务器、GitHub 或游戏资源库。
+- 输出 **独立透明 VFX 层**，严格保存锚点与尺寸；按钮底图不混入特效 ZIP。循环端点像素一致不等于真机无缝验收：未经目标设备/采样 Gate 仍保持 `seamless:false`。
+- UI 轮廓输出的 Cocos 2.4.11 Atlas/.plist、SpriteFrame/AnimationClip 及 FXJ `ready/press/success` 状态接入均属于后续 Gate；不把浏览器 PoC 宣称为已接入游戏。
+- 合同及测试：`docs/UI_EDGE_FX_P0_AND_GATES.md`、`tests/ui-edge-core.cjs`、`tests/ui-edge-browser-smoke.cjs`、`tools/validate-ui-edge-zip.py`。
+
 ## 文件与来源
 
 - `workshop/`: 从 Gamedesign 中迁入的实际编辑器、工作台、导出器及原始测试（暂保留同名文件以降低迁移风险）。
@@ -41,8 +49,8 @@
 
 1. Git 只保存公开或经 Owner 确认可版本化的资源配置。**不得**自动提交 `draft.local.json`、`published-config.json`、`local-backups/`、本地截图或个人绝对路径。
 2. 在切换分支或改变数据格式前，必须先在真正保存配置的 FXJ 目录运行原始字节备份并核验 SHA256；远程聊天无法读取本地未提交的配置。
-3. `main` 只接纳验收过的稳定版本。新功能、原始迁移和导出实验放独立 review 分支；没有实测不能取消 Draft。
-4. 原始 FXJ PR #52/#53 已合并旧仓库 main；新仓库仍处 M0 迁移候选。不要同时在两仓库修改同一个编辑器源码；源 SHA 以 `docs/MIGRATION.md` 为准。
+3. `main` 只接纳 Owner 已确认验收的稳定版本；所有新特效与后续阶段继续沿用项目唯一长期工作分支 `develop`，通过 Draft PR 和独立复核进 main，不为每次任务重复创建 review 分支。
+4. 原始 FXJ PR #52/#53 已合并旧仓库 main；新仓库 M0 与 M1-01A/B 均已 Owner 通过、合并 main。不要同时在两仓库修改同一个编辑器源码；迁移源 SHA 以 `docs/MIGRATION.md` 为准。
 5. 不修改 FXJ 玩法、存档、修炼机制、商业系统；正式游戏逻辑只读取版本化视觉产物。
 6. 运行测试必须区分 Node、浏览器 WebGL2、Cocos 导入和目标小游戏真机，严禁用一种证据冒充另一种。
 7. 独立 `/game` 为明确标注的 HTML 测试夹具，不是 FXJ 实际 Demo；必要时用 `FXJ_GAME_HTML` 环境变量指向用户本机真正的 HTML 构建。

@@ -1,6 +1,6 @@
 # FXJ-VFX-Editor｜模块化架构合同 v0.1
 
-STATUS: **ARCHITECTURE_CONTRACT / M0_NONINVASIVE**  
+STATUS: **ACTIVE ARCHITECTURE CONTRACT / M0+M1 ACCEPTED, UIEDGE-P0 CANDIDATE**  
 SOURCE_OF_VISUAL_TRUTH: Gamedesign 已合并的 Ribbon v2.2.1  
 TARGET: 先稳定 FXJ-001，再逐步支持不同 2D 特效类型。**不是立即开发一个通用节点式特效引擎。**
 
@@ -105,3 +105,9 @@ const panel=buildParameterPanels(registry.get('example.pulse'),{speed:2});
 - 新仓库 PR #2 的 /a0 是 Canvas2D 周期化原理实验，不是原版 WebGL2 Shader 无缝烘焙。
 - 不得从“源码指纹一致”推断 Win Edge/Chrome 的实际动态效果已经人工验收。
 - 在实际本地配置和新旧 WebGL2 对比验收前，旧 Gamedesign 编辑器不得被删除或自动标记为完全迁移完成。
+
+## 已实做的第二特效验证（2026-11-12）
+
+`ui.edge-fx` 是与 `fxj.flow-ribbon` 显著不同的第二种效果：输入为 PNG Alpha Mask，几何是闭合轮廓与弧长采样，渲染使用独立 Canvas2D 适配器，导出为透明 PNG ZIP。代码分别属于 `src/effects/ui-outline-fx/**`、`src/export/**` 与 `m1/src/UiLab.vue`；共享 `effect-registry`、`parameter-schema`、`parameter-panel-model`。未修改冻结的 Ribbon renderer。
+
+当前为 P0 技术验证，不代表所有按钮形状都已支持（多组件和内部空洞仍需补选路能力），也不代表 Cocos 2.4.11 真机已通过。详细 Gate 见 `docs/UI_EDGE_FX_P0_AND_GATES.md`。

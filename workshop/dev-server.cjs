@@ -48,6 +48,11 @@ const server=http.createServer(async(req,res)=>{
       if(!fs.existsSync(entry))return reply(res,503,{ok:false,error:'M1 not built: run npm --prefix m1 ci && npm run build:m1'});
       return sendPage(res,fs.readFileSync(entry,'utf8'));
     }
+    if(req.method==='GET' && (url.pathname==='/ui-lab'||url.pathname==='/ui-lab/')){
+      const entry=path.join(gameDir,'dist','m1','ui-lab.html');
+      if(!fs.existsSync(entry))return reply(res,503,{ok:false,error:'UI VFX lab not built: run npm run build:m1'});
+      return sendPage(res,fs.readFileSync(entry,'utf8'));
+    }
     if(req.method==='GET' && /^\/m1\/assets\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(url.pathname)){
       const name=url.pathname.slice('/m1/assets/'.length);
       const filename=path.join(gameDir,'dist','m1','assets',name);

@@ -55,7 +55,16 @@ function get(endpoint,port){
     assert.equal((await get(asset[1],port)).status,200,'M1 static JS route');
     assert.equal((await get('/m1/assets/../../workshop/profile-store.cjs',port)).status,404,'Prevent M1 asset traversal');
   }
+  const uiLab=await get('/ui-lab',port);
+  assert([200,503].includes(uiLab.status),'UI edge laboratory route unavailable');
+  if(uiLab.status===200){
+    assert(uiLab.body.includes('UI 轮廓特效实验室'),'UI lab HTML missing');
+    const compiled=uiLab.body.match(/src="(\/m1\/assets\/[A-Za-z0-9_.-]+\.js)"/);
+    assert(compiled,'UI lab compiled JS missing');
+    assert.equal((await get(compiled[1],port)).status,200,'UI lab JS must be served as module');
+    assert(!uiLab.body.includes('editor-publish.js'),'UI lab must never inject legacy autosave');
+  }
   assert.equal((await get('/m1/assets/no-such-file.js',port)).status,404,'Unknown asset must 404');
-  console.log('PASS standalone HTTP: /editor, /game, /acceptance, optional built /m1');
+  console.log('PASS standalone HTTP: /editor, /game, /acceptance, optional built /m1 and /ui-lab');
  }finally{await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
