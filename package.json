@@ -14,7 +14,7 @@
     "test:runtime": "node --test workshop/test-runtime.cjs",
     "test:bake": "node workshop/test-bake-contract.cjs",
     "build:m1": "npm --prefix m1 run build",
-    "test:m1": "npm --prefix m1 run build"
+    "test:m1": "npm --prefix m1 run test:core"
   },
   "license": "UNLICENSED"
 }
