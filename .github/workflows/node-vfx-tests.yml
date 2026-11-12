@@ -25,6 +25,8 @@ jobs:
         run: npm test
       - name: Install isolated Vue M1 dependencies
         run: npm --prefix m1 ci --ignore-scripts
+      - name: Unit test M1 write transactions
+        run: npm run test:m1
       - name: Typecheck and bundle M1
         run: npm run build:m1
       - name: HTTP test built M1 routes

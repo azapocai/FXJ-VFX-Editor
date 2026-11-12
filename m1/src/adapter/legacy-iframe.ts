@@ -9,15 +9,20 @@ interface BakeApi {
   renderAt(seconds:number):{webgl:boolean;time:number};
   restore(saved:RendererSnapshot):void;
 }
-type LegacyWindow=Window&{__FXJ_VFX_EDITOR?:LegacyEditor;__FXJ_VFX_BAKE?:BakeApi;};
+type LegacyWindow=Window&{__FXJ_VFX_EDITOR?:LegacyEditor;__FXJ_VFX_BAKE?:BakeApi;__FXJ_BENCHMARK_SUSPENDED?:boolean;};
 export class LegacyPreviewSession {
   private readonly win:LegacyWindow;
   private readonly editor:LegacyEditor;
   private readonly bake:BakeApi;
   private readonly original:RendererSnapshot;
   private closed=false;
+  private readonly originalBenchmarkSuspend:boolean|undefined;
   private constructor(win:LegacyWindow,editor:LegacyEditor,bake:BakeApi){
     this.win=win;this.editor=editor;this.bake=bake;this.original=bake.snapshot();
+    this.originalBenchmarkSuspend=win.__FXJ_BENCHMARK_SUSPENDED;
+    // The preview has its own explicit renderAt(t): avoid a second, competing rAF
+    // renderer in this hidden iframe (especially expensive on Canvas2D fallback).
+    win.__FXJ_BENCHMARK_SUSPENDED=true;
   }
   static connect(frame:HTMLIFrameElement):LegacyPreviewSession {
     const win=frame.contentWindow as LegacyWindow | null;
@@ -51,6 +56,7 @@ export class LegacyPreviewSession {
   dispose():void{
     if(this.closed)return;this.closed=true;
     try{this.bake.restore(this.original);}catch(e){console.error('[M1] isolated renderer restore failed',e);}
+    this.win.__FXJ_BENCHMARK_SUSPENDED=this.originalBenchmarkSuspend;
   }
   private check(){if(this.closed)throw Error('Preview disposed');}
 }

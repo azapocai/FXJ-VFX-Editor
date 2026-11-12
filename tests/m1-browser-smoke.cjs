@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// M1-01A Chrome smoke: isolated UI and legacy renderer interaction, no publish/write.
+// M1-01B Chrome smoke: selection/time sampling must remain non-mutating even with editable Inspector.
 'use strict';
 const fs=require('node:fs');
 const endpoint=process.env.CHROME_DEBUG_URL||'http://127.0.0.1:9222';
@@ -24,13 +24,13 @@ async function main(){
  let state={};
  for(let i=0;i<170&&Date.now()<deadline;i++){
   await sleep(150);
-  state=await evalJS("(()=>{const d=document;return {loaded:d.readyState==='complete',heading:d.querySelector('.inspector h2')?.textContent||'',count:d.querySelectorAll('#m1route option').length,renderer:d.querySelector('footer')?.textContent||'',frame:!!d.querySelector('iframe.legacy')?.contentWindow?.__FXJ_VFX_EDITOR,disabled:d.querySelectorAll('.control input:disabled').length,notice:d.querySelector('aside p[role=status]')?.textContent||''}})()");
-  if(state.loaded&&state.frame&&state.count===16&&state.disabled>=3)break;
+  state=await evalJS("(()=>{const d=document;return {loaded:d.readyState==='complete',heading:d.querySelector('.inspector h2')?.textContent||'',count:d.querySelectorAll('#m1route option').length,renderer:d.querySelector('footer')?.textContent||'',frame:!!d.querySelector('iframe.legacy')?.contentWindow?.__FXJ_VFX_EDITOR,enabled:d.querySelectorAll('.control input[type=range]:not(:disabled)').length,notice:d.querySelector('aside p[role=status]')?.textContent||''}})()");
+  if(state.loaded&&state.frame&&state.count===16&&state.enabled===3)break;
  }
  const checks={
   vueAppLoaded:!!state.loaded&&state.heading.includes('Inspector'),
   realRoutes:state.count===16,
-  readonlyControls:state.disabled>=3,
+  editableWhitelistOnly:state.enabled===3,
   isolatedRenderer:!!state.frame,
   noAutoSaveScript:await evalJS("!document.querySelector('iframe.legacy').contentDocument.querySelector('script[src=\"/vfx/editor-publish.js\"]')")
  };
@@ -44,7 +44,7 @@ async function main(){
  checks.noConfigMutation=before.config===after.config;
  checks.noUndoHistoryMutation=before.undo===after.undo;
  checks.noJsExceptions=errors.length===0;
- const report={schema:'FXJ_M1_01A_BOX_CHROME_SMOKE',at:new Date().toISOString(),url:targetUrl,source:'M1 candidate',checks,before:{undo:before.undo,route:before.route},after:{undo:after.undo,route:after.route,preview:after.preview},errors,legacyBackend:state.renderer};
+ const report={schema:'FXJ_M1_01B_READ_SELECTION_CHROME_SMOKE',at:new Date().toISOString(),url:targetUrl,source:'M1 candidate',checks,before:{undo:before.undo,route:before.route},after:{undo:after.undo,route:after.route,preview:after.preview},errors,legacyBackend:state.renderer};
  const file='/workspace/vfx-m0-validation-snapshot/m1-browser-smoke-report.json';
  fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({checks,errors,report:file,backend:state.renderer},null,2));
