@@ -12,7 +12,9 @@
     "test:fxj-legacy": "node workshop/test-build.cjs",
     "test:workflow": "node workshop/test-workflow.cjs",
     "test:runtime": "node --test workshop/test-runtime.cjs",
-    "test:bake": "node workshop/test-bake-contract.cjs"
+    "test:bake": "node workshop/test-bake-contract.cjs",
+    "build:m1": "npm --prefix m1 run build",
+    "test:m1": "npm --prefix m1 run build"
   },
   "license": "UNLICENSED"
 }
