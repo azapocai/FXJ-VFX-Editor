@@ -1,10 +1,12 @@
-name: FXJ VFX M0 Node contract
+name: FXJ VFX browser and Node contract
 on:
   pull_request:
     paths:
       - "workshop/**"
       - "tests/**"
       - "integrations/html/**"
+      - "src/**"
+      - "m1/**"
       - "package.json"
       - ".github/workflows/node-vfx-tests.yml"
   workflow_dispatch:
@@ -13,11 +15,17 @@ permissions:
 jobs:
   node-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Check workshop and standalone HTTP fixture
+      - name: Legacy contracts
+        run: npm test
+      - name: Install isolated Vue M1 dependencies
+        run: npm --prefix m1 ci --ignore-scripts
+      - name: Typecheck and bundle M1
+        run: npm run build:m1
+      - name: HTTP test built M1 routes
         run: npm test

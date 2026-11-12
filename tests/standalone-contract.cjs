@@ -46,6 +46,16 @@ function get(endpoint,port){
   assert(visual.body.includes("rendererInfo(doc)"),'Visual acceptance must report actual WebGL2 renderer');
   assert(!visual.body.includes("fetch('/api/publish'")&&!visual.body.includes("fetch('/api/draft'"),'Visual acceptance must not write profiles');
   new vm.Script(visual.body,{filename:'visual-acceptance.js'});
-  console.log('PASS standalone HTTP: /editor, /game fixture, /perf, exporter and read-only /acceptance');
+  const m1=await get('/m1',port);
+  assert([200,503].includes(m1.status),'M1 route unavailable');
+  if(m1.status===200){
+    assert(m1.body.includes('FXJ VFX'),'M1 build HTML missing');
+    const asset=m1.body.match(/src="(\/m1\/assets\/[A-Za-z0-9_.-]+\.js)"/);
+    assert(asset,'M1 compiled JS unavailable');
+    assert.equal((await get(asset[1],port)).status,200,'M1 static JS route');
+    assert.equal((await get('/m1/assets/../../workshop/profile-store.cjs',port)).status,404,'Prevent M1 asset traversal');
+  }
+  assert.equal((await get('/m1/assets/no-such-file.js',port)).status,404,'Unknown asset must 404');
+  console.log('PASS standalone HTTP: /editor, /game, /acceptance, optional built /m1');
  }finally{await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

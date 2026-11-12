@@ -43,6 +43,17 @@ const server=http.createServer(async(req,res)=>{
       html=html.replace(/<\/body>/i,'<script src="/vfx/editor-publish.js"></script>\n<script src="/vfx/vfx-bake-export.js"></script>\n</body>');
       return sendPage(res,html);
     }
+    if(req.method==='GET' && (url.pathname==='/m1'||url.pathname==='/m1/')){
+      const entry=path.join(gameDir,'dist','m1','index.html');
+      if(!fs.existsSync(entry))return reply(res,503,{ok:false,error:'M1 not built: run npm --prefix m1 ci && npm run build:m1'});
+      return sendPage(res,fs.readFileSync(entry,'utf8'));
+    }
+    if(req.method==='GET' && /^\/m1\/assets\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(url.pathname)){
+      const name=url.pathname.slice('/m1/assets/'.length);
+      const filename=path.join(gameDir,'dist','m1','assets',name);
+      if(!fs.existsSync(filename))return fail(res,404,'M1 asset not found');
+      return reply(res,200,fs.readFileSync(filename,'utf8'),name.endsWith('.js')?'application/javascript; charset=utf-8':'text/css; charset=utf-8');
+    }
     if(req.method==='GET' && url.pathname==='/acceptance'){
       // Dedicated non-mutating WebGL acceptance page. Not part of the game runtime.
       return sendPage(res,fs.readFileSync(path.join(gameDir,'tests','visual-acceptance.html'),'utf8'));
