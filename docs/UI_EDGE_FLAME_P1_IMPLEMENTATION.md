@@ -1,6 +1,8 @@
 # UI Edge Flame P1｜真实火舌渲染器
 
-STATUS: **P1_IMPLEMENTED_PENDING_OWNER_VISUAL_REVIEW**
+STATUS: **SUPERSEDED_BY_P2_WEBGL2_ALPHA_MASK_FLAME**
+
+> Historical record: P1's independent Bézier tongues were visually rejected by Owner feedback. P2 replaces the active `fire` renderer with a full-Alpha-mask-clipped WebGL2 noise field; retain this document only as the record of the P1 experiment.
 DATE: 2026-11-13
 REPO: `azapocai/FXJ-VFX-Editor`
 LONG-LIVED BRANCH: `develop`

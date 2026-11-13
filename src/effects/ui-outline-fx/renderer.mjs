@@ -49,8 +49,9 @@ function flowTrails(ctx,arcs,ox,oy,params,phase){
 export function createUiEdgeRenderer(points,opts={}){
   const sampler=createArcSampler(points);
   const ox=opts.offsetX??128,oy=opts.offsetY??128;
-  const base={mode:'flow',color:'#ffd27c',width:4,glow:18,speed:2,particleCount:38,
-    flameCount:22,flameHeight:26,flameWidth:12,flameCurl:52,flameAttachment:82};
+  const flameStates=new WeakMap();
+  const base={mode:'flow',color:'#ffd27c',width:4,glow:18,speed:2,particleCount:14,
+    flameCount:5,flameHeight:80,flameWidth:16,flameCurl:64,flameAttachment:82,flameFlow:78};
   return Object.freeze({
     perimeter:sampler.length,
     sample:(fraction)=>{const p=sampler.at(fraction);return {x:p.x+ox,y:p.y+oy};},
@@ -65,8 +66,10 @@ export function createUiEdgeRenderer(points,opts={}){
       ctx.clearRect(0,0,canvas.width,canvas.height);
       if(params.mode==='fire'){
         // The border remains a restrained anchor; the flame tongues are the visual subject.
-        glowContour(ctx,sampler,ox,oy,{...params,width:params.width*.68,glow:params.glow*.58},.36+.34*pulse);
-        renderUiFlames(ctx,sampler,ox,oy,params,phase);
+        glowContour(ctx,sampler,ox,oy,{...params,width:params.width*.42,glow:params.glow*.2},.12+.08*pulse);
+        let flameState=flameStates.get(canvas);
+        if(!flameState){flameState={current:null,unsupported:false,error:null};flameStates.set(canvas,flameState);}
+        renderUiFlames(ctx,canvas,sampler,ox,oy,params,phase,flameState);
       }else{
         glowContour(ctx,sampler,ox,oy,params,pulse);
         if(params.mode==='flow')flowTrails(ctx,sampler,ox,oy,params,phase);

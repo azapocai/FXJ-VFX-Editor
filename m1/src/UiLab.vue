@@ -10,7 +10,7 @@ import {bakeUiEdgeSequence,canvasToPng} from '../../src/export/ui-edge-sequence.
 import {loadPngMask} from './ui-edge/mask-loader';
 
 type EffectMode='glow'|'flow'|'fire';
-type Params={mode:EffectMode;color:string;width:number;glow:number;speed:number;'particle-count':number;'flame-count':number;'flame-height':number;'flame-width':number;'flame-curl':number;'flame-attachment':number;threshold:number;};
+type Params={mode:EffectMode;color:string;width:number;glow:number;speed:number;'particle-count':number;'flame-count':number;'flame-height':number;'flame-width':number;'flame-curl':number;'flame-attachment':number;'flame-flow':number;threshold:number;};
 type ConfigField={id:string;label:string;control:string;value:string|number|boolean;min?:number;max?:number;step?:number;options?:string[]};
 const registry=createEffectRegistry();
 const definition=registry.register(uiEdgeDefinition);
@@ -36,7 +36,8 @@ function rendererValues(){
     flameHeight:params['flame-height'],
     flameWidth:params['flame-width'],
     flameCurl:params['flame-curl'],
-    flameAttachment:params['flame-attachment']
+    flameAttachment:params['flame-attachment'],
+    flameFlow:params['flame-flow']
   };
 }
 function relabel(msg:string){error.value='';info.value=msg;}
@@ -73,7 +74,7 @@ function rebuild(){
     pixels.value=res.visiblePixels;contourCount.value=res.contours.length;
     perimeter.value=Math.round(renderer.perimeter);
     draw(time.value);
-    relabel('已从透明像素提取外轮廓；边缘光、火舌与火星按真实 Alpha 轮廓生成。');
+    relabel('已提取 Alpha 主轮廓与二维遮罩；WebGL2 仅在图标外部生成程序化灵焰，Canvas2D 负责贴边底流与火星。');
   }catch(e){renderer=null;error.value=String(e);info.value='轮廓无法使用';}
 }
 function initSample(){
@@ -156,8 +157,8 @@ onUnmounted(()=>cancelAnimationFrame(raf));
  <header class="fxlab-head">
   <div>
    <span class="eyebrow">FXJ VFX EDITOR · SECOND EFFECT FAMILY</span>
-   <h1>UI 轮廓特效实验室 <span class="version">P1</span></h1>
-   <p>沿透明图标实际边缘生成辉光、流光与灵焰。第一验证对象：突破按钮。</p>
+   <h1>UI 轮廓特效实验室 <span class="version">P2</span></h1>
+   <p>以完整二维 Alpha 遮罩约束火焰边界，沿图标上缘生成动态噪声灵焰；底流与火星独立渲染。第一验证对象：突破按钮。</p>
   </div>
   <div class="links"><a href="/m1" target="_blank" rel="noopener">Ribbon 工作台</a><a href="/editor" target="_blank" rel="noopener">原版编辑器</a></div>
  </header>
@@ -212,7 +213,7 @@ onUnmounted(()=>cancelAnimationFrame(raf));
     <template v-for="field in group.fields" :key="field.id">
      <div v-if="field.id!=='mode'" class="paramrow">
       <label :for="'edge-'+field.id">{{field.label}}
-       <output>{{field.value}}{{field.id==='width'||field.id==='glow'||field.id==='flame-height'?' px':''}}</output>
+       <output>{{field.value}}{{field.id==='width'||field.id==='glow'||field.id==='flame-height'||field.id==='flame-width'?' px':''}}</output>
       </label>
       <div class="paraminput">
        <input v-if="field.control==='number'" :id="'edge-'+field.id" type="range" :min="field.min" :max="field.max" :step="field.step" :value="field.value" :disabled="exporting" @input="inputField(field,$event)">
