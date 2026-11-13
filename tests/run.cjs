@@ -9,7 +9,8 @@ const targets=[
   'workshop/test-bake-contract.cjs',
   'tests/standalone-contract.cjs',
   'tests/module-contract.cjs',
-  'tests/ui-edge-core.cjs'
+  'tests/ui-edge-core.cjs',
+  'tests/ui-edge-flame.cjs'
 ];
 let failed=0;
 for(const script of targets){

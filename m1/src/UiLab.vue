@@ -10,7 +10,7 @@ import {bakeUiEdgeSequence,canvasToPng} from '../../src/export/ui-edge-sequence.
 import {loadPngMask} from './ui-edge/mask-loader';
 
 type EffectMode='glow'|'flow'|'fire';
-type Params={mode:EffectMode;color:string;width:number;glow:number;speed:number;'particle-count':number;'flame-height':number;threshold:number;};
+type Params={mode:EffectMode;color:string;width:number;glow:number;speed:number;'particle-count':number;'flame-count':number;'flame-height':number;'flame-width':number;'flame-curl':number;'flame-attachment':number;threshold:number;};
 type ConfigField={id:string;label:string;control:string;value:string|number|boolean;min?:number;max?:number;step?:number;options?:string[]};
 const registry=createEffectRegistry();
 const definition=registry.register(uiEdgeDefinition);
@@ -29,6 +29,16 @@ let renderer:ReturnType<typeof createUiEdgeRenderer>|null=null;
 let raf=0,lastClock=0;
 const sampleExtent=256,offset=128;
 const currentMode=computed(()=>modeLabels[params.mode]);
+function rendererValues(){
+  return {...params,
+    particleCount:params['particle-count'],
+    flameCount:params['flame-count'],
+    flameHeight:params['flame-height'],
+    flameWidth:params['flame-width'],
+    flameCurl:params['flame-curl'],
+    flameAttachment:params['flame-attachment']
+  };
+}
 function relabel(msg:string){error.value='';info.value=msg;}
 function drawIcon(){
   if(!iconCanvas.value||!source)return;
@@ -49,7 +59,7 @@ function drawIcon(){
 function draw(t:number){
   if(!renderer||!fxCanvas.value)return;
   const start=performance.now();
-  renderer.renderAt(fxCanvas.value,t,{...params,particleCount:params['particle-count'],flameHeight:params['flame-height']});
+  renderer.renderAt(fxCanvas.value,t,rendererValues());
   renderMs.value=Math.round((performance.now()-start)*100)/100;
   drawIcon();
 }
@@ -63,7 +73,7 @@ function rebuild(){
     pixels.value=res.visiblePixels;contourCount.value=res.contours.length;
     perimeter.value=Math.round(renderer.perimeter);
     draw(time.value);
-    relabel('已从透明像素提取外轮廓；光与粒子沿实际 Alpha 边缘运动。');
+    relabel('已从透明像素提取外轮廓；边缘光、火舌与火星按真实 Alpha 轮廓生成。');
   }catch(e){renderer=null;error.value=String(e);info.value='轮廓无法使用';}
 }
 function initSample(){
@@ -121,7 +131,7 @@ async function png(){
   if(!renderer||!fxCanvas.value||exporting.value)return;
   exporting.value=true;
   try{
-    renderer.renderAt(fxCanvas.value,time.value,{...params,particleCount:params['particle-count'],flameHeight:params['flame-height']});
+    renderer.renderAt(fxCanvas.value,time.value,rendererValues());
     download(await canvasToPng(fxCanvas.value),'FXJ_UI_EDGE_FX_transparent.png');
     relabel('仅导出透明 UI VFX 图层，不包含按钮底图。');
   }catch(e){error.value=String(e);}finally{exporting.value=false;draw(time.value);}
@@ -131,7 +141,7 @@ async function bake(){
   exporting.value=true;playing.value=false;
   try{
     const output=await bakeUiEdgeSequence({renderer,documentRef:document,
-      params:{...params,particleCount:params['particle-count'],flameHeight:params['flame-height']},
+      params:rendererValues(),
       sourceKind:sourceKind.value,sourceName:assetName.value,frameCount:24});
     download(output.zip,'FXJ_UI_EDGE_FX_'+params.mode+'_24frames.zip');
     relabel('已生成 24 帧透明 PNG ZIP，0s/3s 端点逐像素相同；小游戏与 Cocos 导入仍待验证。');
@@ -146,7 +156,7 @@ onUnmounted(()=>cancelAnimationFrame(raf));
  <header class="fxlab-head">
   <div>
    <span class="eyebrow">FXJ VFX EDITOR · SECOND EFFECT FAMILY</span>
-   <h1>UI 轮廓特效实验室 <span class="version">P0</span></h1>
+   <h1>UI 轮廓特效实验室 <span class="version">P1</span></h1>
    <p>沿透明图标实际边缘生成辉光、流光与灵焰。第一验证对象：突破按钮。</p>
   </div>
   <div class="links"><a href="/m1" target="_blank" rel="noopener">Ribbon 工作台</a><a href="/editor" target="_blank" rel="noopener">原版编辑器</a></div>

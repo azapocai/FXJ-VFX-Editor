@@ -1,5 +1,6 @@
 // Deterministic transparent effect renderer. No DOM, no CSS, no image export.
 import {createArcSampler} from './contours.mjs';
+import {renderUiFlames} from './flame-renderer.mjs';
 export const LOOP_SECONDS=3;
 function rgba(hex,alpha){
   const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
@@ -45,26 +46,11 @@ function flowTrails(ctx,arcs,ox,oy,params,phase){
   }
   ctx.restore();
 }
-function flames(ctx,arcs,ox,oy,params,phase){
-  ctx.save();ctx.globalCompositeOperation='screen';
-  for(let i=0;i<params.particleCount;i++){
-    const seed=hash(i*917+77),u=(seed+phase*params.speed)%1;
-    const p=arcs.at(hash(i*1999+113)),life=1-u;
-    const flicker=Math.sin(i*1.9+u*11),drift=(hash(i*37+91)-.5)*12*u+flicker*4;
-    const x=ox+p.x+drift,y=oy+p.y-params.flameHeight*u;
-    const r=Math.max(.6,(2.2+params.width*.65)*life);
-    const grad=ctx.createRadialGradient(x,y,0,x,y,r*3);
-    grad.addColorStop(0,rgba('#fff9c9',life*.95));
-    grad.addColorStop(.34,rgba(params.color,life*.62));
-    grad.addColorStop(1,rgba('#f37731',0));
-    ctx.fillStyle=grad;ctx.beginPath();ctx.ellipse(x,y,r*1.5,r*3,0,0,Math.PI*2);ctx.fill();
-  }
-  ctx.restore();
-}
 export function createUiEdgeRenderer(points,opts={}){
   const sampler=createArcSampler(points);
   const ox=opts.offsetX??128,oy=opts.offsetY??128;
-  const base={mode:'flow',color:'#ffd27c',width:4,glow:18,speed:2,particleCount:38,flameHeight:26};
+  const base={mode:'flow',color:'#ffd27c',width:4,glow:18,speed:2,particleCount:38,
+    flameCount:22,flameHeight:26,flameWidth:12,flameCurl:52,flameAttachment:82};
   return Object.freeze({
     perimeter:sampler.length,
     sample:(fraction)=>{const p=sampler.at(fraction);return {x:p.x+ox,y:p.y+oy};},
@@ -77,9 +63,14 @@ export function createUiEdgeRenderer(points,opts={}){
       const phase=((t%LOOP_SECONDS)+LOOP_SECONDS)%LOOP_SECONDS/LOOP_SECONDS;
       const pulse=.5+.5*Math.sin(phase*Math.PI*2*params.speed-Math.PI/2);
       ctx.clearRect(0,0,canvas.width,canvas.height);
-      glowContour(ctx,sampler,ox,oy,params,pulse);
-      if(params.mode==='flow')flowTrails(ctx,sampler,ox,oy,params,phase);
-      if(params.mode==='fire')flames(ctx,sampler,ox,oy,params,phase);
+      if(params.mode==='fire'){
+        // The border remains a restrained anchor; the flame tongues are the visual subject.
+        glowContour(ctx,sampler,ox,oy,{...params,width:params.width*.68,glow:params.glow*.58},.36+.34*pulse);
+        renderUiFlames(ctx,sampler,ox,oy,params,phase);
+      }else{
+        glowContour(ctx,sampler,ox,oy,params,pulse);
+        if(params.mode==='flow')flowTrails(ctx,sampler,ox,oy,params,phase);
+      }
       return {phase,perimeter:sampler.length,mode:params.mode,loopSeconds:LOOP_SECONDS};
     }
   });

@@ -11,8 +11,12 @@ export const uiEdgeDefinition=Object.freeze({
       {id:'speed',label:'循环频率',kind:'number',min:1,max:4,step:1,default:2}
     ]},
     {id:'energy',label:'能量 / Energy',fields:[
-      {id:'particle-count',label:'粒子数量',kind:'number',min:0,max:100,step:1,default:38},
-      {id:'flame-height',label:'火焰高度',kind:'number',min:4,max:70,step:1,default:26,visibleWhen:{field:'mode',equals:'fire'}},
+      {id:'flame-count',label:'火舌数量',kind:'number',min:4,max:48,step:1,default:22,visibleWhen:{field:'mode',equals:'fire'}},
+      {id:'flame-height',label:'火焰高度',kind:'number',min:8,max:80,step:1,default:26,visibleWhen:{field:'mode',equals:'fire'}},
+      {id:'flame-width',label:'火舌宽度',kind:'number',min:4,max:28,step:1,default:12,visibleWhen:{field:'mode',equals:'fire'}},
+      {id:'flame-curl',label:'卷曲扰动',kind:'number',min:0,max:100,step:1,default:52,visibleWhen:{field:'mode',equals:'fire'}},
+      {id:'flame-attachment',label:'边缘附着强度',kind:'number',min:0,max:100,step:1,default:82,visibleWhen:{field:'mode',equals:'fire'}},
+      {id:'particle-count',label:'火星数量',kind:'number',min:0,max:100,step:1,default:38,visibleWhen:{field:'mode',equals:'fire'}},
       {id:'threshold',label:'轮廓识别 Alpha',kind:'number',min:16,max:240,step:1,default:96}
     ]}
   ]
