@@ -1,36 +1,31 @@
 # F0｜2D 手绘 AI-First VFX 独立复核索引
 
-**状态：** `R3_SOURCE_PENDING_IN_REPOSITORY / F1_NOT_AUTHORIZED`  
-**基线：** `develop @ b45d1d971b632098301f242da87700a6d29c0e97`（R3 文档入库后以新 HEAD 再核验）  
-**性质：** 审查材料索引；不修改产品治理、实施授权或发布 Gate。
+**状态** `F0_R3_PENDING_INDEPENDENT_REVIEW` · 2026-11-21 · `F1_NOT_AUTHORIZED`
 
-## 文档入口
+## 本轮被审材料
 
-F0-R3 的三份规划草稿由 Codex 在 Windows 本地生成。此前 PLAN_ONLY 合同禁止提交，故远端仓库目前没有 R3 原文。Owner 现要求改为**仓库文档直接交接**，不再反复通过聊天下载和上传 ZIP。
+以 GitHub `develop` 上本次文档入库提交为被审版本。复核报告记录被审提交的完整 SHA。
 
-建议保留原有正式草稿路径，文档入库后以 GitHub 内容为复核真源：
+- [Domain API、数据格式与求值合同](../../F0_2D_HANDDRAWN_DOMAIN_API_FORMAT_DRAFT.md)
+- [案例、反例与验收 Gate](../../F0_2D_HANDDRAWN_CASES_AND_GATES_DRAFT.md)
+- [R3 Review Handoff 与证据记录](../../F0_2D_HANDDRAWN_REVIEW_HANDOFF.md)
+- [R2 基础能力矩阵](../../F0_2D_HANDDRAWN_CAPABILITY_MATRIX_DRAFT.md)与 [R2 治理修订候选](../../F0_2D_HANDDRAWN_GOVERNANCE_PROPOSAL.md)。内容沿用 R2，Git Blob 分别为 `3cb713887e3a238c4a37c8b88ee58d322cfccf99` 和 `62146890870681400c72212c6e2df0fdfc1b9f3b`。治理候选仍待 Owner 裁定。
+- 历史输入包括 [PLAN_ONLY 任务合同](../../../review/TASK_FXJ_VFX_F0_2D_HANDDRAWN_AI_FIRST_PLAN_ONLY.md)、[F0 基础规范](../../../review/F0_2D_HANDDRAWN_VFX_FOUNDATION_SPEC_DRAFT.md)和 [Owner 治理决策候选](../../../review/F0_VFX_GOVERNANCE_OWNER_DECISION_PROPOSAL.md)。随 R2 原文保存。当前候选接口和实施顺序以 R3 的 Domain API 与案例/Gate 为准。
+- [R2 独立复核结论](R2_INDEPENDENT_REVIEW.md)记录第一轮 `MODIFY`、G01–G10 裁定和三项 P1 要求。PSD 两份来源的完整哈希和各自的核验范围见 R3 Handoff。
 
-- `docs/F0_2D_HANDDRAWN_DOMAIN_API_FORMAT_DRAFT.md` — G04 材质/UV/Mask 与 G06 无 GUI 服务
-- `docs/F0_2D_HANDDRAWN_CASES_AND_GATES_DRAFT.md` — F1-0 顺序、两案例和反例/Gate
-- `docs/F0_2D_HANDDRAWN_REVIEW_HANDOFF.md` — R3 差异摘要、复核入口和证据
+## 版本记录与入库范围
 
-其余两份 R2 草稿如未改变，不必为第二轮复核重复提交；可在交接中给出其内容身份（Blob/SHA-256）。
+- 入库前通过 GitHub 核验 `develop` 为 [`22e885a`](https://github.com/azapocai/FXJ-VFX-Editor/commit/22e885aed73c3b6d55ddad35ceca1bd9d4b8e213)，原生产与治理审核基线为 [`b45d1d9`](https://github.com/azapocai/FXJ-VFX-Editor/commit/b45d1d971b632098301f242da87700a6d29c0e97)。两者之间的唯一变化为原复核索引。
+- 修订历史见 [R2 交审快照](https://github.com/azapocai/FXJ-VFX-Editor/commit/4158e58fe178f07459ba46e96565519202758b2f)和 [R3 草稿修订](https://github.com/azapocai/FXJ-VFX-Editor/commit/ca0991cb48421c53247ded9dc0c1ac03043b7db2)。本次将这些提交中的规划 Markdown 纳入 `develop`，保留原路径和证据。同步更新了交接状态，并统一 Reveal 字段写法。
+- 2026-11-21 Owner 的定向授权覆盖本次向 `develop` 提交和推送 F0 规划文档。生效约束见 [AGENTS.md](../../../AGENTS.md)、[模块化架构合同](../../MODULAR_ARCHITECTURE.md)和[发布 Gate](../../RELEASE_GATES.md)。F1 实施及候选治理修订均需 Owner 单独授权。
 
-## R3 第二轮独立复核范围
+## 第二轮独立复核
 
-- **P1-01 / G04：** 单次材质求值、UV 变换执行阶段、Mask 正投/逆采、父链/镜像/像素中心反例。
-- **P1-02 / G06：** 无人工 GUI 的预览和烘焙服务合同、硬件/软件后端、失败降级、导出原子性和回滚。
-- **P1-03 / G06：** F1-0 最小版本化 Domain Core、稳定 ID、Revision、原子命令和 CLI 入口，防止先建 GUI 私有逻辑。
-- **交叉检查：** Domain API、案例/Gate 与交接文档相互一致；保留 PSD 两份来源身份差异，不无依据宣称图像完全一致。
+| 复核项 | 核对范围 |
+| --- | --- |
+| P1-01 · G04 | 单次材质求值、UV 执行阶段、遮罩正投与逆采、父链/镜像/像素中心和组遮罩反例 |
+| P1-02 · G06 | 无 GUI 的预览与烘焙合同、后端策略、失败降级、工件提交与取消 |
+| P1-03 · G06 | F1-0 的最小版本化 Domain Core、稳定 ID、Revision、原子命令与 CLI |
+| 证据与边界 | 三份 R3 草稿一致性、PSD 双来源记录、第一轮已审 Gate 是否受影响及 F1 授权状态 |
 
-以上属于**待审核项目**，不表示已经独立验收通过。
-
-## 入库和复核边界
-
-1. Codex 先重新核验当前 `develop` HEAD，并检查本地受跟踪文件、索引和未跟踪文件。
-2. **仅提交 R3 规划 Markdown**；不提交 PSD、用户私有文件、生产代码或正式治理文档。
-3. 推送 `develop` 后提供 Commit SHA 和文件列表，作为独立复核入口。
-4. ChatGPT 直接读取 GitHub 对应提交中的三份 R3 原文，在本目录增补独立复核报告，例如 `R3_INDEPENDENT_REVIEW.md`，并附被审 Commit SHA。
-5. 审核状态严格区分 `ACCEPT`、`MODIFY`、`NOT_EXECUTED`；F1 必须另行取得 Owner 实施授权。
-
-**特别说明：** 本索引本身不是对 R3 草稿的读取或复核结论。
+ChatGPT 从 GitHub 读取被审版本，分别给出 P1-01 至 P1-03 和 G04/G06 的裁定，并将带被审 SHA 的正式报告写入本目录的 `R3_INDEPENDENT_REVIEW.md`。设计文档、任务合同、复核证据和 Handoff 在仓库交接。聊天传递结论、关键问题与下一步。
