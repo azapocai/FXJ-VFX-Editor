@@ -1,6 +1,6 @@
 # F0-R3｜第二轮非作者复核交接
 
-**状态 `F0_R3_PENDING_INDEPENDENT_REVIEW`** · 2026-11-21 · `F1_NOT_AUTHORIZED`
+**状态 `F0_R3_INDEPENDENT_REVIEW_ACCEPTED`** · 2026-11-21 · `OWNER_DECISION_REQUIRED / F1_NOT_AUTHORIZED`
 
 **项目** `azapocai/FXJ-VFX-Editor` · `READ_ONLY_AUDIT / PLAN_ONLY_DOCUMENTATION`
 
@@ -81,7 +81,7 @@ R3 直接复核了两份原字节的 SHA-256 和 PSD 文件头（均为 `8BPS` v
 
 ## 3. 第一轮裁定与本次变更摘要
 
-第一轮 `MODIFY` 中，G01、G03、G05、G07、G08、G10 为 `PASS`，G02、G09 为 `PASS*`（PSD 双来源、治理待 Owner 裁定），G04、G06 为 `NEEDS_CHANGES`。R3 为这两个 Gate 提交候选修复，第二轮独立裁定为 `PENDING`。
+第一轮 `MODIFY` 中，G01、G03、G05、G07、G08、G10 为 `PASS`，G02、G09 为 `PASS*`（PSD 双来源、治理待 Owner 裁定），G04、G06 为 `NEEDS_CHANGES`。R3 为这两个 Gate 提交候选修复，第二轮独立裁定为 `ACCEPT`。
 
 | 复核意见 | R3 变更 | 第二轮裁定建议检查点 |
 |---|---|---|
@@ -98,3 +98,17 @@ R3 直接复核了两份原字节的 SHA-256 和 PSD 文件头（均为 `8BPS` v
 请非作者复核人员以 GitHub `develop` 的本次文档入库提交为被审版本，以 `4158e58` 中的交审草稿为差异起点。原生产与治理审核基线为 `b45d1d9`，本次已复查其与入库前 `develop` 的差异。对 P1-01、P1-02、P1-03 分别给出关闭或保留结论，复开 G04/G06，记录任何影响先前通过 Gate 的差异，最后给整体 `ACCEPT`、`MODIFY` 或 `REJECT`。独立复核与 Owner 的治理和实施授权分别记录。
 
 当前交付为 `PLAN_ONLY` 草稿。本次入库统一了 Reveal 的字段写法 `startS/endS`，并静态核对文件引用、G01–G10 与 P1-01–P1-03 的映射、F1 阶段顺序、P09/P10 数值和两案例帧计划。执行器选型与 GPU 能力、A/B 实际像素、真实项目与设备验收仍待 F1 或既有专项 Gate，状态为 `NOT_RUN`。
+
+
+## 5. 第二轮非作者独立复核结果
+
+- 被审版本：GitHub `develop @ 3f5720ff06e392f0b98a00b4aeb23bc0c29f8a82`。
+- 总体裁定：`ACCEPT`。这是 F0 设计合同的独立复核接受，不是 Owner 治理签收、F1 实施授权或运行时验收。
+- P1-01：`CLOSED`；G04：`PASS`。材质求值、UV/分面坐标、Mask 正逆映射、父链/镜像/像素中心及组遮罩顺序均有明确合同和可复算夹具。
+- P1-02：`CLOSED`；G06：`PASS`。无 GUI 渲染作业、固定快照、硬件/软件后端策略、几何降级边界、取消与失败清理均已定义。
+- P1-03：`CLOSED`；G06：`PASS`。F1-0 已包含版本化 Domain Core、工作区、稳定 ID、原子命令、Revision 和本地 CLI；MCP/HTTP 适配器后续复用同一 Core。
+- G01、G03、G05、G07、G08、G10 沿用第一轮 PASS；G02、G09 维持 PASS*。G02 的 PSD 双来源及视觉差异边界未在本轮重新解码；G09 治理修订仍待 Owner 裁定。
+- 非阻断后续澄清：F1-2 前应在 renderer contract 明确不同输出尺寸/裁剪下的输出像素到 Stage 设计坐标映射，并扩展遮罩像素中心测试；F1-3 前应将 `import_project`、渲染 Job 查询/取消及工件读取列为明确版本化操作。当前正文已有相关行为描述，不构成本轮 P1 阻断。
+- 本轮只做 GitHub 文档与规则静态复核。R3 Node、构建、浏览器、无头 WebGL2、Windows GPU、Cocos、Spine 和小游戏真机均未执行；F1 保持 `NOT_AUTHORIZED`。
+
+正式报告：[R3 第二轮非作者独立复核报告](reviews/F0_2D_HANDDRAWN/R3_INDEPENDENT_REVIEW.md)。

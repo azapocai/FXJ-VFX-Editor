@@ -1,6 +1,6 @@
 # F0｜2D 手绘 AI-First VFX 独立复核索引
 
-**状态** `F0_R3_PENDING_INDEPENDENT_REVIEW` · 2026-11-21 · `F1_NOT_AUTHORIZED`
+**状态** `F0_R3_INDEPENDENT_REVIEW_ACCEPTED` · 2026-11-21 · `OWNER_DECISION_REQUIRED / F1_NOT_AUTHORIZED`
 
 ## 本轮被审材料
 
@@ -28,4 +28,7 @@
 | P1-03 · G06 | F1-0 的最小版本化 Domain Core、稳定 ID、Revision、原子命令与 CLI |
 | 证据与边界 | 三份 R3 草稿一致性、PSD 双来源记录、第一轮已审 Gate 是否受影响及 F1 授权状态 |
 
-ChatGPT 从 GitHub 读取被审版本，分别给出 P1-01 至 P1-03 和 G04/G06 的裁定，并将带被审 SHA 的正式报告写入本目录的 `R3_INDEPENDENT_REVIEW.md`。设计文档、任务合同、复核证据和 Handoff 在仓库交接。聊天传递结论、关键问题与下一步。
+**第二轮结论：`ACCEPT`。** P1-01、P1-02、P1-03 关闭；G04、G06 通过。复核范围为 PLAN_ONLY 设计合同，不代表 F1 功能已实现或运行时验收通过，也不构成 Owner 的治理或实施授权。
+
+- [R3 第二轮非作者独立复核报告](R3_INDEPENDENT_REVIEW.md)
+- 治理提案仍待 Owner 裁定；F1 仍未授权。
