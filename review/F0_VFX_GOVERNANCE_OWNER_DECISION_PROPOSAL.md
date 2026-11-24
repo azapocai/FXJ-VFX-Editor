@@ -1,9 +1,10 @@
 # FXJ-VFX-Editor｜2D AI-First 通用编辑器方向治理冲突与 Owner 裁定候选
 
-- **状态**：`GOVERNANCE_CHANGE_PROPOSAL / OWNER_DECISION_REQUIRED / NOT_APPLIED`
-- **审查基线**：`develop @ b45d1d971b632098301f242da87700a6d29c0e97`
+- **状态**：`GOVERNANCE_CHANGE_PROPOSAL / OWNER_APPROVED / APPLIED / F1_NOT_AUTHORIZED`
+- **审查基线**：`develop @ 7f08c7d2462e6ff8f83049a5c4310c4a3d737e27`
+- **治理应用提交**：`8dfd9268f8e9c95833a1692ee4f32d893fefb338`
 - **权威入口**：`AGENTS.md`、`docs/MODULAR_ARCHITECTURE.md`、`docs/ADR-001_EDITOR_TECH_STACK_2026-11-11.md`、`docs/SPINE_3_8_TWO_ROUTES.md`
-- **说明**：Owner 已在对话中确认 AI-First、通用 2D、手绘/UI/技能特效和原子组合方向；但未批准直接修改下列治理文件。本文件仅提出最小修订文本，不改变任何仓库规则。
+- **说明**：Owner 于 2026-11-24 批准 A1–A3、M1–M2，并授权更新正式治理文件。本文件保留审批依据；正式规则已应用于 `develop`，待 Draft PR 独立复核后进入 `main`。F1-0 及后续实施仍未授权。
 
 ## 一、具体冲突
 
@@ -15,7 +16,7 @@
 | `AGENTS.md` AI Skill | 未来仅通过安全、版本化 CLI/API 操作 | 与 AI-First 一致但入口描述不完整 | 扩展为 Domain API 同时支撑 MCP、CLI、HTTP、GUI |
 | `ADR-001` 与 Spine 合同 | 浏览器优先；Cocos Creator 2.4.11、Spine 3.8；旧 Ribbon 为视觉真源 | 与新方向一致，**无须推翻** | 原样保留，并单独做目标端 Gate |
 
-## 二、建议的最小修订措辞（仅供 Owner 审批）
+## 二、Owner 已批准的最小修订范围
 
 **拟调整项目职责**：
 
@@ -42,11 +43,13 @@
 - GitHub `develop` 为长期研发分支；`main` 仅吸收 Owner 已验收成果。
 - 不引入未经许可的素材、脚本、外部代码，也不执行 AI 生成工程中的任意代码。
 
-## 四、Owner 待裁定项
+## 四、Owner 裁定结果
 
-1. **项目职责**：是否允许在保留 FXJ 首个验证场景的前提下，正式变更为跨项目通用 2D 手绘 VFX 编辑器？当前对话方向：**已同意；待治理文本落盘授权**。
-2. **组合式能力层**：是否同意 Shape / Appearance / Modifier / Animation / Composition 为核心架构、Effect Plugin 为更高层组合？当前对话方向：**已同意；待正式规则接受**。
-3. **2D 边界**：是否确认不建设真实 3D 引擎、只允许 2D 假透视/网格？当前对话方向：**已同意；待治理文本接受**。
-4. **变更范围和授权**：是否授权在 F0 独立复核 ACCEPT 后，由 Codex 精确修改 `AGENTS.md`、`docs/MODULAR_ARCHITECTURE.md` 和必要的正式状态/决策文档？**目前尚未授权**。
+1. **项目职责 A1**：**已批准**。仓库定位为跨项目通用 2D VFX 创作与资产生产工具，FXJ-001 为首个正式生产与回归场景。
+2. **共享能力 A3 / 架构 M1**：**已批准**。采用 Path / Shape / Stroke、Appearance / Modifier / Animation / Composition 等共享类型化能力；Effect Plugin 保留公开合同；不默认建设通用 DAG / Node Editor。
+3. **2D 边界**：**已批准**。允许 XY+UV、带状面、二维投影/假透视和二维曲面形变；真实 3D 场景/模型系统另行立项。
+4. **AI 与人工协作 A2 / 职责 M2**：**已批准**。GUI、MCP、CLI、HTTP 共用同一 Domain Core；保留原子命令、Revision、冲突、幂等、回退和 Owner 发布授权边界。
+5. **治理文件落盘授权**：**已批准并执行**。`AGENTS.md` 与 `docs/MODULAR_ARCHITECTURE.md` 已在 `develop@8dfd9268f8e9c95833a1692ee4f32d893fefb338` 更新；进入 `main` 前仍须 Draft PR 独立复核。
+6. **F1 实施授权**：**未批准 / NOT_AUTHORIZED**。F1-0 必须另行申请，不因治理规则更新自动启动。
 
-**建议裁定节奏**：先完成 F0 PLAN_ONLY → 独立复核设计 → Owner 对精确治理 Diff 签署授权 → 更新仓库正式规则 → 另行批准 F1 实施。避免把规划讨论直接等同于对生产代码/治理文件的修改授权。
+**当前后续流程**：完成治理文件静态核验 → Draft PR → 独立复核 → Owner 决定是否合并。F1-0 继续等待单独授权。

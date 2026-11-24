@@ -1,8 +1,8 @@
 # F0｜现行治理合同最小修订提案
 
-`OWNER_DECISION_REQUIRED / NOT_APPLIED / F1_NOT_AUTHORIZED` · 2026-11-21 · `develop@b45d1d971b632098301f242da87700a6d29c0e97`
+`OWNER_APPROVED / APPLIED / F1_NOT_AUTHORIZED` · 2026-11-24 · `reviewed-baseline: develop@7f08c7d2462e6ff8f83049a5c4310c4a3d737e27` · `applied: 8dfd9268f8e9c95833a1692ee4f32d893fefb338`
 
-对象为现行 [AGENTS.md](../AGENTS.md) 和[模块化架构合同](MODULAR_ARCHITECTURE.md)的具体条款。用户确认的设计方向为 2D-First、AI-First、人工可接管、优先处理手绘 UI 与技能特效。写入正式范围与动工均须单独授权。包内 [Owner 决策提案](../review/F0_VFX_GOVERNANCE_OWNER_DECISION_PROPOSAL.md)作为输入，以下为按本次审计收敛的待批改动。
+对象为现行 [AGENTS.md](../AGENTS.md) 和[模块化架构合同](MODULAR_ARCHITECTURE.md)的具体条款。Owner 于 2026-11-24 明确批准 A1–A3、M1–M2，并授权将其写入正式治理文件。正式规则已在上述提交应用于 `develop`；本记录保留审批依据与范围。此次仅更新治理规则，不构成 F1-0 或后续实施授权。包内 [Owner 决策提案](../review/F0_VFX_GOVERNANCE_OWNER_DECISION_PROPOSAL.md)作为审批记录。
 
 ## 逐条对照
 
@@ -16,7 +16,7 @@
 | `MODULAR_ARCHITECTURE.md`「模块隔离规则」5、6 和 `AGENTS.md`「安全与隔离」 | 导出、v3 profile、发布写入隔离；正式资源需要 Owner 签收 | 能兼容。格式新增只需明确独立工作区，不需要放松写入规则 | M2 补一句工程与 v3 不混存。原条款继续适用 |
 | ADR-001、`RELEASE_GATES`、`SPINE_3_8_TWO_ROUTES` | 浏览器优先、桌面延期；旧 FXJ 真源；真实 Cocos 2.4.11 和 Spine 3.8 S-A/S-B 各有 Gate | 无治理冲突 | 本提案无需改这些文件。现有条件独立适用 |
 
-## 拟替换或追加的原文候选
+## 已批准的修订范围与文本依据
 
 ### A1 · AGENTS 的项目职责
 
@@ -38,10 +38,13 @@
 
 > Domain Core 负责文档、Schema、引用校验、原子操作、修订与时间采样。几何、材质和合成在独立 renderer 阶段处理，以显式时刻消费 Core 快照。AI/GUI 适配层调用同一 Core，渲染和导出通过受控能力请求工作区服务。Effect Plugin 只通过公开合同复用这些阶段。新工程使用独立格式、资产与存储区域，FXJ v3 继续使用其现行校验、备份和兼容入口。
 
-## Owner 裁定条件
+## Owner 裁定结果
 
-1. ChatGPT 独立复核裁定类型、阶段、复用、人工接管、兼容与证据缺口，必要时提出精确修改项。
-2. Owner 对 A1–A3、M1–M2 逐项签收或修订，明确是否允许正式文件落盘、何时更新对应状态。现有 README、历史实施记录、项目状态均无本轮改动请求。
-3. 正式治理如获批，继续通过项目 `develop` 和既有 Draft PR/独立复核流程。批准治理文案和批准 F1 分别记录。
+1. R3 非作者独立复核结论为 `ACCEPT`；该结论接受的是 F0 设计合同，不代表运行时能力已实现或通过目标端验收。
+2. Owner 于 2026-11-24 批准 A1–A3、M1–M2，并授权精确更新 `AGENTS.md` 与 `docs/MODULAR_ARCHITECTURE.md`。
+3. 正式规则已应用于 `develop`，治理提交为 `8dfd9268f8e9c95833a1692ee4f32d893fefb338`。后续通过 Draft PR 进入 `main`，等待独立复核；本次不直接合并。
+4. F1-0 与后续功能实施仍为 `NOT_AUTHORIZED`，须另行取得 Owner 授权。
+
+当前裁定状态：F0 PLAN_ONLY 设计已获独立复核 `ACCEPT`；A1–A3、M1–M2 已获 Owner 批准并写入正式规则；治理更新仍需 Draft PR 独立复核后方可进入 `main`。F1-0 必须单独授权，不因本次治理批准自动启动。
 
 继续适用的发布/隔离合同见 [AGENTS.md](../AGENTS.md)、[ADR-001](ADR-001_EDITOR_TECH_STACK_2026-11-11.md) 和[旧出口合同](EXPORT_CONTRACT.md)。
