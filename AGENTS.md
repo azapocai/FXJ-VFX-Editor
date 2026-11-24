@@ -1,8 +1,8 @@
 # FXJ-VFX-Editor — 工程执行规则
 
-## 本仓库的唯一职责
+## 本仓库职责
 
-开发《符仙纪》FXJ-001 所需的灵气流束、UI 边缘光效等 2D 特效制作、预览、配置保存、性能测试与资产导出工具。目标环境为 Windows/浏览器本地工作台和 Cocos Creator **2.4.11 + TypeScript** 的微信/抖音小游戏。禁止将 3.x Cocos 接口或 Spine 4.x 数据误当成兼容实现。
+本仓库建设面向 AI Agent 原子创作、人工可接管的通用 2D VFX 创作与资产生产工具，优先覆盖 UI、技能和可编辑手绘特效。基础能力覆盖二维形态、外观、局部形变、时序、分层合成、预览、保存与受控导出。《符仙纪》FXJ-001 是首个正式生产与回归场景，不限定底层能力只能用于 FXJ。目标环境仍为 Windows/浏览器本地工作台，以及 Cocos Creator **2.4.11 + TypeScript** 的微信/抖音小游戏。允许 XY+UV 二维网格、二维投影/假透视、带状面与二维曲面变形，用于表达立体观感；不建设真实 3D 场景或模型编辑系统，相关需求另行立项。禁止将 3.x Cocos 接口或 Spine 4.x 数据误当成兼容实现。
 
 ## 技术路线锁定
 
@@ -10,7 +10,7 @@
 - 资源出口必须保留：透明 PNG/Atlas、真实无缝序列帧候选、Spine 3.8 两条制作路线（A: 局部序列+Linked Mesh/Attachment; B: 导出纹理与运动数据在 Spine 重做）、实时渲染运行时。
 - Spine 不是一键 Shader 转换器；序列、Linked Mesh、Spine Professional 功能、Cocos 2.4.11 导入都需要独立验证。
 - 原始实时效果是视觉金标准；任何烘焙/重制不得在没有对比的情况下宣布等效。
-- AI Skill 未来只通过安全、版本化的 CLI/API 操作编辑器；自动生成候选可以，禁止未经 Owner 审核自动覆盖已发布母版或游戏资源。
+- AI Agent 通过安全、版本化的原子 Domain API 创建、组合、预览、修改和导出草稿。GUI、MCP、CLI、HTTP 是同一 Domain Core 的调用适配层，必须共用 Schema、权限校验、`expectedRevision` 冲突检测、`dryRun`、幂等与事务回退合同；不得绕过 Core 直写工程。人工可导入草稿、局部编辑并交回 AI。正式资产发布、覆盖已发布母版或游戏资源、修改正式治理规则及扩大权限仍须 Owner 单独授权。
 
 ## 浏览器优先与 box 验证边界（2026-11-11 Owner 定案）
 
@@ -19,8 +19,9 @@
 - GitHub connector 与 box 的权限隔离保持不变。不要在仓库里放登录凭证或用户私有 profile，不要求在 box 登录 Codex。长期使用的命令与证据需记录在测试文档。
 - 技术定案见 `docs/ADR-001_EDITOR_TECH_STACK_2026-11-11.md`。
 
-## 模块化开发硬约束（2026-11-05 Owner 决策）
+## 模块化开发硬约束（2026-11-05 Owner 决策；通用 2D / AI-First 补充于 2026-11-24 获批）
 
+- 共享基础能力层：Path / Shape / Stroke 等二维形态，以及 Appearance / Modifier / Animation / Composition，作为跨特效类型的类型化共享能力，分别具有模块所有权、版本化类型、Schema、可检查依赖与固定求值阶段。Effect Plugin 通过公开合同复用这些能力，不重复硬编码通用几何、外观、形变、时间或合成逻辑。编辑器采用有限类型对象、图层、Inspector 与时间轴；通用 DAG / Node Editor 不作为默认架构，仍须单独审批。
 - 新增一种特效时必须在 `src/effects/<type>/` 独立定义 `typeId` / 版本 / 参数 Schema / 渲染适配器 / 导出能力，不得把新特效的条件分支直接堆到 `workshop/renderer-v2.2.1.html`。
 - 参数/工具栏/状态栏通过 `src/core/` 的数据契约及 `src/ui/` 的独立面板模型生成；禁止多个模块直接写全局 DOM、互相修改配置或自行开 rAF 主循环。
 - UI 壳、参数校验、渲染几何、材质粒子、时间轴、烘焙、Cocos/Spine 导出、FXJ 运行桥接必须保持清晰模块所有权。插件只可通过公开契约访问其他模块。

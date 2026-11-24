@@ -2,7 +2,7 @@
 
 STATUS: **ACTIVE ARCHITECTURE CONTRACT / M0+M1 ACCEPTED, UIEDGE-P0 CANDIDATE**  
 SOURCE_OF_VISUAL_TRUTH: Gamedesign 已合并的 Ribbon v2.2.1  
-TARGET: 先稳定 FXJ-001，再逐步支持不同 2D 特效类型。**不是立即开发一个通用节点式特效引擎。**
+TARGET: 以 FXJ-001 作为首个正式生产、兼容与回归场景，分阶段建立跨项目可复用的 2D VFX 基础能力。以有类型的二维形态、外观、Modifier、Animation、Composition 和固定执行阶段支撑手绘 UI、技能特效及其他 2D VFX。采用有限类型对象、图层、Inspector 与时间轴组合；**不是立即开发通用 DAG / Node Editor，也不建设真实 3D 场景或模型编辑器。**
 
 ## 决策与约束
 
@@ -17,6 +17,10 @@ src/
   core/
     effect-registry.mjs             # 已建：typeId/schemaVersion/adapterKey 注册，无 DOM
     parameter-schema.mjs            # 已建：校验/默认值/显示条件，纯数据
+    domain/
+      document-model.mjs            # 待建：版本化文档、稳定 ID 与引用校验
+      commands.mjs                  # 待建：原子命令、changeset、权限与预检
+      revisions.mjs                 # 待建：工作区 revision、diff、幂等与回退
     editor-state.mjs                # 待建：选择、撤销、播放、导出任务等可序列化状态
     timeline.mjs                    # 待建：固定时间采样/循环与事件，独立于 UI
     event-bus.mjs                   # 待建：状态变化事件，禁止组件互相直连
@@ -54,9 +58,18 @@ workshop/
   vfx-bake-export.js                # M0 保留源版本，未来抽成 export/*
 ```
 
+### Domain Core 与共享基础能力
+
+- **Domain Core 是唯一业务真源**：负责版本化文档、Schema、稳定 ID、引用校验、原子命令、工作区 Revision、差异和统一时间采样。命令写入必须遵守权限、`expectedRevision`、`dryRun`、幂等键、冲突拒绝和事务回退合同；失败不得部分提交。
+- **共享基础能力层**：Path / Shape / Stroke 等二维形态，与 Appearance / Modifier / Animation / Composition 分层定义、各自拥有版本化类型和公开 Schema。Effect Plugin 通过公开合同组合这些能力；通用几何、外观、形变、时间与合成逻辑不得在各插件内重复实现。
+- **调用适配层不复制业务逻辑**：GUI、MCP、CLI、HTTP 只负责把请求映射到同一 Domain Core。人工可以接管草稿、局部编辑、保存，再由 AI 读取最新 Revision 继续操作。适配层不得绕过 Core 直接改写工程数据。
+- **领域与渲染分离**：几何、材质、Mask 与合成由独立 renderer 阶段处理，以校验通过的 Core 快照和显式 tick 求值；执行阶段顺序由类型合同决定，不由面板顺序或调用适配器改变。导出消费固定快照，不反向修改编辑状态。
+- **二维边界**：允许 XY+UV 网格、带状面、二维投影/假透视和二维曲面形变；不建设真实 3D 场景、模型或通用三维资产系统。编辑器默认采用有限类型对象、图层、Inspector 与时间轴，不引入通用 DAG / Node Editor，除非另有 Owner 决策。
+- 新工程使用独立格式、资产与存储区域；FXJ v3 继续使用其现行校验、备份、兼容入口和发布隔离规则。
+
 ### 模块隔离规则
 
-1. **特效插件只管理自己的能力**：每种 `typeId` 有独立的 `definition`（参数/版本/能力），几何/材质/渲染由对应 `adapter` 实现，UI 面板通过 Schema 生成。不允许每增加一种特效就修改巨型 `renderer.html` 的多个 switch。
+1. **特效插件只管理自己的特化能力**：每种 `typeId` 有独立的 `definition`（参数/版本/能力），几何/材质/渲染由对应 `adapter` 实现，UI 面板通过 Schema 生成；通用 Path / Shape / Stroke、Appearance、Modifier、Animation 与 Composition 通过共享基础能力层复用。不允许每增加一种特效就修改巨型 `renderer.html` 的多个 switch。
 2. **参数由 Schema 声明**：数值/开关/枚举/颜色等类型具备 min/max/step/default/可见条件/校验。控件的显示、分组、搜索和折叠由 UI shell 处理，插件不得直接拼接 HTML 字符串进入全局状态栏。
 3. **状态和事件独立**：运行态纳气、炼化、突破等通过游戏适配器转为视觉事件，renderer 仅消费视觉事件；编辑器选中状态、播放态、导出任务态集中存储。状态栏从可观察状态派生，而不是每个插件随意修改 DOM。
 4. **统一固定时间与导出接口**：效果须声明 `renderAt(t)` / `snapshot()` / `restore()` 能力；导出器只按契约询问特效，不知道“有几条流束”或特殊 Shader 属性。旧版兼容 adapter 可暂时继续特化，不改变工作流。
