@@ -10,7 +10,7 @@
 - [案例、反例与验收 Gate](../../F0_2D_HANDDRAWN_CASES_AND_GATES_DRAFT.md)
 - [R3 Review Handoff 与证据记录](../../F0_2D_HANDDRAWN_REVIEW_HANDOFF.md)
 - [R2 基础能力矩阵](../../F0_2D_HANDDRAWN_CAPABILITY_MATRIX_DRAFT.md)与 [治理修订提案及 Owner 裁定记录](../../F0_2D_HANDDRAWN_GOVERNANCE_PROPOSAL.md)。能力矩阵沿用 R2；治理提案已于 2026-11-24 获 Owner 批准并应用。
-- 历史输入包括 [PLAN_ONLY 任务合同](../../../review/TASK_FXJ_VFX_F0_2D_HANDDRAWN_AI_FIRST_PLAN_ONLY.md)、[F0 基础规范](../../../review/F0_2D_HANDDRAWN_VFX_FOUNDATION_SPEC_DRAFT.md)和 [Owner 治理决策候选](../../../review/F0_VFX_GOVERNANCE_OWNER_DECISION_PROPOSAL.md)。随 R2 原文保存。当前候选接口和实施顺序以 R3 的 Domain API 与案例/Gate 为准。
+- 历史输入包括 [PLAN_ONLY 任务合同](../../../review/TASK_FXJ_VFX_F0_2D_HANDDRAWN_AI_FIRST_PLAN_ONLY.md)、[F0 基础规范](../../../review/F0_2D_HANDDRAWN_VFX_FOUNDATION_SPEC_DRAFT.md)和 [Owner 治理决策记录](../../../review/F0_VFX_GOVERNANCE_OWNER_DECISION_PROPOSAL.md)。前两份文件随 R2 原文保存；Owner 治理决策文件已于 2026-11-24 更新为批准结果，其 R2 原文固定保存在 [R2 原始决策快照](https://github.com/azapocai/FXJ-VFX-Editor/blob/4158e58fe178f07459ba46e96565519202758b2f/review/F0_VFX_GOVERNANCE_OWNER_DECISION_PROPOSAL.md)。当前候选接口和实施顺序以 R3 的 Domain API 与案例/Gate 为准。
 - [R2 独立复核结论](R2_INDEPENDENT_REVIEW.md)记录第一轮 `MODIFY`、G01–G10 裁定和三项 P1 要求。PSD 两份来源的完整哈希和各自的核验范围见 R3 Handoff。
 
 ## 版本记录与入库范围
