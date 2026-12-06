@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FXJ VFX · F1 临时可行性测试</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#111722;--panel2:#151e2b;--line:#273447;--muted:#8b9bb0;--text:#e8eef7;--blue:#67c9ef;--gold:#e9c47c;--green:#74d5b0;--danger:#f28d8d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 Inter,"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1a2636;color:var(--text);border-radius:7px;padding:7px 10px}button:hover{border-color:#6b91b8;background:#223349}button.primary{background:#23618a;border-color:#367fac}button.ghost{background:transparent}button.active{border-color:var(--blue);color:var(--blue);background:#142b3b}
+.top{height:54px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 16px;background:#0e141d}
+.brand{font-weight:750;letter-spacing:.3px;font-size:14px}.brand span{color:var(--blue)}.pill{border:1px solid #34536c;border-radius:99px;color:#9edbf5;padding:3px 8px;font-size:10px}.topmeta{color:var(--muted);font-size:11px}.spacer{flex:1}.top button{padding:6px 10px}
+.layout{height:calc(100vh - 54px);display:grid;grid-template-columns:230px minmax(420px,1fr) 290px;grid-template-rows:minmax(0,1fr) 118px}
+.panel{background:var(--panel);min-height:0;overflow:auto}.left{grid-row:1/3;border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.section{padding:14px;border-bottom:1px solid var(--line)}.section h3{margin:0 0 11px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#aab9cb}.muted{color:var(--muted)}.small{font-size:11px}.row{display:flex;align-items:center;gap:7px}.row>*{min-width:0}.between{justify-content:space-between}.stack{display:grid;gap:8px}
+.caseBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.caseBtns button{font-size:11px;padding:8px 4px}
+.layer{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border-color:transparent;padding:8px 7px;margin:2px 0}.layer.selected{background:#1b3041;border-color:#355d77}.eye{width:20px;color:#91a3b9}.layerName{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tag{font-size:9px;color:#9cb0c5;border:1px solid #314257;border-radius:4px;padding:2px 4px}
+.center{min-height:0;display:flex;flex-direction:column;background:#0b1018}.stageHead{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #1d2938;color:var(--muted);font-size:11px}.stageWrap{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;padding:18px;background:radial-gradient(ellipse at center,#152131 0%,#0c121c 68%,#0b1018 100%)}
+.stage{position:relative;width:min( min(68vh, calc(100vw - 600px)), 680px);aspect-ratio:1/1;border:1px solid #34475d;border-radius:5px;overflow:hidden;background-color:#0b111a;background-image:linear-gradient(rgba(119,150,181,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(119,150,181,.055) 1px,transparent 1px),radial-gradient(circle at 50% 50%,rgba(27,54,77,.3),transparent 66%);background-size:32px 32px,32px 32px,100% 100%;box-shadow:0 18px 60px #0008}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.stageFoot{height:30px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;color:#71849b;font-size:10px;border-top:1px solid #1d2938}
+.timeline{grid-column:2/4;border-top:1px solid var(--line);background:#0f151e;display:grid;grid-template-columns:1fr 250px;min-height:0}
+.timelineMain{padding:12px 16px;display:grid;grid-template-rows:24px 1fr;gap:8px}.track{position:relative;height:38px;border:1px solid #29384b;border-radius:5px;background:repeating-linear-gradient(90deg,#182332 0,#182332 1px,transparent 1px,transparent 48px)}.playhead{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--gold);pointer-events:none}.trackLine{position:absolute;left:0;right:0;top:18px;height:1px;background:#46566a}
+.timelineSide{border-left:1px solid var(--line);padding:12px 14px;display:grid;align-content:center;gap:8px}
+.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:11px;color:#9aabc0;display:flex;justify-content:space-between}.field input[type=range]{width:100%;accent-color:var(--blue)}.field input[type=color]{width:100%;height:30px;border:1px solid var(--line);border-radius:6px;background:#101720;padding:2px}.field input[type=number],.field input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:#0b121b;color:var(--text);padding:7px}
+.inspectorGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inspectorGrid .field{margin:5px 0}.aiBox{background:#0c131d;border:1px solid #26364a;border-radius:7px;padding:9px}.aiBox textarea{height:94px;resize:vertical;font:11px/1.4 ui-monospace,monospace}.status{font-size:10px;color:var(--muted);min-height:16px}.status.ok{color:var(--green)}.status.err{color:var(--danger)}.metric{font:11px ui-monospace,monospace;color:#b7c8dc}.note{font-size:10px;line-height:1.5;color:#8092a8}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(360px,1fr) 250px}.stage{width:min(62vh,calc(100vw - 500px))}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">FXJ <span>VFX</span> / PLAYGROUND</div><span class="pill">TEMP SPIKE · NOT PRODUCTION</span>
+  <div class="topmeta">F1 可行性验证 · Path / Shape / Stroke / Ribbon / Revision</div><div class="spacer"></div>
+  <button id="undoBtn">↶ 撤销</button><button id="redoBtn">↷ 重做</button><button id="saveBtn" class="ghost">保存草稿</button><button id="loadBtn" class="ghost">读取草稿</button><button id="exportBtn" class="primary">导出 PNG</button>
+</header>
+<div class="layout">
+  <aside class="panel left">
+    <div class="section">
+      <h3>测试案例</h3>
+      <div class="caseBtns"><button id="runeBtn" class="active">符箓符纹 A</button><button id="slashBtn">手绘剑气 B</button></div>
+      <div class="note" style="margin-top:9px">两个案例使用同一套路径、笔触、外观、时间采样与文档命令。切换案例不会更改正式 FXJ 资源。</div>
+    </div>
+    <div class="section">
+      <div class="row between"><h3 style="margin:0">图层 / 对象</h3><span class="tag" id="layerCount">4 OBJECTS</span></div>
+      <div id="layers" style="margin-top:8px"></div>
+    </div>
+    <div class="section">
+      <h3>编辑工具</h3>
+      <div class="stack">
+        <button id="selectTool" class="active">⌖ 选择 / 拖动锚点</button>
+        <button id="toggleHandles">◇ 显示 Bézier 控制柄</button>
+      </div>
+      <div class="note" style="margin-top:9px">选中对象后，直接拖动画布上的锚点修改路径。控制柄可见性独立切换。</div>
+    </div>
+    <div class="section">
+      <h3>工程状态</h3>
+      <div class="row between"><span class="muted">Revision</span><span class="metric" id="revision">r0</span></div>
+      <div class="row between" style="margin-top:7px"><span class="muted">对象 / 路径</span><span class="metric" id="counts">4 / 4</span></div>
+      <div class="row between" style="margin-top:7px"><span class="muted">格式校验</span><span class="metric" id="validState">PASS</span></div>
+    </div>
+  </aside>
+  <main class="center">
+    <div class="stageHead"><span id="projectName">符箓符纹 · 可编辑样例</span><span>512 × 512 DESIGN STAGE · TRANSPARENT FX</span></div>
+    <div class="stageWrap"><div class="stage"><canvas id="canvas" width="512" height="512"></canvas></div></div>
+    <div class="stageFoot"><span>左键拖动锚点 · 编辑的是源路径，不是烘焙像素</span><span id="pointerPos">X 256 · Y 256</span></div>
+  </main>
+  <aside class="panel right">
+    <div class="section">
+      <h3>属性检查器</h3>
+      <div id="selectedName" style="font-weight:650;margin-bottom:3px">金色符环</div><div class="muted small" id="selectedMeta">stroke · path_ring</div>
+      <div class="field"><label>颜色 <span id="colorValue">#e6bd69</span></label><input id="color" type="color" value="#e6bd69"></div>
+      <div class="field"><label>不透明度 <span id="opacityValue">92%</span></label><input id="opacity" type="range" min="0" max="100" value="92"></div>
+      <div class="field"><label>发光强度 <span id="glowValue">9</span></label><input id="glow" type="range" min="0" max="30" value="9"></div>
+      <div class="field" id="widthField"><label>基础宽度 <span id="widthValue">4</span></label><input id="width" type="range" min="1" max="80" value="4"></div>
+      <div class="field" id="taperField"><label>端点收尖</label><input id="taper" type="range" min="0" max="100" value="100"></div>
+      <div class="row"><button id="applyLook" class="primary" style="flex:1">应用外观</button><button id="hideNode">隐藏 / 显示</button></div>
+      <div class="status" id="inspectorStatus"></div>
+    </div>
+    <div class="section">
+      <h3>AI / 原子命令调用测试</h3>
+      <div class="aiBox">
+        <div class="note" style="margin-bottom:7px">这里不接入在线大模型。它模拟 AI 通过同一 Domain API 提交命令，验证局部修改、Revision、冲突与回滚。</div>
+        <textarea id="commandInput" spellcheck="false">{
+  "operation": "patch_node",
+  "args": {
+    "nodeId": "node_slash",
+    "patch": { "glow": 26, "color": "#42c9f2" }
+  }
+}</textarea>
+        <div class="row" style="margin-top:7px"><button id="runCommand" class="primary" style="flex:1">执行原子命令</button><button id="dryRun">Dry Run</button></div>
+        <div class="status" id="commandStatus" style="margin-top:7px">等待命令</div>
+      </div>
+      <div class="row" style="margin-top:8px"><button id="aiPreset" style="flex:1">示例 AI：强化当前特效</button></div>
+      <div class="note" style="margin-top:7px">人工拖动控制点后，再执行 AI 命令修改颜色或宽度，可检查未触碰字段与稳定 ID 是否保留。</div>
+    </div>
+    <div class="section">
+      <h3>本轮验证范围</h3>
+      <div class="note">已实现：可编辑 Bézier 路径、Shape/Stroke/Ribbon、宽度曲线、收尖、分层顺序、固定时刻 Reveal、原子 changeset、Revision、Undo/Redo、JSON 草稿保存、PNG/序列图导出。</div>
+      <div class="note" style="margin-top:7px;color:#d9b97a">暂不验证：生产级 WebGL2 材质、通用 Mask、完整 UV、粒子、Spine/Cocos、真机性能。Canvas2D 仅作本次几何可行性预览器。</div>
+    </div>
+  </aside>
+  <section class="timeline">
+    <div class="timelineMain">
+      <div class="row between"><div><strong>时间采样 / Reveal</strong> <span class="muted small">固定时刻求值，不依赖帧累计</span></div><span class="metric" id="timeValue">0.00 s</span></div>
+      <div class="row" style="gap:12px"><button id="playBtn">▶ 播放</button><div class="track" style="flex:1"><div class="trackLine"></div><div class="playhead" id="playhead" style="left:0%"></div><input id="time" type="range" min="0" max="1800" value="0" style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer"></div><span class="muted small">0 — 1.8s</span></div>
+    </div>
+    <div class="timelineSide"><div class="row between"><span class="muted">当前采样</span><span class="metric" id="sampleTick">tick 0</span></div><div class="row"><button id="exportSheet" class="primary" style="flex:1">导出 24 帧精灵图</button></div><div class="status" id="exportStatus">输出透明 PNG；本次不标记 seamless。</div></div>
+  </section>
+</div>
+<script type="module">
+import {createRuneProject,createSlashProject,createDocumentStore,renderProject,validateProject} from "./core.mjs";
+const $=id=>document.getElementById(id), canvas=$("canvas"),ctx=canvas.getContext("2d");
+let store=createDocumentStore(createRuneProject()),selectedId="node_ring",time=1.8,playing=false,raf=0,showHandles=true,previewProject=null,drag=null,seq=0;
+const snap=()=>store.snapshot(), project=()=>previewProject||snap().project, selected=()=>snap().project.nodes.find(n=>n.id===selectedId)||snap().project.nodes[0];
+function status(id,msg,kind=""){const el=$(id);el.textContent=msg;el.className="status "+kind;}
+function dispatch(operation,args,extra={}){const s=snap();const result=store.dispatch({expectedRevision:s.revision,operation,args,idempotencyKey:"ui-"+(++seq),...extra});if(!result.ok)status("inspectorStatus",result.code+(result.detail?": "+result.detail:""),"err");refresh();return result;}
+function refresh(){
+const s=snap(),p=s.project,check=validateProject(p);
+$("projectName").textContent=p.name;$("revision").textContent="r"+s.revision;$("counts").textContent=p.nodes.length+" / "+p.paths.length;$("layerCount").textContent=p.nodes.length+" OBJECTS";$("validState").textContent=check.valid?"PASS":"FAIL";$("validState").style.color=check.valid?"#74d5b0":"#f28d8d";
+$("runeBtn").classList.toggle("active",p.metadata.case==="A-rune");$("slashBtn").classList.toggle("active",p.metadata.case==="B-sword-slash");
+$("layers").innerHTML="";
+[...p.nodes].sort((a,b)=>a.z-b.z).forEach(n=>{const b=document.createElement("button");b.className="layer"+(n.id===selectedId?" selected":"");b.innerHTML='<span class="eye">'+(n.visible?"◉":"○")+'</span><span class="layerName"></span><span class="tag">'+n.type.toUpperCase()+'</span>';b.querySelector(".layerName").textContent=n.name;b.addEventListener("click",()=>{selectedId=n.id;refresh();});$("layers").appendChild(b);});
+const n=selected();if(n){const selectedPath=p.paths.find(x=>x.id===n.pathId);$("taperField").style.display=(n.type==="shape"||selectedPath?.closed)?"none":"grid";$("selectedName").textContent=n.name;$("selectedMeta").textContent=n.type+" · "+n.pathId;$("color").value=/^#[0-9a-f]{6}$/i.test(n.color||"")?n.color:"#ffffff";$("colorValue").textContent=n.color||"#ffffff";$("opacity").value=Math.round(n.opacity*100);$("opacityValue").textContent=Math.round(n.opacity*100)+"%";$("glow").value=n.glow||0;$("glowValue").textContent=n.glow||0;$("widthField").style.display=n.type==="shape"?"none":"grid";$("width").value=Math.min(80,Math.max(1,n.width||4));$("widthValue").textContent=n.width||4;$("taper").value=n.widthProfile?Math.round((1-(n.widthProfile[0].width/(n.width||1)))*100):0;}
+draw();
+}
+function draw(){
+const p=project();renderProject(ctx,p,time);
+const n=p.nodes.find(x=>x.id===selectedId),path=n&&p.paths.find(x=>x.id===n.pathId);
+if(path){ctx.save();ctx.lineWidth=1;ctx.strokeStyle="rgba(118,205,244,.72)";ctx.fillStyle="#f6fbff";
+path.points.forEach(pt=>{if(showHandles){ctx.beginPath();ctx.moveTo(pt.x,pt.y);ctx.lineTo(pt.in.x,pt.in.y);ctx.moveTo(pt.x,pt.y);ctx.lineTo(pt.out.x,pt.out.y);ctx.stroke();[pt.in,pt.out].forEach(h=>{ctx.beginPath();ctx.arc(h.x,h.y,3,0,Math.PI*2);ctx.fillStyle="#79ccef";ctx.fill();});}
+ctx.beginPath();ctx.arc(pt.x,pt.y,5,0,Math.PI*2);ctx.fillStyle="#f5d48d";ctx.fill();ctx.strokeStyle="#152434";ctx.stroke();});
+ctx.restore();}
+$("timeValue").textContent=time.toFixed(2)+" s";$("sampleTick").textContent="tick "+Math.round(time*24000);$("playhead").style.left=(time/1.8*100)+"%";
+}
+function load(p){store=createDocumentStore(p);selectedId=p.nodes[0]?.id||null;time=1.8;$("time").value=1800;const n=p.nodes[0];$("commandInput").value=JSON.stringify({operation:"patch_node",args:{nodeId:n.id,patch:{glow:(n.glow||0)+6,color:n.color||"#ffffff"}}},null,2);status("commandStatus","已载入 "+p.name,"ok");refresh();}
+$("runeBtn").onclick=()=>load(createRuneProject());$("slashBtn").onclick=()=>load(createSlashProject());
+$("undoBtn").onclick=()=>{const r=store.undo();status("commandStatus",r.ok?"撤销完成 · r"+r.revision:r.code,r.ok?"ok":"err");refresh();};
+$("redoBtn").onclick=()=>{const r=store.redo();status("commandStatus",r.ok?"重做完成 · r"+r.revision:r.code,r.ok?"ok":"err");refresh();};
+$("toggleHandles").onclick=()=>{showHandles=!showHandles;$("toggleHandles").classList.toggle("active",showHandles);draw();};
+$("selectTool").onclick=()=>{$("selectTool").classList.add("active");};
+function patchLook(){const n=selected();if(!n)return;const patch={color:$("color").value,opacity:Number($("opacity").value)/100,glow:Number($("glow").value)};if(n.type!=="shape"){const w=Number($("width").value),pathData=snap().project.paths.find(p=>p.id===n.pathId),t=pathData?.closed?0:Number($("taper").value)/100;patch.width=w;patch.widthProfile=n.widthProfile.map((k,i)=>({s:k.s,width:(i===0||i===n.widthProfile.length-1)?w*(1-t):w*(k.width/(n.width||w))}));}
+const r=dispatch("patch_node",{nodeId:n.id,patch});if(r.ok)status("inspectorStatus","外观已提交 · r"+r.revision,"ok");}
+$("applyLook").onclick=patchLook;$("hideNode").onclick=()=>{const n=selected();if(n)dispatch("patch_node",{nodeId:n.id,patch:{visible:!n.visible}});};
+["color","opacity","glow","width","taper"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="color")$("colorValue").textContent=$(id).value;if(id==="opacity")$("opacityValue").textContent=$(id).value+"%";if(id==="glow")$("glowValue").textContent=$(id).value;if(id==="width")$("widthValue").textContent=$(id).value;}));
+$("runCommand").onclick=()=>runJson(false);$("dryRun").onclick=()=>runJson(true);
+function runJson(dry){try{const req=JSON.parse($("commandInput").value),s=snap();req.expectedRevision=s.revision;req.idempotencyKey="ai-test-"+(++seq);req.dryRun=dry;const r=store.dispatch(req);status("commandStatus",r.ok?(dry?"Dry Run 通过 · 无写入":"原子命令成功 · r"+r.revision):r.code+(r.detail?": "+r.detail:""),r.ok?"ok":"err");refresh();}catch(e){status("commandStatus","JSON 解析失败: "+e.message,"err");}}
+$("aiPreset").onclick=()=>{const n=selected();if(!n)return;const patch={glow:Math.min(30,(n.glow||0)+6),opacity:Math.min(1,n.opacity+.04)};if(n.type!=="shape"){patch.width=Math.min(80,(n.width||4)*1.18);patch.widthProfile=n.widthProfile.map(k=>({s:k.s,width:k.width*1.18}));}
+const r=dispatch("patch_node",{nodeId:n.id,patch});status("commandStatus",r.ok?"AI 示例命令已通过同一 Core 提交 · r"+r.revision:r.code,r.ok?"ok":"err");}
+$("time").oninput=e=>{time=Number(e.target.value)/1000;draw();};
+$("playBtn").onclick=()=>{playing=!playing;$("playBtn").textContent=playing?"Ⅱ 暂停":"▶ 播放";if(playing){let start=performance.now()-time*1000;const tick=now=>{if(!playing)return;time=((now-start)/1000)%1.8;$("time").value=Math.round(time*1000);draw();raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}else cancelAnimationFrame(raf);};
+$("saveBtn").onclick=()=>{localStorage.setItem("fxj-vfx-spike-project",JSON.stringify(snap().project));status("commandStatus","草稿已保存到当前浏览器本地存储","ok");};
+$("loadBtn").onclick=()=>{try{const raw=localStorage.getItem("fxj-vfx-spike-project");if(!raw)throw Error("没有本地草稿");const r=store.replace(JSON.parse(raw),snap().revision);if(!r.ok)throw Error(r.code+" "+(r.detail||""));selectedId=r.project.nodes[0]?.id||null;status("commandStatus","本地草稿已读取 · r"+r.revision,"ok");refresh();}catch(e){status("commandStatus","读取失败: "+e.message,"err");}};
+$("exportBtn").onclick=()=>download(canvas.toDataURL("image/png"),"fxj-vfx-preview.png"); 
+function download(url,name){const a=document.createElement("a");a.href=url;a.download=name;a.click();}
+function buildSpriteSheet(){const cols=4,rows=6,cell=128,sheet=document.createElement("canvas");sheet.width=cols*cell;sheet.height=rows*cell;const sctx=sheet.getContext("2d"),frame=document.createElement("canvas");frame.width=512;frame.height=512;const fctx=frame.getContext("2d");for(let i=0;i<24;i++){renderProject(fctx,snap().project,i/23*1.8);sctx.drawImage(frame,(i%cols)*cell,Math.floor(i/cols)*cell,cell,cell);}return{dataUrl:sheet.toDataURL("image/png"),width:sheet.width,height:sheet.height,frames:24};}
+$("exportSheet").onclick=()=>{const out=buildSpriteSheet();download(out.dataUrl,"fxj-vfx-24frame-spritesheet.png");status("exportStatus","已导出 4×6 / 24 帧透明精灵图；非正式 Atlas / seamless","ok");};
+$("canvas").addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*512/r.width,y=(e.clientY-r.top)*512/r.height;$("pointerPos").textContent="X "+Math.round(x)+" · Y "+Math.round(y);if(!drag)return;previewProject=structuredClone(snap().project);const n=previewProject.nodes.find(v=>v.id===selectedId),p=previewProject.paths.find(v=>v.id===n.pathId),pt=p.points.find(v=>v.id===drag.pointId);if(drag.kind==="anchor"){const dx=x-drag.origin.x,dy=y-drag.origin.y;pt.x=drag.original.x+dx;pt.y=drag.original.y+dy;pt.in.x=drag.original.in.x+dx;pt.in.y=drag.original.in.y+dy;pt.out.x=drag.original.out.x+dx;pt.out.y=drag.original.out.y+dy;}else{pt[drag.kind]={x,y};}draw();});
+$("canvas").addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*512/r.width,y=(e.clientY-r.top)*512/r.height,n=selected();if(!n)return;const p=snap().project.paths.find(v=>v.id===n.pathId);let best=null,dist=15;
+for(const pt of p.points){const d=Math.hypot(pt.x-x,pt.y-y);if(d<dist){best={pointId:pt.id,kind:"anchor",point:pt};dist=d;}if(showHandles){for(const side of ["in","out"]){const q=Math.hypot(pt[side].x-x,pt[side].y-y);if(q<dist){best={pointId:pt.id,kind:side,point:pt};dist=q;}}}}
+if(best){drag={...best,origin:{x,y},original:structuredClone(best.point)};canvas.setPointerCapture(e.pointerId);}});
+$("canvas").addEventListener("pointerup",e=>{if(!drag)return;const p=previewProject,n=p.nodes.find(v=>v.id===selectedId),path=p.paths.find(v=>v.id===n.pathId),pt=path.points.find(v=>v.id===drag.pointId);const kind=drag.kind,args=kind==="anchor"?{pathId:path.id,pointId:pt.id,x:pt.x,y:pt.y}:{pathId:path.id,pointId:pt.id,side:kind,x:pt[kind].x,y:pt[kind].y};previewProject=null;const r=dispatch(kind==="anchor"?"move_point":"set_handle",args);drag=null;if(r.ok)status("inspectorStatus","路径修改已提交 · r"+r.revision,"ok");});
+$("canvas").addEventListener("pointercancel",()=>{drag=null;previewProject=null;draw();});
+window.__VFX_DEV__={getSnapshot:snap,dispatch,loadRune:()=>load(createRuneProject()),loadSlash:()=>load(createSlashProject()),selectNode:id=>{selectedId=id;refresh();},renderAt:t=>{time=t;draw();return canvas.toDataURL("image/png");},exportPng:()=>canvas.toDataURL("image/png"),exportSpriteSheet:buildSpriteSheet,validate:()=>validateProject(snap().project)};
+if(new URLSearchParams(location.search).get("case")==="slash")load(createSlashProject());else{$("time").value=1800;refresh();}
+</script>
+</body></html>

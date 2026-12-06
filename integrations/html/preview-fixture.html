@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FXJ-VFX-Editor · 独立桥接测试夹具</title>
+<style>
+html,body{margin:0;background:#0b131d;color:#d6e5f6;font:14px system-ui,sans-serif}
+.panel{max-width:430px;margin:20px auto 8px;padding:0 12px}
+.label{color:#efcb82;font-weight:bold}.muted{font-size:12px;color:#acb9c8}
+#stage{width:375px;height:667px;max-width:calc(100vw - 24px);margin:12px auto;background:radial-gradient(ellipse at 50% 55%,#19384b,#08121b 80%);border:1px solid #567187;overflow:hidden;position:relative}
+#bg{position:absolute;inset:0;z-index:1}
+#meditation-cushion{position:absolute;top:73%;left:30%;width:40%;height:10%;border-radius:50%;background:#374b52;opacity:.7}
+#spirit-character{position:absolute;top:25%;left:31%;width:38%;height:48%;object-fit:contain;opacity:.8}
+#dantian-primary{position:absolute;top:57%;left:47%;height:24px;width:24px;border:1px dotted #87d8ef;border-radius:50%;background:transparent}
+#screen-view,#demo-modal{display:none}.hidden{display:none}
+button,select{color:#c6e9f1;background:#183b50;border:1px solid #5c8999;border-radius:5px;padding:7px;margin-right:6px;cursor:pointer}
+</style></head><body>
+<div class="panel"><div class="label">工具测试夹具 / NOT FXJ GAME</div><div class="muted">仅模拟 qi / refine / cycle / production / paused；不使用正式角色、背景、美术或游戏规则。</div>
+<div style="margin-top:8px"><select id="mode"><option value="qi">纳气 qi</option><option value="refine">炼化 refine</option><option value="cycle">周天 cycle</option><option value="production">生产 production</option></select><button id="pause">暂停/恢复</button><button id="break-btn">突破效果</button></div></div>
+<div id="stage"><div id="bg"></div><div id="meditation-cushion"></div><img id="spirit-character" alt="仅测试坐标的占位人物" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='330' viewBox='0 0 150 330'%3E%3Ccircle cx='75' cy='48' r='36' fill='%236b8f9b' fill-opacity='.6'/%3E%3Cellipse cx='75' cy='170' rx='48' ry='85' fill='%236b8f9b' fill-opacity='.55'/%3E%3Cellipse cx='75' cy='286' rx='69' ry='27' fill='%236b8f9b' fill-opacity='.5'/%3E%3C/svg%3E"><div id="dantian-primary"></div></div>
+<div id="screen-view" class="hidden"></div><div id="demo-modal" class="hidden"></div>
+<script>
+(function(){
+const state={player:{realm:13},activity:{type:'cultivation',mode:'qi'},clock:{paused:false},simulation:{pending:null},lifeControl:{ended:false}};
+window.FXJDemo={getState:()=>JSON.parse(JSON.stringify(state))};
+document.getElementById('mode').addEventListener('change',e=>{state.activity.type=e.target.value==='production'?'production':'cultivation';state.activity.mode=e.target.value;});
+document.getElementById('pause').addEventListener('click',()=>{state.clock.paused=!state.clock.paused;});
+document.getElementById('break-btn').addEventListener('click',()=>{state.player.realm++;});
+})();
+</script>
+</body></html>

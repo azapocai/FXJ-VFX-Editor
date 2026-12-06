@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { setTimeout as delay } from "node:timers/promises";
+const targets=await fetch("http://127.0.0.1:9222/json").then(r=>r.json()),page=targets.find(x=>x.type==="page"&&x.url.includes("4173"));
+assert.ok(page,"browser page target not found");
+const ws=new WebSocket(page.webSocketDebuggerUrl);
+await new Promise((resolve,reject)=>{ws.addEventListener("open",resolve,{once:true});ws.addEventListener("error",reject,{once:true});});
+let seq=0;const pending=new Map(),exceptions=[];
+ws.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.method==="Runtime.exceptionThrown")exceptions.push(m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);}});
+function send(method,params={}){const id=++seq;ws.send(JSON.stringify({id,method,params}));return new Promise(resolve=>pending.set(id,resolve));}
+await send("Runtime.enable");await send("Page.enable");await send("Page.reload",{ignoreCache:true});await delay(900);
+async function evaluate(expression){const r=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(r.error)throw Error(r.error.message);if(r.result?.exceptionDetails)throw Error(r.result.exceptionDetails.text);return r.result?.result?.value;}
+const initial=await evaluate('({title:document.title,app:!!window.__VFX_DEV__,case:window.__VFX_DEV__?.getSnapshot().project.metadata.case,valid:window.__VFX_DEV__?.validate().valid,canvas:!!document.querySelector("#canvas"),time:document.querySelector("#time").value})');
+assert.equal(initial.app,true);assert.equal(initial.valid,true);assert.equal(initial.case,"A-rune");assert.equal(initial.time,"1800");
+await evaluate('document.querySelector("#slashBtn").click();window.__VFX_DEV__.selectNode("node_slash")');
+const dragInfo=await evaluate('(()=>{const c=document.querySelector("#canvas"),r=c.getBoundingClientRect(),p=window.__VFX_DEV__.getSnapshot().project.paths.find(x=>x.id==="path_slash").points[1];return{left:r.left,top:r.top,width:r.width,height:r.height,x:p.x,y:p.y,id:p.id};})()');
+const x=dragInfo.left+dragInfo.x/512*dragInfo.width,y=dragInfo.top+dragInfo.y/512*dragInfo.height;
+await send("Input.dispatchMouseEvent",{type:"mouseMoved",x,y,button:"none",buttons:0});
+await send("Input.dispatchMouseEvent",{type:"mousePressed",x,y,button:"left",buttons:1,clickCount:1});
+await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:x+20*dragInfo.width/512,y:y-15*dragInfo.height/512,button:"left",buttons:1});
+await send("Input.dispatchMouseEvent",{type:"mouseReleased",x:x+20*dragInfo.width/512,y:y-15*dragInfo.height/512,button:"left",buttons:0,clickCount:1});
+await delay(120);
+const afterDrag=await evaluate('(()=>{const p=window.__VFX_DEV__.getSnapshot().project.paths.find(x=>x.id==="path_slash").points[1];return{revision:window.__VFX_DEV__.getSnapshot().revision,id:p.id,x:p.x,y:p.y};})()');
+assert.equal(afterDrag.revision,1);assert.equal(afterDrag.id,dragInfo.id);assert.ok(Math.abs(afterDrag.x-(dragInfo.x+20))<1.2);assert.ok(Math.abs(afterDrag.y-(dragInfo.y-15))<1.2);
+await evaluate('window.__VFX_DEV__.dispatch("patch_node",{nodeId:"node_slash",patch:{glow:27,color:"#42c9f2"}});window.__VFX_DEV__.renderAt(1.1)');
+const afterAI=await evaluate('({revision:window.__VFX_DEV__.getSnapshot().revision,color:window.__VFX_DEV__.getSnapshot().project.nodes[0].color,point:window.__VFX_DEV__.getSnapshot().project.paths.find(x=>x.id==="path_slash").points[1],png:window.__VFX_DEV__.exportPng().length,valid:window.__VFX_DEV__.validate().valid})');
+assert.equal(afterAI.revision,2);assert.equal(afterAI.color,"#42c9f2");assert.equal(afterAI.point.id,dragInfo.id);assert.ok(Math.abs(afterAI.point.x-afterDrag.x)<1e-9);assert.ok(afterAI.png>1000);assert.equal(afterAI.valid,true);
+await evaluate('document.querySelector("#saveBtn").click();window.__VFX_DEV__.dispatch("patch_node",{nodeId:"node_slash",patch:{glow:4}});document.querySelector("#loadBtn").click()');
+const restored=await evaluate('({revision:window.__VFX_DEV__.getSnapshot().revision,glow:window.__VFX_DEV__.getSnapshot().project.nodes[0].glow,color:window.__VFX_DEV__.getSnapshot().project.nodes[0].color})');
+assert.equal(restored.revision,4);assert.equal(restored.glow,27);assert.equal(restored.color,"#42c9f2");
+const sheet=await evaluate('(async()=>{const out=window.__VFX_DEV__.exportSpriteSheet(),img=new Image();img.src=out.dataUrl;await img.decode();const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const x=c.getContext("2d");x.drawImage(img,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let visible=0,transparent=0;for(let i=3;i<d.length;i+=4){if(d[i])visible++;else transparent++;}return{width:out.width,height:out.height,frames:out.frames,visiblePixels:visible,transparentPixels:transparent,bytes:out.dataUrl.length};})()');
+assert.equal(sheet.width,512);assert.equal(sheet.height,768);assert.equal(sheet.frames,24);assert.ok(sheet.visiblePixels>0);assert.ok(sheet.transparentPixels>0);assert.ok(sheet.bytes>1000);
+await evaluate('document.querySelector("#undoBtn").click()');
+const afterUndo=await evaluate('({revision:window.__VFX_DEV__.getSnapshot().revision,glow:window.__VFX_DEV__.getSnapshot().project.nodes[0].glow})');
+assert.equal(afterUndo.revision,5);assert.equal(afterUndo.glow,4);
+assert.equal(exceptions.length,0,exceptions.join("; "));
+console.log(JSON.stringify({initial,dragInfo,afterDrag,afterAI,restored,sheet,afterUndo,exceptions},null,2));
+ws.close();
